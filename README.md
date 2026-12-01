@@ -19,8 +19,20 @@ Mã nguồn được tổ chức chuẩn package Python từ Phụ lục A (`ga_
 
 ---
 
-## 2. Cách cài đặt (Windows 11 PowerShell)
+## 2. Cách cài đặt (Windows 11)
 
+Di chuyển vào thư mục project và tạo môi trường ảo:
+
+**Command Prompt (`cmd`)**:
+```bat
+cd metamaterial-absorber-ga
+py -3.12 -m venv .venv
+.venv\Scripts\activate.bat
+python -m pip install --upgrade pip
+pip install -e ".[plot,dev]"
+```
+
+**PowerShell**:
 ```powershell
 cd metamaterial-absorber-ga
 py -3.12 -m venv .venv
@@ -29,8 +41,10 @@ python -m pip install --upgrade pip
 pip install -e ".[plot,dev]"
 ```
 
+> Nếu chưa kích hoạt venv, có thể gọi trực tiếp `.venv\Scripts\mpa-ga` (hoặc `.venv\Scripts\python -m mpa_ga`).
+
 Sau khi cài ở chế độ editable (`-e`), hệ thống cung cấp lệnh CLI `mpa-ga` (tương đương `python -m mpa_ga`).
-**Lưu ý**: Luôn chạy lệnh từ thư mục gốc project (`metamaterial-absorber-ga/`) để các đường dẫn tương đối (`configs/`, `templates/`, `runs/`) hoạt động chính xác.
+**Lưu ý**: Luôn chạy lệnh từ thư mục gốc project (`metamaterial-absorber-ga/`) để các đường dẫn tương đối (`configs/`, `templates/`, `runs/`) hoạt động chính xác. Các lệnh ở mục 4 dùng được giống nhau trên cả `cmd` và PowerShell.
 
 ---
 
