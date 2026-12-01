@@ -162,3 +162,39 @@ Sau khi chạy `mpa-ga verify <path_to_best.json>`, đọc file báo cáo `verif
 4. **Cân bằng năng lượng tại $\lambda > P$ (tự động + kiểm tra lại trên lưới mịn)**: Đảm bảo $\max|A_Q - (1 - R)| \le 0{,}02$ (mục tiêu $\le 0{,}01$).
 5. **Quét góc tới và phân cực (thủ công trong COMSOL)**: Quét $\theta = 0^\circ\text{–}60^\circ$ cho cả hai phân cực TE và TM (thay đổi $E_0$ và góc cổng Port 1); kiểm tra $A(\lambda_k, \theta \le 30^\circ) \ge 0{,}80$.
 6. **Bản đồ trường $|H|$ và $Q_h$ (thủ công trong COMSOL)**: Vẽ phân bố trường tại $\lambda_1 = 4{,}4\text{ µm}$ và $\lambda_2 = 2{,}2\text{ µm}$ để xác nhận đúng cơ chế vật lý (mode MP tập trung từ trường trong lớp đệm; mode SPP tập trung trường trên bề mặt không khí).
+
+---
+
+## 6. Luồng thực thi của mã nguồn (Code Flow)
+
+```mermaid
+flowchart TD
+    CLI["cli.py: mpa-ga run"] --> CFG["config.py: load_config (TOML + --set + CLI)"]
+    CFG --> INIT["ga.py: 4 hat giong + 28 LHS -> repair()"]
+    INIT --> POOL["ProcessPoolExecutor (nw workers)"]
+
+    subgraph WORKER ["Worker process (evaluation.py)"]
+        W0["init_worker: nap .mph 1 lan (ComsolEvaluator / MockEvaluator)"]
+        W1["decode(x) -> geometry.py: build_shapes()"]
+        W2{"Kha thi? (khe >= 100nm, open >= 0.97)"}
+        W3["F = -1.0 (bo qua mo phong)"]
+        W4["ComsolEvaluator: cap nhat P, td/tm, wp1, plist -> build -> mesh -> solve -> clear()"]
+        W5["spectrum.py: band_metrics() & fitness() -> F, A_t, Q, A_off"]
+        W0 -.-> W1 --> W2
+        W2 -- "Khong" --> W3
+        W2 -- "Co" --> W4 --> W5
+    end
+
+    INIT --> CACHE{"Co trong cache? (lam tron 0.1)"}
+    CACHE -- "Co" --> LOG
+    CACHE -- "Chua" --> POOL --> WORKER --> LOG["Ghi top-5 vao ga_log.csv & cap nhat best"]
+
+    LOG --> STOP{"Dung? (het gens / tri tre 8 gen / dat Bang 4)"}
+    STOP -- "Chua" --> REPRO["operators.py: Elitism(2) + Giai dau(3) + SBX + Dot bien + Di cu 10% + repair()"]
+    REPRO --> CACHE
+
+    STOP -- "Co" --> SAVE["Luu ga_best.json"]
+    SAVE --> REF["--refine: refine.py (Nelder-Mead <= 40 evals) -> refine_best.json"]
+    REF --> PLOT["--plot: plotting.py -> spectrum.png & convergence.png"]
+    SAVE --> VER["mpa-ga verify: verify.py (CMT fit + Monte Carlo) -> verify_*.json"]
+```

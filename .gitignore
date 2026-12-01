@@ -12,7 +12,8 @@ venv/
 runs/
 *.png
 
-# COMSOL (large binaries; keep templates out of git, or remove this line to track them)
+# COMSOL (large binaries; keep .mph templates out of git)
+*.mph
 *.mph.lock
 *.recovery
 
