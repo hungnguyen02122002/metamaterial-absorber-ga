@@ -3,7 +3,7 @@
 #   mpa-ga run --config configs/default.toml --gens 10 --set ga.pop=48 --set target.alpha_off=0.3
 
 [run]
-template = "templates/absorber_template.mph"  # finished template (physics/mesh/study done in GUI)
+template = "templates/absorber_template_geom.mph"  # finished template (physics/mesh/study done in GUI)
 workers = 1          # parallel COMSOL sessions (limited by licence)
 cores = 1            # cores per COMSOL session
 mock = false         # true -> CMT surrogate, no COMSOL needed

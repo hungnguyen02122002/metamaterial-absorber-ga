@@ -12,7 +12,7 @@ from typing import Any
 
 @dataclass
 class RunConfig:
-    template: str = "templates/absorber_template.mph"
+    template: str = "templates/absorber_template_geom.mph"
     workers: int = 1
     cores: int = 1
     mock: bool = False
