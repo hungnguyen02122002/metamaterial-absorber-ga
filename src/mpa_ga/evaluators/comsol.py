@@ -73,7 +73,7 @@ class ComsolEvaluator:
         if len(objs) > 1:
             uni = wp.create("uni", "Union")
             uni.selection("input").set(objs)
-            uni.set("intbnd", False)
+            uni.set("intbnd", jpype.JBoolean(False))
 
     def __call__(
         self, d: Design, shapes: Shapes, lam_um: np.ndarray

@@ -46,6 +46,7 @@ VARIABLES: dict[str, str] = {
 def build_template(
     out: str | Path = "templates/absorber_template_geom.mph", cores: int = 1
 ) -> Path:
+    import jpype
     import mph
 
     out = Path(out)
@@ -93,7 +94,7 @@ def build_template(
     u = comp.selection().create("s_metal", "Union")
     u.set("input", ["geom1_gnd_dom", "geom1_ext1_dom"])
     s = comp.selection().create("s_port", "Box")
-    s.set("entitydim", 2)
+    s.set("entitydim", jpype.JInt(2))  # disambiguate set(String, int) vs set(String, boolean)
     for k, v in {
         "xmin": "-P",
         "xmax": "P",
@@ -126,7 +127,7 @@ def build_template(
 
     # --- integration operator over metal domains ----------------------------------
     op = comp.cpl().create("intop_metal", "Integration")
-    op.selection().geom("geom1", 3)
+    op.selection().geom("geom1", jpype.JInt(3))
     op.selection().named("s_metal")
 
     model.save(str(out))
