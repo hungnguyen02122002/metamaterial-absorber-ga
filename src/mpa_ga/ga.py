@@ -46,13 +46,13 @@ class GeneticAlgorithm:
         """Tạo khoá bộ nhớ đệm bất biến bằng cách làm tròn gen và chuyển sang tuple."""
         return tuple(float(v) for v in np.round(x, self.cfg.ga.cache_round))
 
-    def _evaluate(self, ex: ProcessPoolExecutor, pop: np.ndarray) -> list[dict[str, Any]]:
-        """Đánh giá quần thể: tra cache trước, chỉ gửi các cá thể mới sang pool song song."""
+    def _evaluate(self, map_fn: Any, pop: np.ndarray) -> list[dict[str, Any]]:
+        """Đánh giá quần thể: tra cache trước, chỉ gửi các cá thể mới sang ``map_fn``."""
         keys = [self._key(x) for x in pop]
         # dict.fromkeys(keys): giữ thứ tự và loại bỏ các khoá trùng nhau trong cùng thế hệ
         todo = [k for k in dict.fromkeys(keys) if k not in self.cache]
-        # ex.map(): phân phối song song danh sách cá thể cần tính tới các worker
-        for k, r in zip(todo, ex.map(worker_evaluate, [np.array(k) for k in todo]), strict=True):
+        # map_fn: chạy song song (ex.map) hoặc tuần tự trong tiến trình chính khi workers == 1
+        for k, r in zip(todo, map_fn(worker_evaluate, [np.array(k) for k in todo]), strict=True):
             self.cache[k] = r
             if r["F"] != F_INFEASIBLE:  # chỉ đếm các cá thể thực sự qua bước mô phỏng
                 self.n_sim += 1
@@ -109,60 +109,70 @@ class GeneticAlgorithm:
         """Chạy toàn bộ vòng lặp tối ưu GA và lưu kết quả ra ``ga_log.csv``, ``ga_best.json``."""
         cfg, g = self.cfg, self.cfg.ga
         t_start = time.perf_counter()
-        pop = self._initial_population()
-        best_hist: list[float] = []
-        mean_hist: list[float] = []
-        stall = 0
-        stop_reason = "max generations"
-        best_x, best_r = pop[0], {"F": -np.inf}
-
         log_path = self.run_dir / "ga_log.csv"
+        if cfg.run.workers <= 1:
+            # Khi workers == 1: chạy trực tiếp trong tiến trình chính (không spawn), log vào run.log
+            init_worker(cfg)
+            with open(log_path, "w", newline="", encoding="utf-8") as fh:
+                return self._run_loop(cfg, g, fh, map, t_start)
         with (
             # Khởi tạo pool tiến trình con và gọi init_worker(cfg) ở mỗi tiến trình
             ProcessPoolExecutor(cfg.run.workers, initializer=init_worker, initargs=(cfg,)) as ex,
             open(log_path, "w", newline="", encoding="utf-8") as fh,
         ):
-            # csv.writer(): ghi các dòng dữ liệu dạng bảng CSV
-            writer = csv.writer(fh)
-            writer.writerow(CSV_HEADER)
-            res = self._evaluate(ex, pop)
-            for gen in range(g.gens):
-                fit = np.array([r["F"] for r in res])
-                # np.argsort(-fit): sắp xếp chỉ số theo thứ tự điểm F giảm dần
-                order = np.argsort(-fit)
-                # Ghi top-5 cá thể của thế hệ hiện tại vào CSV và xả đệm đĩa ngay
-                for rank, i in enumerate(order[:5]):
-                    writer.writerow(self._csv_row(gen, rank, pop[i], res[i]))
-                fh.flush()
+            return self._run_loop(cfg, g, fh, ex.map, t_start)
 
-                i0 = int(order[0])
-                if res[i0]["F"] > best_r["F"]:
-                    best_x, best_r = pop[i0].copy(), res[i0]
-                best_hist.append(float(fit[i0]))
-                mean_hist.append(float(fit.mean()))
-                log.info(
-                    "gen %3d  best F = %.4f  mean F = %.4f  sims = %d",
-                    gen,
-                    fit[i0],
-                    fit.mean(),
-                    self.n_sim,
-                )
+    def _run_loop(
+        self, cfg: Config, g: Any, fh: Any, map_fn: Any, t_start: float
+    ) -> dict[str, Any]:
+        """Vòng lặp thế hệ dùng chung cho cả chế độ 1 tiến trình và đa tiến trình."""
+        pop = self._initial_population()
+        best_hist: list[float] = []
+        mean_hist: list[float] = []
+        best_x, best_r = pop[0], {"F": -np.inf}
+        # csv.writer(): ghi các dòng dữ liệu dạng bảng CSV
+        writer = csv.writer(fh)
+        writer.writerow(CSV_HEADER)
+        res = self._evaluate(map_fn, pop)
+        stall = 0
+        stop_reason = "max generations"
+        for gen in range(g.gens):
+            fit = np.array([r["F"] for r in res])
+            # np.argsort(-fit): sắp xếp chỉ số theo thứ tự điểm F giảm dần
+            order = np.argsort(-fit)
+            # Ghi top-5 cá thể của thế hệ hiện tại vào CSV và xả đệm đĩa ngay
+            for rank, i in enumerate(order[:5]):
+                writer.writerow(self._csv_row(gen, rank, pop[i], res[i]))
+            fh.flush()
 
-                # Kiểm tra 3 điều kiện dừng: (a) hết thế hệ, (b) trì trệ, (c) đạt ngưỡng Bảng 4
-                if gen and best_hist[-1] - best_hist[-2] < g.stall_tol:
-                    stall += 1
-                else:
-                    stall = 0
-                if stall >= g.stall_gens:
-                    stop_reason = f"stagnation ({g.stall_gens} generations)"
-                    break
-                if g.early_stop and meets_thresholds(best_r, cfg.target, cfg.threshold)[0]:
-                    stop_reason = "thresholds of Table 4 reached"
-                    break
-                if gen == g.gens - 1:
-                    break  # không lai tạo/đánh giá thêm một thế hệ dư thừa ở vòng cuối
-                pop = self._reproduce(pop, fit, order)
-                res = self._evaluate(ex, pop)
+            i0 = int(order[0])
+            if res[i0]["F"] > best_r["F"]:
+                best_x, best_r = pop[i0].copy(), res[i0]
+            best_hist.append(float(fit[i0]))
+            mean_hist.append(float(fit.mean()))
+            log.info(
+                "gen %3d  best F = %.4f  mean F = %.4f  sims = %d",
+                gen,
+                fit[i0],
+                fit.mean(),
+                self.n_sim,
+            )
+
+            # Kiểm tra 3 điều kiện dừng: (a) hết thế hệ, (b) trì trệ, (c) đạt ngưỡng Bảng 4
+            if gen and best_hist[-1] - best_hist[-2] < g.stall_tol:
+                stall += 1
+            else:
+                stall = 0
+            if stall >= g.stall_gens:
+                stop_reason = f"stagnation ({g.stall_gens} generations)"
+                break
+            if g.early_stop and meets_thresholds(best_r, cfg.target, cfg.threshold)[0]:
+                stop_reason = "thresholds of Table 4 reached"
+                break
+            if gen == g.gens - 1:
+                break  # không lai tạo/đánh giá thêm một thế hệ dư thừa ở vòng cuối
+            pop = self._reproduce(pop, fit, order)
+            res = self._evaluate(map_fn, pop)
 
         # Kiểm tra lại các tiêu chí Bảng 4 trên cá thể tốt nhất và lưu ga_best.json
         passed, failed = meets_thresholds(best_r, cfg.target, cfg.threshold)

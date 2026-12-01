@@ -165,9 +165,12 @@ class ComsolEvaluator:
         )
         try:
             # Dựng hình học -> chia lưới -> giải bài toán miền tần số
+            log.info("COMSOL: build() + mesh() (P=%.1f nm, %d freqs)...", d["P"], len(freqs))
             m.build()
             m.mesh()
+            log.info("COMSOL: solve(%s)...", self.study)
             m.solve(self.study)
+            log.info("COMSOL: solve() finished, evaluating...")
             # np.atleast_1d(): đảm bảo kết quả luôn là mảng 1D ngay cả khi chỉ có 1 tần số
             f = np.atleast_1d(m.evaluate("freq", "Hz", dataset=self.ds))
             A_Q = np.atleast_1d(m.evaluate(self.expr_AQ, dataset=self.ds))

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import time
 from dataclasses import dataclass
 from typing import Any
@@ -12,7 +13,10 @@ from .config import Config
 from .evaluators import Evaluator, make_evaluator
 from .genes import decode
 from .geometry import build_shapes
+from .io import setup_logging
 from .spectrum import fitness, wavelength_grid
+
+log = logging.getLogger(__name__)
 
 # Điểm phạt khi cá thể vi phạm ràng buộc hình học (không cần gọi COMSOL)
 F_INFEASIBLE = -1.0
@@ -35,6 +39,7 @@ def evaluate_design(
     # Dựng đa giác Gielis và kiểm tra ràng buộc chế tạo (14)-(16)
     shapes = build_shapes(d, cfg.geometry)
     if not shapes.feasible:
+        log.info("eval skip (infeasible: %s)", shapes.info.get("why", "constraint"))
         return dict(F=F_INFEASIBLE, ok=False, info=shapes.info)
     try:
         # time.perf_counter(): đo thời gian thực thi chính xác cao
@@ -43,6 +48,8 @@ def evaluate_design(
         lam_out, A_Q, A_S = evaluator(d, shapes, lam)
         # Tính điểm thích nghi F và các chỉ số từng dải
         fr = fitness(lam_out, A_Q, cfg.target)
+        dt = time.perf_counter() - t0
+        log.info("eval done  F = %.4f  A_off = %.3f  (%.1fs)", fr.F, fr.A_off, dt)
         return dict(
             F=fr.F,
             ok=True,
@@ -51,10 +58,11 @@ def evaluate_design(
             info=shapes.info,
             # Độ lệch cân bằng năng lượng max |A_Q - (1 - R)|
             balance=float(np.max(np.abs(A_Q - A_S))),
-            t=time.perf_counter() - t0,
+            t=dt,
             spectrum=dict(lam=lam_out.tolist(), A_Q=A_Q.tolist(), A_S=A_S.tolist()),
         )
     except Exception as e:  # noqa: BLE001 - mọi lỗi COMSOL đều được bắt để không làm sập GA
+        log.warning("eval failed: %s", str(e)[:200])
         return dict(F=F_FAILED, ok=False, info={**shapes.info, "error": str(e)[:200]})
 
 
@@ -73,8 +81,11 @@ _STATE: _WorkerState | None = None
 
 
 def init_worker(cfg: Config) -> None:
-    """Hàm khởi tạo chạy 1 lần khi mỗi worker sinh ra: nạp lưới bước sóng và mở phiên COMSOL."""
+    """Hàm khởi tạo chạy 1 lần khi mỗi worker sinh ra: cấu hình log, nạp lưới và mở COMSOL."""
     global _STATE
+    # Trên Windows (spawn), tiến trình con chưa có handler -> cấu hình log ra console
+    if not logging.getLogger().handlers:
+        setup_logging()
     _STATE = _WorkerState(cfg=cfg, lam=wavelength_grid(cfg.target), evaluator=make_evaluator(cfg))
 
 
