@@ -76,12 +76,12 @@ class ComsolEvaluator:
             "blk1" in gtags and str(geom.feature("blk1").getString("base")) == "corner"
         )
 
-        # Nhận diện tag vật lý: ewfd (Wave Optics) hoặc emw (RF Module)
+        # Nhận diện tag vật lý: ewfd (Wave Optics -> Rtotal) hoặc emw (RF Module -> |S11|^2)
         ptags = {str(t) for t in comp.physics().tags()}
         self.phys = "ewfd" if "ewfd" in ptags else "emw"
-        # Nhận diện toán tử tích phân kim loại; nếu không có thì tính gián tiếp qua 1 - Rtotal
+        # Nhận diện toán tử tích phân kim loại; nếu không có thì tính gián tiếp qua 1 - R
         ctags = {str(t) for t in comp.cpl().tags()}
-        self.expr_R = f"{self.phys}.Rtotal"
+        self.expr_R = f"{self.phys}.Rtotal" if self.phys == "ewfd" else f"abs({self.phys}.S11)^2"
         self.expr_AQ = (
             f"intop_metal({self.phys}.Qh)/P_in"
             if "intop_metal" in ctags and "P_in" in params
