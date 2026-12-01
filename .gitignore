@@ -13,7 +13,6 @@ runs/
 *.png
 
 # COMSOL (large binaries; keep templates out of git, or remove this line to track them)
-templates/*.mph
 *.mph.lock
 *.recovery
 
