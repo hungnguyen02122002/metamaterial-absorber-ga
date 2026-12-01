@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mpa-ga"
+version = "0.1.0"
+description = "GA inverse design of a dual-band (2.2 um / 4.4 um) MIM metamaterial perfect absorber driven through COMSOL/MPh"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "shapely>=2.0",
+    "mph>=1.2",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.8"]
+dev = ["ruff>=0.5"]
+
+[project.scripts]
+mpa-ga = "mpa_ga.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "NPY"]
+ignore = ["E741", "SIM108"]  # physics names such as `l` kept from the paper
+
+[tool.ruff.format]
+quote-style = "double"

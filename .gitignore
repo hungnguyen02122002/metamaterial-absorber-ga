@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.ruff_cache/
+
+# Outputs
+runs/
+*.png
+
+# COMSOL (large binaries; keep templates out of git, or remove this line to track them)
+templates/*.mph
+*.mph.lock
+*.recovery
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
