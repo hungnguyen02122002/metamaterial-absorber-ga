@@ -165,36 +165,39 @@ Sau khi chạy `mpa-ga verify <path_to_best.json>`, đọc file báo cáo `verif
 
 ---
 
-## 6. Luồng thực thi của mã nguồn (Code Flow)
+## 6. Luồng thực thi của mã nguồn (theo file và hàm)
 
 ```mermaid
 flowchart TD
-    CLI["cli.py: mpa-ga run"] --> CFG["config.py: load_config (TOML + --set + CLI)"]
-    CFG --> INIT["ga.py: 4 hat giong + 28 LHS -> repair()"]
-    INIT --> POOL["ProcessPoolExecutor (nw workers)"]
+    MAIN["__main__.py / cli.py: main() -> cmd_run()"] --> CFG["config.py: load_config()"]
+    CFG --> IO1["io.py: new_run_dir(), setup_logging(), save_json()"]
+    IO1 --> GARUN["ga.py: GeneticAlgorithm.run()"]
 
-    subgraph WORKER ["Worker process (evaluation.py)"]
-        W0["init_worker: nap .mph 1 lan (ComsolEvaluator / MockEvaluator)"]
-        W1["decode(x) -> geometry.py: build_shapes()"]
-        W2{"Kha thi? (khe >= 100nm, open >= 0.97)"}
-        W3["F = -1.0 (bo qua mo phong)"]
-        W4["ComsolEvaluator: cap nhat P, td/tm, wp1, plist -> build -> mesh -> solve -> clear()"]
-        W5["spectrum.py: band_metrics() & fitness() -> F, A_t, Q, A_off"]
-        W0 -.-> W1 --> W2
-        W2 -- "Khong" --> W3
-        W2 -- "Co" --> W4 --> W5
+    GARUN --> INIT["ga.py: _initial_population() -> genes.py: literature_seeds(), latin_hypercube(), repair()"]
+    INIT --> EVAL["ga.py: _evaluate() (cache theo gen lam tron 0.1)"]
+
+    subgraph POOL ["ProcessPoolExecutor (evaluation.py)"]
+        WINIT["evaluation.py: init_worker() -> spectrum.py: wavelength_grid() + evaluators/__init__.py: make_evaluator()"]
+        WEVAL["evaluation.py: worker_evaluate() -> evaluate_design()"]
+        DEC["genes.py: decode() -> geometry.py: build_shapes() (superformula, sf_polygon)"]
+        FEAS{"shapes.feasible?"}
+        INF["tra ve F_INFEASIBLE = -1.0"]
+        SIM["evaluators/comsol.py: ComsolEvaluator.__call__() (_set_top_layer) / mock.py: MockEvaluator.__call__()"]
+        FIT["spectrum.py: fitness() -> band_metrics(), off_band_mask()"]
+        WINIT -.-> WEVAL --> DEC --> FEAS
+        FEAS -- "False" --> INF
+        FEAS -- "True" --> SIM --> FIT
     end
 
-    INIT --> CACHE{"Co trong cache? (lam tron 0.1)"}
-    CACHE -- "Co" --> LOG
-    CACHE -- "Chua" --> POOL --> WORKER --> LOG["Ghi top-5 vao ga_log.csv & cap nhat best"]
+    EVAL -- "Chua co trong cache" --> POOL --> LOG["ga.py: _csv_row() -> ghi ga_log.csv"]
+    EVAL -- "Co trong cache" --> LOG
 
-    LOG --> STOP{"Dung? (het gens / tri tre 8 gen / dat Bang 4)"}
-    STOP -- "Chua" --> REPRO["operators.py: Elitism(2) + Giai dau(3) + SBX + Dot bien + Di cu 10% + repair()"]
-    REPRO --> CACHE
+    LOG --> STOP{"Dung? (gens / stall_gens / spectrum.py: meets_thresholds())"}
+    STOP -- "Chua" --> REPRO["ga.py: _reproduce() -> operators.py: tournament(), sbx(), poly_mutation() + genes.py: latin_hypercube(), repair()"]
+    REPRO --> EVAL
 
-    STOP -- "Co" --> SAVE["Luu ga_best.json"]
-    SAVE --> REF["--refine: refine.py (Nelder-Mead <= 40 evals) -> refine_best.json"]
-    REF --> PLOT["--plot: plotting.py -> spectrum.png & convergence.png"]
-    SAVE --> VER["mpa-ga verify: verify.py (CMT fit + Monte Carlo) -> verify_*.json"]
+    STOP -- "Co" --> SAVE["io.py: save_json() -> ga_best.json"]
+    SAVE --> REF["cli.py: cmd_run()/cmd_refine() -> refine.py: refine() -> evaluation.py: evaluate_design() -> refine_best.json"]
+    REF --> PLOT["cli.py: cmd_plot() -> plotting.py: plot_result() -> spectrum.png, convergence.png"]
+    SAVE --> VER["cli.py: cmd_verify() -> verify.py: verify() (cmt_fit, _perturb, worker_evaluate, meets_thresholds) -> verify_*.json"]
 ```
