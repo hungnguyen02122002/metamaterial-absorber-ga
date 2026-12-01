@@ -1,10 +1,12 @@
-"""Main GA loop (Section 7, Fig. 8)."""
+"""Vòng lặp thuật toán di truyền (GA) chính (Mục 7, Hình 8)."""
 
 from __future__ import annotations
 
 import csv
 import logging
 import time
+
+# ProcessPoolExecutor: chạy song song nhiều tiến trình con độc lập (mỗi tiến trình 1 phiên COMSOL)
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
@@ -20,44 +22,57 @@ from .spectrum import meets_thresholds
 
 log = logging.getLogger(__name__)
 
+# Tiêu đề các cột ghi vào file nhật ký ga_log.csv
 CSV_HEADER = ["gen", "rank", "F", *NAMES, "A_t1", "Q1", "A_t2", "Q2", "A_off", "balance"]
 
 
 class GeneticAlgorithm:
-    """Real-coded GA with elitism, immigration, Lamarckian repair and a result cache."""
+    """GA mã hoá thực có elitism, di cư LHS, sửa chữa Lamarck và bộ nhớ đệm (cache)."""
 
     def __init__(self, cfg: Config, run_dir: Path) -> None:
         self.cfg = cfg
         self.run_dir = run_dir
+        # np.random.default_rng(): bộ sinh số ngẫu nhiên hiện đại của NumPy theo seed cố định
         self.rng = np.random.default_rng(cfg.run.seed)
+        # Xác suất đột biến mỗi gen p_m = 1 / 13
         self.pm = 1.0 / N_GENES
+        # Bộ nhớ đệm lưu kết quả đã mô phỏng theo khoá gen làm tròn
         self.cache: dict[tuple[float, ...], dict[str, Any]] = {}
+        # Bộ đếm số lần gọi mô phỏng thực sự (không tính các cá thể bị loại hình học / trùng cache)
         self.n_sim = 0
 
-    # ------------------------------------------------------------------ helpers
+    # ------------------------------------------------------------------ các hàm phụ trợ
     def _key(self, x: np.ndarray) -> tuple[float, ...]:
+        """Tạo khoá bộ nhớ đệm bất biến bằng cách làm tròn gen và chuyển sang tuple."""
         return tuple(float(v) for v in np.round(x, self.cfg.ga.cache_round))
 
     def _evaluate(self, ex: ProcessPoolExecutor, pop: np.ndarray) -> list[dict[str, Any]]:
+        """Đánh giá quần thể: tra cache trước, chỉ gửi các cá thể mới sang pool song song."""
         keys = [self._key(x) for x in pop]
+        # dict.fromkeys(keys): giữ thứ tự và loại bỏ các khoá trùng nhau trong cùng thế hệ
         todo = [k for k in dict.fromkeys(keys) if k not in self.cache]
+        # ex.map(): phân phối song song danh sách cá thể cần tính tới các worker
         for k, r in zip(todo, ex.map(worker_evaluate, [np.array(k) for k in todo]), strict=True):
             self.cache[k] = r
-            if r["F"] != F_INFEASIBLE:  # count actual simulations only
+            if r["F"] != F_INFEASIBLE:  # chỉ đếm các cá thể thực sự qua bước mô phỏng
                 self.n_sim += 1
         return [self.cache[k] for k in keys]
 
     def _initial_population(self) -> np.ndarray:
+        """Khởi tạo thế hệ 0: 4 hạt giống tài liệu + phần còn lại lấy mẫu Latin Hypercube."""
         g = self.cfg.ga
         seeds = literature_seeds()[: g.pop]
         pop = seeds + list(latin_hypercube(self.rng, g.pop - len(seeds)))
         return np.array([repair(x, self.cfg.geometry) for x in pop])
 
     def _reproduce(self, pop: np.ndarray, fit: np.ndarray, order: np.ndarray) -> np.ndarray:
+        """Sinh thế hệ mới: Elitism -> Giải đấu + SBX + Đột biến đa thức -> Di cư LHS 10 %."""
         g, geo = self.cfg.ga, self.cfg.geometry
         n_imm = int(g.immigrant_frac * g.pop)
-        children = [pop[i].copy() for i in order[: g.n_elite]]  # elitism
+        # Giữ nguyên n_elite cá thể tốt nhất sang thế hệ tiếp theo
+        children = [pop[i].copy() for i in order[: g.n_elite]]
         while len(children) < g.pop - n_imm:
+            # Chọn 2 cha mẹ bằng giải đấu kích thước k = 3
             p1 = pop[tournament(self.rng, fit, g.tour_k)]
             p2 = pop[tournament(self.rng, fit, g.tour_k)]
             if self.rng.random() < g.p_cx:
@@ -65,13 +80,16 @@ class GeneticAlgorithm:
             else:
                 c1, c2 = p1.copy(), p2.copy()
             for c in (c1, c2):
+                # Đột biến đa thức rồi sửa chữa Lamarck ngay
                 children.append(repair(poly_mutation(self.rng, c, g.eta_mut, self.pm), geo))
+        # Cắt đúng số lượng trước khi chèn thêm các cá thể di cư ngẫu nhiên
         children = children[: g.pop - n_imm]
-        children += [repair(x, geo) for x in latin_hypercube(self.rng, n_imm)]  # migration
+        children += [repair(x, geo) for x in latin_hypercube(self.rng, n_imm)]
         return np.array(children)
 
     @staticmethod
     def _csv_row(gen: int, rank: int, x: np.ndarray, r: dict[str, Any]) -> list[Any]:
+        """Đóng gói một dòng dữ liệu để ghi vào file ``ga_log.csv``."""
         m = r.get("mets", [{}, {}])
         return [
             gen,
@@ -86,8 +104,9 @@ class GeneticAlgorithm:
             r.get("balance"),
         ]
 
-    # ------------------------------------------------------------------ main loop
+    # ------------------------------------------------------------------ vòng lặp chính
     def run(self) -> dict[str, Any]:
+        """Chạy toàn bộ vòng lặp tối ưu GA và lưu kết quả ra ``ga_log.csv``, ``ga_best.json``."""
         cfg, g = self.cfg, self.cfg.ga
         t_start = time.perf_counter()
         pop = self._initial_population()
@@ -99,15 +118,19 @@ class GeneticAlgorithm:
 
         log_path = self.run_dir / "ga_log.csv"
         with (
+            # Khởi tạo pool tiến trình con và gọi init_worker(cfg) ở mỗi tiến trình
             ProcessPoolExecutor(cfg.run.workers, initializer=init_worker, initargs=(cfg,)) as ex,
             open(log_path, "w", newline="", encoding="utf-8") as fh,
         ):
+            # csv.writer(): ghi các dòng dữ liệu dạng bảng CSV
             writer = csv.writer(fh)
             writer.writerow(CSV_HEADER)
             res = self._evaluate(ex, pop)
             for gen in range(g.gens):
                 fit = np.array([r["F"] for r in res])
+                # np.argsort(-fit): sắp xếp chỉ số theo thứ tự điểm F giảm dần
                 order = np.argsort(-fit)
+                # Ghi top-5 cá thể của thế hệ hiện tại vào CSV và xả đệm đĩa ngay
                 for rank, i in enumerate(order[:5]):
                     writer.writerow(self._csv_row(gen, rank, pop[i], res[i]))
                 fh.flush()
@@ -125,7 +148,7 @@ class GeneticAlgorithm:
                     self.n_sim,
                 )
 
-                # stopping rules (a) generations, (b) stagnation, (c) Table 4 thresholds
+                # Kiểm tra 3 điều kiện dừng: (a) hết thế hệ, (b) trì trệ, (c) đạt ngưỡng Bảng 4
                 if gen and best_hist[-1] - best_hist[-2] < g.stall_tol:
                     stall += 1
                 else:
@@ -137,10 +160,11 @@ class GeneticAlgorithm:
                     stop_reason = "thresholds of Table 4 reached"
                     break
                 if gen == g.gens - 1:
-                    break  # fix: do not breed/evaluate a generation that is never used
+                    break  # không lai tạo/đánh giá thêm một thế hệ dư thừa ở vòng cuối
                 pop = self._reproduce(pop, fit, order)
                 res = self._evaluate(ex, pop)
 
+        # Kiểm tra lại các tiêu chí Bảng 4 trên cá thể tốt nhất và lưu ga_best.json
         passed, failed = meets_thresholds(best_r, cfg.target, cfg.threshold)
         best = dict(
             genes=decode(best_x),

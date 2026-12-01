@@ -1,7 +1,8 @@
-"""Spectrum evaluators: COMSOL (through MPh) and a CMT surrogate for pipeline tests."""
+"""Bộ đánh giá phổ hấp thụ: COMSOL (qua MPh) và mô hình thay thế CMT để kiểm thử pipeline."""
 
 from __future__ import annotations
 
+# Protocol: định nghĩa giao diện kiểu vịt (duck-typing) cho các bộ đánh giá
 from typing import Protocol
 
 import numpy as np
@@ -12,14 +13,17 @@ from ..geometry import Shapes
 
 
 class Evaluator(Protocol):
+    """Giao diện chung cho mọi bộ đánh giá phổ A(λ)."""
+
     def __call__(
         self, d: Design, shapes: Shapes, lam_um: np.ndarray
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-        """Return (lambda [um], A_Q from Joule loss, A_S = 1 - R), sorted by wavelength."""
+        """Trả về (lambda [µm], A_Q từ tổn hao Joule, A_S = 1 - R) đã sắp tăng theo bước sóng."""
         ...
 
 
 def make_evaluator(cfg: Config) -> Evaluator:
+    """Factory chọn bộ đánh giá giả lập ``MockEvaluator`` hoặc ``ComsolEvaluator`` theo cấu hình."""
     if cfg.run.mock:
         from .mock import MockEvaluator
 

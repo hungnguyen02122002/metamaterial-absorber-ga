@@ -1,4 +1,4 @@
-"""Single-design evaluation and per-process worker state for parallel runs."""
+"""Đánh giá một cá thể và quản lý trạng thái riêng cho từng tiến trình worker song song."""
 
 from __future__ import annotations
 
@@ -14,8 +14,10 @@ from .genes import decode
 from .geometry import build_shapes
 from .spectrum import fitness, wavelength_grid
 
-F_INFEASIBLE = -1.0  # constraint violated, no simulation
-F_FAILED = -0.5  # geometry/mesh/solver failure
+# Điểm phạt khi cá thể vi phạm ràng buộc hình học (không cần gọi COMSOL)
+F_INFEASIBLE = -1.0
+# Điểm phạt khi COMSOL gặp lỗi dựng hình/lưới/solver
+F_FAILED = -0.5
 
 
 def evaluate_design(
@@ -25,16 +27,21 @@ def evaluate_design(
     lam: np.ndarray,
     extra: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Evaluate one chromosome. ``extra`` adds non-gene parameters (e.g. ``gam_scale``)."""
+    """Đánh giá một nhiễm sắc thể ``x``. ``extra`` truyền thêm tham số phụ (vd ``gam_scale``)."""
+    # Giải mã vector số thành dict tham số vật lý
     d = decode(x)
     if extra:
         d.update(extra)
+    # Dựng đa giác Gielis và kiểm tra ràng buộc chế tạo (14)-(16)
     shapes = build_shapes(d, cfg.geometry)
     if not shapes.feasible:
         return dict(F=F_INFEASIBLE, ok=False, info=shapes.info)
     try:
+        # time.perf_counter(): đo thời gian thực thi chính xác cao
         t0 = time.perf_counter()
+        # Gọi COMSOL (hoặc Mock) để tính phổ hấp thụ
         lam_out, A_Q, A_S = evaluator(d, shapes, lam)
+        # Tính điểm thích nghi F và các chỉ số từng dải
         fr = fitness(lam_out, A_Q, cfg.target)
         return dict(
             F=fr.F,
@@ -42,17 +49,18 @@ def evaluate_design(
             mets=fr.mets,
             A_off=fr.A_off,
             info=shapes.info,
+            # Độ lệch cân bằng năng lượng max |A_Q - (1 - R)|
             balance=float(np.max(np.abs(A_Q - A_S))),
             t=time.perf_counter() - t0,
             spectrum=dict(lam=lam_out.tolist(), A_Q=A_Q.tolist(), A_S=A_S.tolist()),
         )
-    except Exception as e:  # noqa: BLE001 - any COMSOL failure must not kill the GA
+    except Exception as e:  # noqa: BLE001 - mọi lỗi COMSOL đều được bắt để không làm sập GA
         return dict(F=F_FAILED, ok=False, info={**shapes.info, "error": str(e)[:200]})
 
 
 # ----------------------------------------------------------------------------
-# Worker process state (ProcessPoolExecutor initializer). Each process holds its own
-# COMSOL session; this is process-local, never shared with the parent.
+# Trạng thái cục bộ của từng tiến trình con (ProcessPoolExecutor initializer).
+# Mỗi tiến trình giữ một phiên COMSOL độc lập, không dùng chung với tiến trình cha.
 # ----------------------------------------------------------------------------
 @dataclass
 class _WorkerState:
@@ -65,11 +73,13 @@ _STATE: _WorkerState | None = None
 
 
 def init_worker(cfg: Config) -> None:
+    """Hàm khởi tạo chạy 1 lần khi mỗi worker sinh ra: nạp lưới bước sóng và mở phiên COMSOL."""
     global _STATE
     _STATE = _WorkerState(cfg=cfg, lam=wavelength_grid(cfg.target), evaluator=make_evaluator(cfg))
 
 
 def worker_evaluate(x: np.ndarray, extra: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Hàm thực thi trong worker để đánh giá một cá thể bằng ``_STATE`` đã khởi tạo."""
     if _STATE is None:
         raise RuntimeError("worker not initialised")
     return evaluate_design(x, _STATE.evaluator, _STATE.cfg, _STATE.lam, extra)

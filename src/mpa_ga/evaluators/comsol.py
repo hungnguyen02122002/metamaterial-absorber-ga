@@ -1,4 +1,4 @@
-"""COMSOL evaluator driven through MPh (one COMSOL session per process)."""
+"""Bộ đánh giá COMSOL điều khiển qua thư viện MPh (mỗi tiến trình giữ một phiên COMSOL riêng)."""
 
 from __future__ import annotations
 
@@ -14,17 +14,16 @@ from ..spectrum import C0
 
 log = logging.getLogger(__name__)
 
-
+# Hệ số quy đổi toạ độ đa giác từ nm sang đơn vị chiều dài hiện tại của geom1
 _UNIT_SCALE = {"m": 1e-9, "um": 1e-6, "nm": 1.0}
 
 
 class ComsolEvaluator:
-    """Loads the finished template once and re-evaluates it for each individual.
+    """Nạp file mẫu COMSOL một lần khi khởi tạo và giải lại cho từng cá thể.
 
-    Auto-detects template conventions (parameter names ``t_d``/``td``, ``t_m``/``tm``,
-    geometry unit ``nm``/``m``, cell origin center vs corner, physics tag ``ewfd``/``emw``,
-    and ``intop_metal`` availability) so it works with both the paper's Table 2 template
-    and custom user ``.mph`` files.
+    Tự động nhận diện quy ước của file ``.mph`` (tên tham số ``t_d``/``td``, ``t_m``/``tm``,
+    đơn vị hình học ``nm``/``m``, gốc ô đơn vị ở tâm hay góc, tag vật lý ``ewfd``/``emw`` và
+    toán tử ``intop_metal``) để chạy tương thích cả mẫu Bảng 2 lẫn file ``.mph`` tuỳ biến.
     """
 
     def __init__(
@@ -35,18 +34,22 @@ class ComsolEvaluator:
         study: str = "Study 1",
         dataset: str = "Study 1//Solution 1",
     ) -> None:
+        # Nhập mph muộn bên trong __init__ để chế độ --mock không cần cài COMSOL/Java
         import mph
 
         template = Path(template)
         if not template.is_file():
             raise FileNotFoundError(f"COMSOL template not found: {template.resolve()}")
+        # mph.start(): khởi chạy tiến trình COMSOL server cục bộ và kết nối JVM (JPype)
         self.client = mph.start(cores=cores)
+        # self.client.load(): nạp file .mph vào bộ nhớ COMSOL
         self.model = self.client.load(str(template))
         self.wp_tag = wp_tag
         self.study = study
         self.ds = dataset
 
-        # --- auto-detect template conventions ----------------------------------
+        # --- Tự động nhận diện quy ước của file .mph --------------------------
+        # self.model.parameters(): lấy danh sách tên toàn bộ tham số toàn cục trong model
         params = set(self.model.parameters())
         self.par_map = {
             "P": "P",
@@ -56,20 +59,25 @@ class ComsolEvaluator:
         self.has_mat_id = "mat_id" in params
         self.has_gam_scale = "gam_scale" in params
 
+        # Truy cập API Java gốc của COMSOL qua model.java
         comp = self.model.java.component("comp1")
         geom = comp.geom("geom1")
+        # Lấy đơn vị chiều dài của geom1 ("m", "um" hoặc "nm")
         unit = str(geom.lengthUnit())
         if unit not in _UNIT_SCALE:
             raise ValueError(f"Unsupported geom1 lengthUnit {unit!r}; expected nm, um or m")
         self.xy_scale = _UNIT_SCALE[unit]
-        gtags = set(str(t) for t in geom.feature().tags())
+        # Kiểm tra nếu có khối blk1 đặt theo góc (base="corner") thì tâm ô nằm ở (P/2, P/2)
+        gtags = {str(t) for t in geom.feature().tags()}
         self.corner_cell = (
             "blk1" in gtags and str(geom.feature("blk1").getString("base")) == "corner"
         )
 
-        ptags = set(str(t) for t in comp.physics().tags())
+        # Nhận diện tag vật lý: ewfd (Wave Optics) hoặc emw (RF Module)
+        ptags = {str(t) for t in comp.physics().tags()}
         self.phys = "ewfd" if "ewfd" in ptags else "emw"
-        ctags = set(str(t) for t in comp.cpl().tags())
+        # Nhận diện toán tử tích phân kim loại; nếu không có thì tính gián tiếp qua 1 - Rtotal
+        ctags = {str(t) for t in comp.cpl().tags()}
         self.expr_R = f"{self.phys}.Rtotal"
         self.expr_AQ = (
             f"intop_metal({self.phys}.Qh)/P_in"
@@ -77,10 +85,12 @@ class ComsolEvaluator:
             else f"1-{self.expr_R}"
         )
 
+        # Kiểm tra nút study std1: tắt Parametric Sweep nếu có để tránh quét chồng chéo
         std = self.model.java.study("std1")
-        stags = set(str(t) for t in std.feature().tags())
+        stags = {str(t) for t in std.feature().tags()}
         if "param" in stags:
-            std.feature("param").active(False)  # sweep is handled via freq plist
+            std.feature("param").active(False)
+        # Đặt đơn vị tần số của bước Frequency Domain về Hz cho khớp với plist
         std.feature("freq").set("punit", "Hz")
 
         log.info(
@@ -94,27 +104,32 @@ class ComsolEvaluator:
         )
 
     def _set_top_layer(self, polygons: list[BaseGeometry], offset_nm: float) -> None:
-        """Replace all features in work plane ``wp1`` by the given shapely polygons."""
+        """Xoá hình cũ trong mặt phẳng làm việc ``wp1`` và vẽ lại các đa giác Shapely mới."""
         import jpype
 
         wp = self.model.java.component("comp1").geom("geom1").feature(self.wp_tag).geom()
+        # Xoá toàn bộ feature 2D hiện có trong wp1 trước khi dựng lại
         for tag in list(wp.feature().tags()):
             wp.feature().remove(tag)
 
         def poly(tag: str, ring) -> str:
+            """Tạo một nút Polygon trong wp1 từ đường viền ``ring`` của Shapely."""
+            # Bỏ đỉnh cuối (trùng đỉnh đầu), dịch tâm (nếu corner) và đổi sang đơn vị của geom1
             xy = (np.asarray(ring.coords)[:-1] + offset_nm) * self.xy_scale
             f = wp.create(tag, "Polygon")
             f.set("source", "table")
+            # jpype.JArray(jpype.JDouble, 2): ép mảng 2D Python thành double[][] của Java
             f.set("table", jpype.JArray(jpype.JDouble, 2)(xy.tolist()))
             return tag
 
         objs: list[str] = []
-        # fix: flatten MultiPolygons (e.g. a star whose erosion splits into pieces)
+        # Tách MultiPolygon thành các Polygon đơn (phòng trường hợp co hình thái làm đứt mảnh)
         parts = [g for p in polygons for g in getattr(p, "geoms", [p])]
         for k, p in enumerate(parts):
             ext = poly(f"pe{k}", p.exterior)
             holes = [poly(f"ph{k}_{h}", r) for h, r in enumerate(p.interiors)]
             if holes:
+                # Nếu đa giác có lỗ bên trong (tràng hoa) -> dùng phép hiệu Difference
                 dif = wp.create(f"dif{k}", "Difference")
                 dif.selection("input").set([ext])
                 dif.selection("input2").set(holes)
@@ -122,35 +137,45 @@ class ComsolEvaluator:
             else:
                 objs.append(ext)
         if len(objs) > 1:
+            # Nếu có nhiều phần rời nhau (tràng hoa + nhuỵ) -> gộp bằng Union, bỏ biên trong
             uni = wp.create("uni", "Union")
             uni.selection("input").set(objs)
+            # jpype.JBoolean(False): tránh lỗi trùng nạp (ambiguous overload) với int trong JPype
             uni.set("intbnd", jpype.JBoolean(False))
 
     def __call__(
         self, d: Design, shapes: Shapes, lam_um: np.ndarray
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """Cập nhật tham số & hình học, chạy mô phỏng COMSOL và trích xuất phổ A_Q, 1-R."""
         m = self.model
+        # Ghi các tham số hình học toàn cục (P, t_d/td, t_m/tm)
         for k, pname in self.par_map.items():
             m.parameter(pname, f"{d[k]:.3f}[nm]")
         if self.has_mat_id:
             m.parameter("mat_id", str(d["mat"]))
         if self.has_gam_scale:
             m.parameter("gam_scale", f"{float(d.get('gam_scale', 1.0)):.4g}")
+        # Nếu ô đơn vị đặt theo góc thì dịch đa giác sang tâm (P/2, P/2)
         offset_nm = d["P"] / 2.0 if self.corner_cell else 0.0
         self._set_top_layer(shapes.polygons, offset_nm)
+        # Quy đổi lưới bước sóng [µm] sang tần số [Hz] và ghi vào danh sách plist
         freqs = C0 / (lam_um * 1e-6)
         m.java.study("std1").feature("freq").set(
             "plist", " ".join(f"{f:.8e}" for f in np.sort(freqs))
         )
         try:
+            # Dựng hình học -> chia lưới -> giải bài toán miền tần số
             m.build()
             m.mesh()
             m.solve(self.study)
+            # np.atleast_1d(): đảm bảo kết quả luôn là mảng 1D ngay cả khi chỉ có 1 tần số
             f = np.atleast_1d(m.evaluate("freq", "Hz", dataset=self.ds))
             A_Q = np.atleast_1d(m.evaluate(self.expr_AQ, dataset=self.ds))
             R = np.atleast_1d(m.evaluate(self.expr_R, dataset=self.ds))
         finally:
-            m.clear()  # drop solution and mesh so memory does not grow per individual
+            # m.clear(): xoá lưới và nghiệm sau mỗi cá thể để RAM không tăng theo số thế hệ
+            m.clear()
+        # Quy đổi tần số nghiệm về bước sóng [µm] và sắp xếp tăng dần
         lam = C0 / f * 1e6
         order = np.argsort(lam)
         return lam[order], np.real(A_Q[order]), np.real(1 - R[order])

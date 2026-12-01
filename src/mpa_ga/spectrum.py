@@ -1,4 +1,4 @@
-"""Wavelength grid, spectral metrics (Eq. 17), fitness (Eqs. 18-19) and acceptance (Table 4)."""
+"""Lưới bước sóng, trích xuất đặc trưng phổ (17), hàm thích nghi (18)–(19) và ngưỡng Bảng 4."""
 
 from __future__ import annotations
 
@@ -10,41 +10,51 @@ import numpy as np
 
 from .config import TargetConfig, ThresholdConfig
 
-C0 = 299_792_458.0  # speed of light [m/s]
+# Tốc độ ánh sáng trong chân không c0 [m/s]
+C0 = 299_792_458.0
 
 
 def wavelength_grid(tc: TargetConfig) -> np.ndarray:
-    """Non-uniform grid [um]: dense +/-3 %, medium +/-10 % around targets, sparse 2-6 um."""
+    """Sinh lưới bước sóng không đều [µm]: dày ±3 %, trung bình ±10 % quanh mục tiêu, thưa 2–6."""
     segs = []
     for lt in tc.targets:
-        segs.append(np.arange(lt * 0.97, lt * 1.03, lt * 0.002))  # dense
-        segs.append(np.arange(lt * 0.90, lt * 1.10, lt * 0.01))  # medium
-    segs.append(np.arange(2.0, 6.0001, 0.1))  # sparse
+        # np.arange(): tạo dãy bước sóng cách đều theo bước tương ứng
+        segs.append(np.arange(lt * 0.97, lt * 1.03, lt * 0.002))  # vùng đỉnh: bước 0.2 %
+        segs.append(np.arange(lt * 0.90, lt * 1.10, lt * 0.01))  # vùng sườn: bước 1 %
+    segs.append(np.arange(2.0, 6.0001, 0.1))  # toàn dải ngoài: bước 0.1 µm
+    # np.concatenate(): nối các đoạn; np.round(..., 4): làm tròn; np.unique(): bỏ trùng và sắp tăng
     return np.unique(np.round(np.concatenate(segs), 4))
 
 
 def band_metrics(lam: np.ndarray, A: np.ndarray, lt: float, win_rel: float) -> dict[str, float]:
-    """Peak position, absorption at target, FWHM and Q inside window W_k (Eq. 17)."""
+    """Trích xuất vị trí đỉnh, A(λ_k), FWHM và Q trong cửa sổ W_k theo công thức (17)."""
+    # Lọc các điểm nằm trong cửa sổ tìm kiếm W_k = [lt*(1 - win_rel), lt*(1 + win_rel)]
     sel = (lam >= lt * (1 - win_rel)) & (lam <= lt * (1 + win_rel))
     l, a = lam[sel], A[sel]
+    # np.interp(): nội suy tuyến tính để lấy độ hấp thụ tại đúng bước sóng mục tiêu lt
     a_t = float(np.interp(lt, lam, A))
-    if l.size < 2:  # fix: guard against an empty window (not in the paper's listing)
+    if l.size < 2:
+        # Bảo vệ khi cửa sổ không đủ điểm: gán độ rộng tối đa (2 * win_rel * lt)
         fw = 2 * win_rel * lt
         return dict(A_t=a_t, A_pk=a_t, l_pk=lt, fwhm=fw, Q=lt / fw, detune=0.0)
+    # np.argmax(): tìm chỉ số của cực đại đỉnh hấp thụ trong cửa sổ
     i = int(np.argmax(a))
     a_pk, l_pk = a[i], l[i]
+    # Mức nửa cực đại để tính độ rộng phổ FWHM
     half = a_pk / 2
 
     def cross(j_range: range) -> float | None:
+        """Tìm giao điểm với đường A = half bằng nội suy tuyến tính từ đỉnh đi về hai phía."""
         for j in j_range:
             if a[j] < half:
                 k = j + 1 if j_range.step == -1 else j - 1
                 return float(l[j] + (half - a[j]) * (l[k] - l[j]) / (a[k] - a[j]))
         return None
 
+    # Tìm điểm cắt nửa cực đại bên trái (lo) và bên phải (hi) của đỉnh
     lo = cross(range(i, -1, -1))
     hi = cross(range(i, len(a)))
-    # no half-maximum point inside the window -> penalise as a broad peak (0.16 * lambda_k)
+    # Nếu không tìm thấy điểm nửa cực đại trong cửa sổ -> phạt bằng FWHM = 0.16 * λ_k
     fwhm = (hi - lo) if (lo is not None and hi is not None) else 2 * win_rel * lt
     return dict(
         A_t=a_t,
@@ -57,29 +67,35 @@ def band_metrics(lam: np.ndarray, A: np.ndarray, lt: float, win_rel: float) -> d
 
 
 def off_band_mask(lam: np.ndarray, tc: TargetConfig) -> np.ndarray:
-    """Omega_off of Eq. (19)."""
+    """Trả về mặt nạ boolean xác định vùng ngoài dải Ω_off theo công thức (19)."""
+    # np.ones_like(..., bool): tạo mảng toàn True cùng kích thước với lam
     off = np.ones_like(lam, bool)
     for lt, Qr in zip(tc.targets, tc.Q_ref, strict=True):
+        # Loại bỏ vùng lân cận ±3*λ_k/Q_ref quanh mỗi bước sóng mục tiêu
         off &= np.abs(lam - lt) > 3 * lt / Qr
     return off
 
 
 @dataclass
 class FitnessResult:
+    """Kết quả tính hàm thích nghi gồm tổng điểm F, chỉ số 2 dải và hấp thụ ngoài dải."""
+
     F: float
     mets: list[dict[str, float]]
     A_off: float
 
 
 def fitness(lam: np.ndarray, A: np.ndarray, tc: TargetConfig) -> FitnessResult:
-    """F(x) = sqrt(f1 f2) - alpha * mean(A_off), f_k = A_k (1 - exp(-Q_k / Q_ref,k))."""
+    """Tính F(x) = sqrt(f1 * f2) - α * mean(A_off) với f_k = A_k * (1 - exp(-Q_k / Q_ref,k))."""
     mets, f = [], []
     for lt, Qr in zip(tc.targets, tc.Q_ref, strict=True):
         m = band_metrics(lam, A, lt, tc.win_rel)
         mets.append(m)
+        # Thừa số 1 - exp(-Q/Q_ref) bão hoà dần, tránh GA hy sinh A để ép Q quá cao
         f.append(m["A_t"] * (1 - math.exp(-m["Q"] / Qr)))
     off = off_band_mask(lam, tc)
     A_off = float(A[off].mean()) if off.any() else 0.0
+    # Trung bình nhân sqrt(f1 * f2) buộc thiết kế phải hấp thụ cả 2 dải mới có điểm cao
     F = math.sqrt(max(f[0], 0) * max(f[1], 0)) - tc.alpha_off * A_off
     return FitnessResult(F=F, mets=mets, A_off=A_off)
 
@@ -87,10 +103,10 @@ def fitness(lam: np.ndarray, A: np.ndarray, tc: TargetConfig) -> FitnessResult:
 def meets_thresholds(
     result: dict[str, Any], tc: TargetConfig, th: ThresholdConfig
 ) -> tuple[bool, list[str]]:
-    """Check the 'threshold' column of Table 4 that can be computed from a spectrum.
+    """Kiểm tra các tiêu chí cột 'Ngưỡng' của Bảng 4 tính được từ phổ một cá thể.
 
-    Returns (passed, list_of_failed_criteria). Angle robustness and fabrication tolerance
-    are checked separately (``mpa-ga verify``).
+    Trả về ``(đạt_hay_không, danh_sách_tiêu_chí_chưa_đạt)``. Độ bền góc tới và dung sai
+    chế tạo được kiểm tra riêng ở lệnh ``mpa-ga verify``.
     """
     if not result.get("ok"):
         return False, ["infeasible or failed"]
