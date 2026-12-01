@@ -38,78 +38,36 @@ Sau khi cài ở chế độ editable (`-e`), hệ thống cung cấp lệnh CLI
 
 ```
 metamaterial-absorber-ga/
-├── .gitignore
-├── pyproject.toml
-├── README.md
-├── configs/
-│   └── default.toml
-├── templates/
-│   └── .gitkeep
-├── runs/                          # (tự tạo khi chạy) lưu kết quả từng lần chạy
-└── src/
-    └── mpa_ga/
-        ├── __init__.py
-        ├── __main__.py
-        ├── cli.py
-        ├── config.py
-        ├── genes.py
-        ├── geometry.py
-        ├── spectrum.py
-        ├── evaluation.py
-        ├── operators.py
-        ├── ga.py
-        ├── refine.py
-        ├── verify.py
-        ├── plotting.py
-        ├── template.py
-        ├── io.py
-        └── evaluators/
-            ├── __init__.py
-            ├── comsol.py
-            └── mock.py
+├── .gitignore                 # Loại trừ file tạm Python, runs/, *.png, templates/*.mph, IDE khỏi Git
+├── pyproject.toml             # Metadata package, yêu cầu Python >=3.12, dependencies, CLI mpa-ga, ruff
+├── README.md                  # Tài liệu cài đặt, cấu trúc mã nguồn, cách chạy và tiêu chí nghiệm thu
+├── configs/                   # Thư mục chứa file cấu hình TOML
+│   └── default.toml           # Tham số mặc định theo Bảng 4 & 5 (mục tiêu 4.4/2.2 um, GA, refine, verify)
+├── templates/                 # Thư mục lưu file mẫu COMSOL (.mph)
+│   └── .gitkeep               # Giữ chỗ để Git theo dõi thư mục rỗng templates/
+├── runs/                      # (tự tạo khi chạy) Lưu kết quả runs/<timestamp>/: log, JSON, CSV, PNG
+└── src/                       # Thư mục gốc mã nguồn (src-layout)
+    └── mpa_ga/                # Package Python chính
+        ├── __init__.py        # Khởi tạo package mpa_ga và khai báo __version__
+        ├── __main__.py        # Entry point cho `python -m mpa_ga`; gọi freeze_support() cho Windows
+        ├── cli.py             # CLI `mpa-ga` (build-template, run, refine, verify, plot)
+        ├── config.py          # Dataclass cấu hình, đọc TOML/JSON và ghi đè qua --set / CLI
+        ├── genes.py           # 13 gen (Bảng 3), decode/encode, repair Lamarck, LHS, 4 hạt giống tài liệu
+        ├── geometry.py        # Siêu công thức Gielis (tràng hoa-nhụy) và ràng buộc chế tạo (14)-(16)
+        ├── spectrum.py        # Lưới bước sóng 129 điểm, đặc trưng phổ (17), fitness (18)-(19), Bảng 4
+        ├── evaluation.py      # Đánh giá 1 cá thể (F=-1 / -0.5) và _WorkerState riêng mỗi tiến trình con
+        ├── operators.py       # Toán tử GA: giải đấu, lai ghép SBX (20), đột biến đa thức (21)
+        ├── ga.py              # Vòng lặp GA: cache, song song, elitism, di cư 10%, log CSV/JSON, dừng sớm
+        ├── refine.py          # Tinh chỉnh cục bộ Nelder-Mead (tối đa 40 đánh giá) trên các gen thực
+        ├── verify.py          # Kiểm chứng Mục 9: khớp CMT (9) và Monte Carlo dung sai chế tạo
+        ├── plotting.py        # Vẽ phổ hấp thụ A(lambda) (spectrum.png) và đường hội tụ (convergence.png)
+        ├── template.py        # Tạo mẫu COMSOL ban đầu (Phụ lục B: hình học, vật liệu, biến, intop_metal)
+        ├── io.py              # Tạo thư mục runs/<timestamp>/, đọc/ghi JSON và cấu hình logging
+        └── evaluators/        # Subpackage các bộ đánh giá phổ hấp thụ
+            ├── __init__.py    # Protocol Evaluator và factory make_evaluator() chọn COMSOL hoặc Mock
+            ├── comsol.py      # Điều khiển COMSOL qua MPh/JPype (dựng wp1, giải std1, trích xuất A_Q, 1-R)
+            └── mock.py        # Mô hình thay thế CMT (--mock) để kiểm thử pipeline không cần COMSOL
 ```
-
-### Thư mục & file ở gốc project
-
-| Đường dẫn | Vai trò |
-|---|---|
-| `.gitignore` | Loại trừ các file tạm của Python (`__pycache__/`, `.venv/`, `.ruff_cache/`), thư mục kết quả (`runs/`, `*.png`), file COMSOL dung lượng lớn (`templates/*.mph`, `*.mph.lock`, `*.recovery`) và cấu hình IDE khỏi Git. |
-| `pyproject.toml` | Khai báo metadata package `mpa-ga`, phiên bản Python yêu cầu (`>=3.12`), danh sách dependencies, optional extras (`plot`, `dev`), entry point CLI `mpa-ga = "mpa_ga.cli:main"`, và cấu hình linter/formatter `ruff`. |
-| `README.md` | Tài liệu hướng dẫn cài đặt, mô tả cấu trúc mã nguồn, quy trình chạy và tiêu chí nghiệm thu kết quả. |
-| `configs/` | Thư mục chứa các file cấu hình dạng TOML. |
-| `configs/default.toml` | Cấu hình mặc định bám sát Bảng 4 & Bảng 5 của đề bài (mục tiêu `4.4`/`2.2 µm`, tham số GA, ngưỡng nghiệm thu, cấu hình Nelder–Mead và Monte Carlo). |
-| `templates/` | Thư mục lưu các file mẫu COMSOL (`.mph`) được tạo bởi `build-template` và hoàn thiện trong COMSOL GUI. |
-| `templates/.gitkeep` | File giữ chỗ để Git theo dõi thư mục rỗng `templates/`. |
-| `runs/` | Thư mục tự động sinh ra khi chạy `mpa-ga run`; mỗi lần chạy tạo một thư mục con `runs/<timestamp>/` (hoặc `<timestamp>-mock/`) chứa log, cấu hình và kết quả JSON/CSV/PNG. |
-| `src/` | Thư mục gốc chứa mã nguồn theo chuẩn `src`-layout. |
-
-### Package `src/mpa_ga/`
-
-| File | Vai trò |
-|---|---|
-| `src/mpa_ga/__init__.py` | Khởi tạo package `mpa_ga` và khai báo `__version__`. |
-| `src/mpa_ga/__main__.py` | Điểm vào khi chạy `python -m mpa_ga`; gọi `multiprocessing.freeze_support()` trước `main()` để `ProcessPoolExecutor` hoạt động an toàn trên Windows. |
-| `src/mpa_ga/cli.py` | Định nghĩa giao diện dòng lệnh `mpa-ga` với 5 lệnh con: `build-template`, `run`, `refine`, `verify`, `plot`; xử lý hợp nhất cấu hình và kiểm tra tồn tại file `.mph`. |
-| `src/mpa_ga/config.py` | Định nghĩa các dataclass cấu hình (`Config`, `RunConfig`, `TargetConfig`, `GeometryConfig`, `GAConfig`, `ThresholdConfig`, `RefineConfig`, `VerifyConfig`) và hàm `load_config()` đọc TOML/JSON + ghi đè từ `--set` và CLI. |
-| `src/mpa_ga/genes.py` | Định nghĩa nhiễm sắc thể 13 gen (Bảng 3: `GENES`, `LO`, `HI`, `INT`), chuyển đổi `decode`/`encode`, sửa chữa Lamarck (`repair`), lấy mẫu `latin_hypercube()` và 4 cá thể hạt giống tài liệu `literature_seeds()`. |
-| `src/mpa_ga/geometry.py` | Tạo hình học tràng hoa–nhụy bằng siêu công thức Gielis (`superformula`, `sf_polygon`) và kiểm tra ràng buộc chế tạo (14)–(16) qua phép co/mở hình thái (`build_shapes`, `Shapes`). |
-| `src/mpa_ga/spectrum.py` | Sinh lưới bước sóng 129 điểm không đều (`wavelength_grid`), trích xuất đặc trưng phổ công thức (17) (`band_metrics`), tính hàm thích nghi (18)–(19) (`fitness`) và kiểm tra ngưỡng Bảng 4 (`meets_thresholds`). |
-| `src/mpa_ga/evaluation.py` | Đánh giá một cá thể (`evaluate_design`), xử lý cá thể không khả thi (`F_INFEASIBLE = -1.0`) hoặc lỗi solver (`F_FAILED = -0.5`), và quản lý `_WorkerState` riêng cho từng tiến trình con (`init_worker`, `worker_evaluate`). |
-| `src/mpa_ga/operators.py` | Các toán tử di truyền cho GA mã hoá thực (Mục 7.1): chọn lọc giải đấu (`tournament`), lai ghép SBX công thức (20) (`sbx`), và đột biến đa thức công thức (21) (`poly_mutation`). |
-| `src/mpa_ga/ga.py` | Vòng lặp GA chính (`GeneticAlgorithm`): khởi tạo quần thể, cache kết quả (gen làm tròn 0,1), đánh giá song song, elitism, di cư 10%, ghi `ga_log.csv` (top-5 mỗi thế hệ) và `ga_best.json`, kiểm tra 3 điều kiện dừng. |
-| `src/mpa_ga/refine.py` | Tinh chỉnh cục bộ kiểu memetic (`refine`) bằng thuật toán Nelder–Mead (tối đa 40 lần đánh giá) trên các gen thực trong toạ độ chuẩn hoá, giữ cố định gen nguyên. |
-| `src/mpa_ga/verify.py` | Kiểm chứng tự động sau tối ưu (Mục 9): khớp hàm Lorentzian CMT công thức (9) (`cmt_fit`) và mô phỏng Monte Carlo dung sai chế tạo (`verify`), đồng thời liệt kê các bước cần kiểm tra thủ công trong COMSOL. |
-| `src/mpa_ga/plotting.py` | Vẽ biểu đồ phổ hấp thụ $A_Q(\lambda)$, $1 - R(\lambda)$, vùng ngoài dải (`spectrum.png`) và đường hội tụ `best F` / `mean F` (`convergence.png`). |
-| `src/mpa_ga/template.py` | Tạo file mẫu COMSOL ban đầu (`build_template`, Phụ lục B): tham số toàn cục, hình học 3D ô đơn vị, selection `s_metal`/`s_port`, biến tán sắc Drude/Sellmeier, vật liệu và toán tử tích phân `intop_metal`. |
-| `src/mpa_ga/io.py` | Các tiện ích tạo thư mục `runs/<timestamp>/` (`new_run_dir`), đọc/ghi JSON hỗ trợ kiểu `numpy`/`Path` (`save_json`, `load_json`) và cấu hình `logging` ra màn hình + file (`setup_logging`). |
-
-### Subpackage `src/mpa_ga/evaluators/`
-
-| File | Vai trò |
-|---|---|
-| `src/mpa_ga/evaluators/__init__.py` | Định nghĩa giao diện `Evaluator` (Protocol) và factory `make_evaluator(cfg)` chọn `MockEvaluator` hoặc `ComsolEvaluator`. |
-| `src/mpa_ga/evaluators/comsol.py` | `ComsolEvaluator`: khởi động một phiên COMSOL qua `mph.start`, nạp template một lần, dựng lại đa giác trên `wp1` bằng Java API (hỗ trợ cả `MultiPolygon`), chạy nghiên cứu `std1`, trích xuất $A_Q$ và $1-R$, và gọi `model.clear()` trong `finally`. |
-| `src/mpa_ga/evaluators/mock.py` | `MockEvaluator`: mô hình thay thế dựa trên lý thuyết mode ghép (CMT) để kiểm thử toàn bộ pipeline (GA, refine, verify, plot) mà không cần COMSOL. |
 
 ---
 
