@@ -29,6 +29,8 @@ class RunConfig:
     seed: int = 1
     # Thư mục gốc chứa các thư mục con runs/<timestamp>/
     out_dir: str = "runs"
+    # Số tần số giải mỗi lượt để in tiến độ % (0 = giải 1 lần cả lưới)
+    freq_batch: int = 16
 
 
 # --- Nhóm tham số phổ mục tiêu (Mục 6.3, 6.4) --------------------------------
@@ -42,6 +44,8 @@ class TargetConfig:
     win_rel: float = 0.08
     # Trọng số phạt hấp thụ ngoài dải α trong công thức (18)
     alpha_off: float = 0.5
+    # Bước nhảy lấy mẫu thưa lưới bước sóng khi test nhanh (1 = đủ 129 điểm)
+    grid_stride: int = 1
 
 
 # --- Nhóm tham số ràng buộc hình học & chế tạo (Mục 6.2) ----------------------

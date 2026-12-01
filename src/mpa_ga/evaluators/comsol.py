@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import time
 from pathlib import Path
 
 import numpy as np
@@ -30,6 +31,7 @@ class ComsolEvaluator:
         self,
         template: str | Path,
         cores: int = 1,
+        freq_batch: int = 16,
         wp_tag: str = "wp1",
         study: str = "Study 1",
         dataset: str = "Study 1//Solution 1",
@@ -44,6 +46,7 @@ class ComsolEvaluator:
         self.client = mph.start(cores=cores)
         # self.client.load(): nạp file .mph vào bộ nhớ COMSOL
         self.model = self.client.load(str(template))
+        self.freq_batch = freq_batch
         self.wp_tag = wp_tag
         self.study = study
         self.ds = dataset
@@ -158,27 +161,42 @@ class ComsolEvaluator:
         # Nếu ô đơn vị đặt theo góc thì dịch đa giác sang tâm (P/2, P/2)
         offset_nm = d["P"] / 2.0 if self.corner_cell else 0.0
         self._set_top_layer(shapes.polygons, offset_nm)
-        # Quy đổi lưới bước sóng [µm] sang tần số [Hz] và ghi vào danh sách plist
-        freqs = C0 / (lam_um * 1e-6)
-        m.java.study("std1").feature("freq").set(
-            "plist", " ".join(f"{f:.8e}" for f in np.sort(freqs))
-        )
+        # Quy đổi lưới bước sóng [µm] sang tần số [Hz] và sắp xếp tăng dần
+        freqs = np.sort(C0 / (lam_um * 1e-6))
+        freq_node = m.java.study("std1").feature("freq")
+        # Chia danh sách tần số thành các lô nhỏ để in tiến độ % mà vẫn giữ nguyên 1 lưới
+        step = len(freqs) if self.freq_batch <= 0 else self.freq_batch
+        batches = [freqs[i : i + step] for i in range(0, len(freqs), step)]
+        f_parts, aq_parts, r_parts = [], [], []
+        done = 0
         try:
-            # Dựng hình học -> chia lưới -> giải bài toán miền tần số
+            # Dựng hình học và chia lưới 1 lần duy nhất cho toàn bộ các lô tần số
             log.info("COMSOL: build() + mesh() (P=%.1f nm, %d freqs)...", d["P"], len(freqs))
             m.build()
             m.mesh()
-            log.info("COMSOL: solve(%s)...", self.study)
-            m.solve(self.study)
-            log.info("COMSOL: solve() finished, evaluating...")
-            # np.atleast_1d(): đảm bảo kết quả luôn là mảng 1D ngay cả khi chỉ có 1 tần số
-            f = np.atleast_1d(m.evaluate("freq", "Hz", dataset=self.ds))
-            A_Q = np.atleast_1d(m.evaluate(self.expr_AQ, dataset=self.ds))
-            R = np.atleast_1d(m.evaluate(self.expr_R, dataset=self.ds))
+            for batch in batches:
+                t_b = time.perf_counter()
+                freq_node.set("plist", " ".join(f"{val:.8e}" for val in batch))
+                m.solve(self.study)
+                # np.atleast_1d(): đảm bảo kết quả luôn là mảng 1D ngay cả khi chỉ có 1 tần số
+                f_parts.append(np.atleast_1d(m.evaluate("freq", "Hz", dataset=self.ds)))
+                aq_parts.append(np.atleast_1d(m.evaluate(self.expr_AQ, dataset=self.ds)))
+                r_parts.append(np.atleast_1d(m.evaluate(self.expr_R, dataset=self.ds)))
+                done += len(batch)
+                log.info(
+                    "COMSOL: solved %d/%d freqs (%.0f%%) in %.1fs",
+                    done,
+                    len(freqs),
+                    100.0 * done / len(freqs),
+                    time.perf_counter() - t_b,
+                )
         finally:
             # m.clear(): xoá lưới và nghiệm sau mỗi cá thể để RAM không tăng theo số thế hệ
             m.clear()
-        # Quy đổi tần số nghiệm về bước sóng [µm] và sắp xếp tăng dần
+        # Ghép kết quả các lô, quy đổi tần số về bước sóng [µm] và sắp xếp tăng dần
+        f = np.concatenate(f_parts)
+        A_Q = np.concatenate(aq_parts)
+        R = np.concatenate(r_parts)
         lam = C0 / f * 1e6
         order = np.argsort(lam)
         return lam[order], np.real(A_Q[order]), np.real(1 - R[order])

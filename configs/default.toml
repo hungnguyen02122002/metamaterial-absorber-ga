@@ -9,12 +9,14 @@ cores = 1            # cores per COMSOL session
 mock = false         # true -> CMT surrogate, no COMSOL needed
 seed = 1
 out_dir = "runs"     # each run writes to runs/<timestamp>/
+freq_batch = 16      # frequencies per solve() call to log % progress (0 = all at once)
 
 [target]
 targets = [4.4, 2.2]   # target wavelengths [um]
 Q_ref = [20.0, 20.0]   # reference Q for scoring, Eq. (18)
 win_rel = 0.08         # half-width of peak search window W_k
 alpha_off = 0.5        # off-band penalty weight
+grid_stride = 1        # 1 = full 129 points; >1 = faster coarse test grid
 
 [geometry]
 w_min = 100.0          # min feature size [nm]

@@ -23,7 +23,11 @@ def wavelength_grid(tc: TargetConfig) -> np.ndarray:
         segs.append(np.arange(lt * 0.90, lt * 1.10, lt * 0.01))  # vùng sườn: bước 1 %
     segs.append(np.arange(2.0, 6.0001, 0.1))  # toàn dải ngoài: bước 0.1 µm
     # np.concatenate(): nối các đoạn; np.round(..., 4): làm tròn; np.unique(): bỏ trùng và sắp tăng
-    return np.unique(np.round(np.concatenate(segs), 4))
+    lam = np.unique(np.round(np.concatenate(segs), 4))
+    if tc.grid_stride > 1:
+        # Khi test nhanh (grid_stride > 1): lấy thưa nhưng luôn giữ lại đúng các bước sóng mục tiêu
+        lam = np.unique(np.concatenate([lam[:: tc.grid_stride], np.asarray(tc.targets, float)]))
+    return lam
 
 
 def band_metrics(lam: np.ndarray, A: np.ndarray, lt: float, win_rel: float) -> dict[str, float]:
