@@ -94,3 +94,10 @@ def worker_evaluate(x: np.ndarray, extra: dict[str, Any] | None = None) -> dict[
     if _STATE is None:
         raise RuntimeError("worker not initialised")
     return evaluate_design(x, _STATE.evaluator, _STATE.cfg, _STATE.lam, extra)
+
+
+def get_active_evaluator(cfg: Config) -> Evaluator:
+    """Dùng lại phiên COMSOL đang mở trong tiến trình hiện tại (nếu có), tránh mở lần 2."""
+    if _STATE is not None:
+        return _STATE.evaluator
+    return make_evaluator(cfg)

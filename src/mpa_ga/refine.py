@@ -10,28 +10,30 @@ import numpy as np
 # scipy.optimize.minimize: bộ tối ưu không cần đạo hàm Nelder–Mead
 from scipy.optimize import minimize
 
+from .cache import EvalCache
 from .config import Config
-from .evaluation import evaluate_design
-from .evaluators import make_evaluator
+from .evaluation import evaluate_design, get_active_evaluator
 from .genes import HI, INT, LO, decode, repair
 from .spectrum import meets_thresholds, wavelength_grid
 
 log = logging.getLogger(__name__)
 
 
-def refine(x0: np.ndarray, cfg: Config) -> dict[str, Any]:
+def refine(x0: np.ndarray, cfg: Config, cache: EvalCache | None = None) -> dict[str, Any]:
     """Tinh chỉnh cá thể ``x0`` với tối đa ``cfg.refine.max_eval`` lần đánh giá.
 
-    Các gen thực được tối ưu trong toạ độ chuẩn hoá u = (x - LO) / (HI - LO) để bước
-    simplex đồng đều giữa các gen; mọi điểm thử đều đi qua ``repair``.
+    Dùng lại phiên COMSOL đang mở (nếu có) và ``cache`` của GA để không giải lại các điểm
+    đã mô phỏng. Các gen thực được tối ưu trong toạ độ chuẩn hoá u = (x - LO)/(HI - LO).
     """
-    evaluator = make_evaluator(cfg)
+    evaluator = get_active_evaluator(cfg)
     lam = wavelength_grid(cfg.target)
     # Mặt nạ chọn 10 gen số thực (loại trừ 3 gen nguyên m_o, m_i, mat)
     real = ~INT
     span = HI[real] - LO[real]
     x0 = repair(np.asarray(x0, float), cfg.geometry)
-    cache: dict[tuple[float, ...], dict[str, Any]] = {}
+    if cache is None:
+        cache = EvalCache(None, cfg.ga.cache_round)
+    tried: list[tuple[float, ...]] = []
     trace: list[float] = []
 
     def to_x(u: np.ndarray) -> np.ndarray:
@@ -41,9 +43,10 @@ def refine(x0: np.ndarray, cfg: Config) -> dict[str, Any]:
         return repair(x, cfg.geometry)
 
     def objective(u: np.ndarray) -> float:
-        """Hàm mục tiêu cần cực tiểu hoá (-F) cho Nelder-Mead, có dùng cache."""
+        """Hàm mục tiêu cần cực tiểu hoá (-F) cho Nelder-Mead, dùng chung cache với GA."""
         x = to_x(u)
-        key = tuple(np.round(x, cfg.ga.cache_round).tolist())
+        key = cache.key(x)
+        tried.append(key)
         if key not in cache:
             cache[key] = evaluate_design(np.array(key), evaluator, cfg, lam)
             trace.append(cache[key]["F"])
@@ -63,8 +66,8 @@ def refine(x0: np.ndarray, cfg: Config) -> dict[str, Any]:
         method="Nelder-Mead",
         options=dict(maxfev=cfg.refine.max_eval, initial_simplex=simplex, xatol=1e-3, fatol=1e-4),
     )
-    # Lấy điểm tốt nhất trong toàn bộ các điểm đã đánh giá (gồm cả x0 để không bị tệ đi)
-    best_key = max(cache, key=lambda k: cache[k]["F"])
+    # Lấy điểm tốt nhất trong các điểm Nelder-Mead đã thử (gồm cả x0 để không bị tệ đi)
+    best_key = max(tried, key=lambda k: cache[k]["F"])
     x_best, r_best = np.array(best_key), cache[best_key]
     passed, failed = meets_thresholds(r_best, cfg.target, cfg.threshold)
     log.info("refine done: F = %.4f (%d evals), passed = %s", r_best["F"], len(trace), passed)

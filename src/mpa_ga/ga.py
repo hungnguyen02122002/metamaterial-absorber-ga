@@ -13,6 +13,7 @@ from typing import Any
 
 import numpy as np
 
+from .cache import EvalCache
 from .config import Config
 from .evaluation import F_INFEASIBLE, init_worker, worker_evaluate
 from .genes import N_GENES, NAMES, decode, latin_hypercube, literature_seeds, repair
@@ -36,26 +37,37 @@ class GeneticAlgorithm:
         self.rng = np.random.default_rng(cfg.run.seed)
         # Xác suất đột biến mỗi gen p_m = 1 / 13
         self.pm = 1.0 / N_GENES
-        # Bộ nhớ đệm lưu kết quả đã mô phỏng theo khoá gen làm tròn
-        self.cache: dict[tuple[float, ...], dict[str, Any]] = {}
+        # Bộ nhớ đệm bền vững trên đĩa (eval_cache.jsonl), tự nạp lại nếu --resume
+        self.cache = EvalCache(self.run_dir / "eval_cache.jsonl", cfg.ga.cache_round)
         # Bộ đếm số lần gọi mô phỏng thực sự (không tính các cá thể bị loại hình học / trùng cache)
-        self.n_sim = 0
+        self.n_sim = sum(1 for k in self.cache if self.cache[k]["F"] != F_INFEASIBLE)
 
     # ------------------------------------------------------------------ các hàm phụ trợ
-    def _key(self, x: np.ndarray) -> tuple[float, ...]:
-        """Tạo khoá bộ nhớ đệm bất biến bằng cách làm tròn gen và chuyển sang tuple."""
-        return tuple(float(v) for v in np.round(x, self.cfg.ga.cache_round))
-
     def _evaluate(self, map_fn: Any, pop: np.ndarray) -> list[dict[str, Any]]:
-        """Đánh giá quần thể: tra cache trước, chỉ gửi các cá thể mới sang ``map_fn``."""
-        keys = [self._key(x) for x in pop]
+        """Đánh giá quần thể: tra cache trước, chỉ gửi cá thể mới sang ``map_fn`` và in ETA."""
+        keys = [self.cache.key(x) for x in pop]
         # dict.fromkeys(keys): giữ thứ tự và loại bỏ các khoá trùng nhau trong cùng thế hệ
         todo = [k for k in dict.fromkeys(keys) if k not in self.cache]
-        # map_fn: chạy song song (ex.map) hoặc tuần tự trong tiến trình chính khi workers == 1
-        for k, r in zip(todo, map_fn(worker_evaluate, [np.array(k) for k in todo]), strict=True):
-            self.cache[k] = r
-            if r["F"] != F_INFEASIBLE:  # chỉ đếm các cá thể thực sự qua bước mô phỏng
-                self.n_sim += 1
+        if todo:
+            t0 = time.perf_counter()
+            n_todo = len(todo)
+            for idx, (k, r) in enumerate(
+                zip(todo, map_fn(worker_evaluate, [np.array(k) for k in todo]), strict=True), 1
+            ):
+                # Lưu ngay vào cache (và xả xuống eval_cache.jsonl)
+                self.cache[k] = r
+                if r["F"] != F_INFEASIBLE:  # chỉ đếm các cá thể thực sự qua bước mô phỏng
+                    self.n_sim += 1
+                elapsed = time.perf_counter() - t0
+                eta = elapsed / idx * (n_todo - idx)
+                log.info(
+                    "gen eval %2d/%d  F = %.4f  elapsed = %.0fs  ETA = %.0fs",
+                    idx,
+                    n_todo,
+                    r["F"],
+                    elapsed,
+                    eta,
+                )
         return [self.cache[k] for k in keys]
 
     def _initial_population(self) -> np.ndarray:

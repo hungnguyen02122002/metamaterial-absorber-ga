@@ -87,25 +87,35 @@ def cmd_build_template(a: argparse.Namespace) -> None:
 
 
 def cmd_run(a: argparse.Namespace) -> None:
-    """Thực thi lệnh ``mpa-ga run``: chạy GA, tuỳ chọn tinh chỉnh Nelder-Mead và vẽ đồ thị."""
+    """Thực thi lệnh ``mpa-ga run``: chạy GA (hoặc --resume), tuỳ chọn refine và plot."""
     from .ga import GeneticAlgorithm
 
-    cfg = _resolve_config(a)
-    _check_template(cfg)
-    # Tạo thư mục runs/<timestamp>[-mock]/ để lưu toàn bộ kết quả lần chạy này
-    run_dir = new_run_dir(cfg.run.out_dir, "mock" if cfg.run.mock else "")
-    setup_logging(run_dir / "run.log", a.verbose)
-    # Lưu lại bản cấu hình đầy đủ để các bước refine/verify/plot sau dùng lại
-    save_json(run_dir / "config.json", cfg.to_dict())
-    log.info("run directory: %s", run_dir)
+    if a.resume is not None:
+        run_dir = Path(a.resume)
+        if not run_dir.is_dir():
+            sys.exit(f"Run directory not found: {run_dir}")
+        cfg = _resolve_config(a, run_dir / "config.json")
+        _check_template(cfg)
+        setup_logging(run_dir / "run.log", a.verbose)
+        log.info("resuming run directory: %s", run_dir)
+    else:
+        cfg = _resolve_config(a)
+        _check_template(cfg)
+        # Tạo thư mục runs/<timestamp>[-mock]/ để lưu toàn bộ kết quả lần chạy này
+        run_dir = new_run_dir(cfg.run.out_dir, "mock" if cfg.run.mock else "")
+        setup_logging(run_dir / "run.log", a.verbose)
+        # Lưu lại bản cấu hình đầy đủ để các bước refine/verify/plot sau dùng lại
+        save_json(run_dir / "config.json", cfg.to_dict())
+        log.info("run directory: %s", run_dir)
 
-    # Chạy vòng lặp thuật toán di truyền chính
-    best = GeneticAlgorithm(cfg, run_dir).run()
+    # Chạy vòng lặp thuật toán di truyền chính (tự nạp eval_cache.jsonl nếu resume)
+    ga = GeneticAlgorithm(cfg, run_dir)
+    best = ga.run()
     if a.refine:
         from .refine import refine
 
-        # np.asarray(): đổi list toạ độ gen best["x"] sang mảng NumPy cho Nelder-Mead
-        refined = refine(np.asarray(best["x"]), cfg)
+        # Truyền cache của GA (và dùng lại phiên COMSOL đang mở nếu workers <= 1)
+        refined = refine(np.asarray(best["x"]), cfg, cache=ga.cache)
         save_json(run_dir / "refine_best.json", refined)
         # Chỉ thay thế kết quả tốt nhất nếu bước refine thực sự cải thiện (hoặc bằng) F
         best = refined if refined["result"]["F"] >= best["result"]["F"] else best
@@ -116,6 +126,7 @@ def cmd_run(a: argparse.Namespace) -> None:
 
 def cmd_refine(a: argparse.Namespace) -> None:
     """Thực thi lệnh ``mpa-ga refine <ga_best.json>``: tinh chỉnh cục bộ kết quả đã lưu."""
+    from .cache import EvalCache
     from .refine import refine
 
     best_path = Path(a.best)
@@ -123,7 +134,8 @@ def cmd_refine(a: argparse.Namespace) -> None:
     cfg = _resolve_config(a, best_path.parent / "config.json")
     _check_template(cfg)
     setup_logging(best_path.parent / "refine.log", a.verbose)
-    refined = refine(np.asarray(load_json(best_path)["x"]), cfg)
+    cache = EvalCache(best_path.parent / "eval_cache.jsonl", cfg.ga.cache_round)
+    refined = refine(np.asarray(load_json(best_path)["x"]), cfg, cache=cache)
     out = save_json(best_path.parent / "refine_best.json", refined)
     log.info("saved %s", out)
 
@@ -188,6 +200,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--gens", type=int, help="max generations")
     p.add_argument("--pop", type=int, help="population size")
     p.add_argument("--out-dir", help="base directory for run outputs")
+    p.add_argument("--resume", type=Path, help="resume an interrupted runs/<timestamp> directory")
     p.add_argument("--refine", action="store_true", help="Nelder-Mead refinement after the GA")
     p.add_argument("--plot", action="store_true", help="save spectrum/convergence plots")
     p.set_defaults(func=cmd_run)

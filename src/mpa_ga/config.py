@@ -29,8 +29,8 @@ class RunConfig:
     seed: int = 1
     # Thư mục gốc chứa các thư mục con runs/<timestamp>/
     out_dir: str = "runs"
-    # Số tần số giải mỗi lượt để in tiến độ % (0 = giải 1 lần cả lưới)
-    freq_batch: int = 16
+    # 0 = giải 1 lần cả lưới (nhanh nhất); >0 = chia lô để in tiến độ %
+    freq_batch: int = 0
 
 
 # --- Nhóm tham số phổ mục tiêu (Mục 6.3, 6.4) --------------------------------

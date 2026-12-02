@@ -65,6 +65,7 @@ metamaterial-absorber-ga/
         ├── __init__.py        # Khởi tạo package mpa_ga và khai báo __version__
         ├── __main__.py        # Entry point cho `python -m mpa_ga`; gọi freeze_support() cho Windows
         ├── cli.py             # CLI `mpa-ga` (build-template, run, refine, verify, plot)
+        ├── cache.py           # Bộ nhớ đệm bền vững trên đĩa (eval_cache.jsonl) hỗ trợ --resume
         ├── config.py          # Dataclass cấu hình, đọc TOML/JSON và ghi đè qua --set / CLI
         ├── genes.py           # 13 gen (Bảng 3), decode/encode, repair Lamarck, LHS, 4 hạt giống tài liệu
         ├── geometry.py        # Siêu công thức Gielis (tràng hoa-nhụy) và ràng buộc chế tạo (14)-(16)
@@ -122,7 +123,11 @@ mpa-ga run --workers 1 --cores 10 --gens 1 --pop 4 --plot --set target.grid_stri
   ```powershell
   mpa-ga run --set ga.pop=48 --set ga.gens=40 --set target.alpha_off=0.3
   ```
-- Đầu ra lưu trong `runs/<timestamp>/`: `config.json`, `ga_log.csv`, `ga_best.json`, `refine_best.json` (nếu có `--refine`), `spectrum.png`, `convergence.png` (nếu có `--plot`), `run.log`.
+- Đầu ra lưu trong `runs/<timestamp>/`: `config.json`, `eval_cache.jsonl` (lưu từng cá thể ngay khi xong), `ga_log.csv`, `ga_best.json`, `refine_best.json` (nếu có `--refine`), `spectrum.png`, `convergence.png` (nếu có `--plot`), `run.log`.
+- Nếu bị ngắt giữa chừng (Ctrl+C, mất điện...), chạy tiếp mà không mất các cá thể đã giải:
+  ```bat
+  mpa-ga run --resume runs\20261201-201500 --refine --plot
+  ```
 
 ### Bước 4: Tinh chỉnh, kiểm chứng và vẽ đồ thị cho kết quả đã lưu
 
