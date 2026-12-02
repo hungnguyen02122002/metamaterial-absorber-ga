@@ -113,7 +113,8 @@ Lưu file hoàn chỉnh thành `templates/absorber_template.mph`.
 ### Bước 3: Chạy tối ưu GA với COMSOL
 
 ```powershell
-mpa-ga run --workers 4 --refine --plot
+mpa-ga run --workers 1 --cores 10 --refine --plot
+mpa-ga run --workers 1 --cores 10 --gens 1 --pop 4 --plot --set target.grid_stride=50 --set run.freq_batch=1
 ```
 
 - `--workers` bị giới hạn bởi số lượng giấy phép COMSOL (mỗi worker mở một phiên COMSOL riêng).
