@@ -54,11 +54,15 @@ class ComsolEvaluator:
         # --- Tự động nhận diện quy ước của file .mph --------------------------
         # self.model.parameters(): lấy danh sách tên toàn bộ tham số toàn cục trong model
         params = set(self.model.parameters())
-        self.par_map = {
-            "P": "P",
-            "t_d": "td" if "td" in params and "t_d" not in params else "t_d",
-            "t_m": "tm" if "tm" in params and "t_m" not in params else "t_m",
-        }
+        self.par_map: dict[str, str] = {}
+        for gene_k, candidates in (
+            ("P", ("P", "L1")),
+            ("t_d", ("t_d", "td")),
+            ("t_m", ("t_m", "tm", "H6")),
+        ):
+            match = next((c for c in candidates if c in params), None)
+            if match is not None:
+                self.par_map[gene_k] = match
         self.has_mat_id = "mat_id" in params
         self.has_gam_scale = "gam_scale" in params
 
@@ -76,17 +80,17 @@ class ComsolEvaluator:
             "blk1" in gtags and str(geom.feature("blk1").getString("base")) == "corner"
         )
 
-        # Nhận diện tag vật lý: ewfd (Wave Optics -> Rtotal) hoặc emw (RF Module -> |S11|^2)
+        # Nhận diện tag vật lý: ewfd (Wave Optics) hoặc emw (RF Module)
         ptags = {str(t) for t in comp.physics().tags()}
         self.phys = "ewfd" if "ewfd" in ptags else "emw"
-        # Nhận diện toán tử tích phân kim loại; nếu không có thì tính gián tiếp qua 1 - R
+        # Mẫu chuẩn Bảng 2 dùng intop_metal + Rtotal; mẫu 1-cổng tuỳ biến dùng |S11|^2
         ctags = {str(t) for t in comp.cpl().tags()}
-        self.expr_R = f"{self.phys}.Rtotal" if self.phys == "ewfd" else f"abs({self.phys}.S11)^2"
-        self.expr_AQ = (
-            f"intop_metal({self.phys}.Qh)/P_in"
-            if "intop_metal" in ctags and "P_in" in params
-            else f"1-{self.expr_R}"
-        )
+        if "intop_metal" in ctags and "P_in" in params:
+            self.expr_R = f"{self.phys}.Rtotal"
+            self.expr_AQ = f"intop_metal({self.phys}.Qh)/P_in"
+        else:
+            self.expr_R = f"abs({self.phys}.S11)^2"
+            self.expr_AQ = f"1-{self.expr_R}"
 
         # Kiểm tra nút study std1: tắt Parametric Sweep nếu có để tránh quét chồng chéo
         std = self.model.java.study("std1")
@@ -97,10 +101,11 @@ class ComsolEvaluator:
         std.feature("freq").set("punit", "Hz")
 
         log.info(
-            "COMSOL %s loaded %s (phys=%s, unit=%s, corner=%s, AQ=%s)",
+            "COMSOL %s loaded %s (phys=%s, pars=%s, unit=%s, corner=%s, AQ=%s)",
             self.client.version,
             template,
             self.phys,
+            self.par_map,
             unit,
             self.corner_cell,
             self.expr_AQ,
