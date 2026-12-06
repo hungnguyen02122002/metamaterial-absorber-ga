@@ -1,0 +1,208 @@
+# ==============================================================================
+# CẤU HÌNH GỐC THEO BÀI BÁO — BẢNG 3, 4 & 5 (dải 2–6 um, mục tiêu 4.4 & 2.2 um)
+# ==============================================================================
+# Dùng file này khi muốn chạy lại đúng bài toán gốc của tài liệu:
+#   mpa-ga run --config configs/paper_2_6um.toml --workers 1 --cores 10 --refine --plot
+
+[run]
+# Đường dẫn file mẫu COMSOL (.mph) đã hoàn thiện vật lý, lưới, study.
+# Ảnh hưởng: quyết định toàn bộ mô hình vật lý 3D được giải ở mỗi cá thể.
+template = "templates/absorber_template_geom.mph"
+# Số phiên COMSOL chạy song song (1 = chạy trong tiến trình chính, tiết kiệm RAM nhất).
+# Ảnh hưởng: tăng giúp chạy nhanh hơn theo số license, nhưng tốn RAM gấp bội.
+workers = 1
+# Số nhân CPU cấp cho mỗi phiên COMSOL.
+# Ảnh hưởng: tăng giúp giải ma trận MUMPS nhanh hơn (không nên vượt quá số nhân vật lý).
+cores = 1
+# Bật chế độ mô hình thay thế CMT không cần COMSOL.
+# Ảnh hưởng: true -> chạy nhanh vài giây để test pipeline; false -> chạy COMSOL thật.
+mock = false
+# Hạt giống ngẫu nhiên cho GA và Monte Carlo.
+# Ảnh hưởng: giữ cố định giúp tái lập kết quả và tận dụng eval_cache.jsonl khi --resume.
+seed = 1
+# Thư mục gốc chứa kết quả runs/<timestamp>/.
+# Ảnh hưởng: chỉ đổi vị trí lưu file đầu ra.
+out_dir = "runs"
+# Số tần số mỗi lần solve(): 0 = giải cả lưới trong 1 lần (nhanh nhất); >0 = chia lô in %.
+# Ảnh hưởng: 0 nhanh nhất; >0 chậm hơn nhẹ nhưng theo dõi được tiến độ từng lô.
+freq_batch = 0
+
+[comsol]
+# Tag Work Plane 2D chứa hoa văn kim loại mặt trên trong geom1.
+# Ảnh hưởng: phải khớp chính xác với tag trong file .mph.
+wp_tag = "wp1"
+# Tên nút Study trong COMSOL.
+# Ảnh hưởng: phải khớp tên Study trong file .mph.
+study = "Study 1"
+# Tên Dataset xuất kết quả phổ.
+# Ảnh hưởng: phải khớp tên Solution dataset trong file .mph.
+dataset = "Study 1//Solution 1"
+# Số lần tự động khởi động lại COMSOL server tối đa khi mất kết nối giữa chừng.
+# Ảnh hưởng: >0 giúp tự khôi phục khi server bị sập do tích tụ RAM ở các phiên chạy dài.
+max_reconnects = 2
+
+[target]
+# Hai bước sóng mục tiêu gốc của bài báo [um]: 4.4 um và 2.2 um.
+# Ảnh hưởng: định vị tâm 2 đỉnh hấp thụ trong hàm mục tiêu F.
+targets = [4.4, 2.2]
+# Hệ số phẩm chất tham chiếu Q_ref trong công thức (18).
+# Ảnh hưởng: Q_ref lớn hơn làm GA ưu tiên đỉnh nhọn (Q cao) hơn.
+Q_ref = [20.0, 20.0]
+# Nửa bề rộng tương đối cửa sổ tìm đỉnh W_k = [0.92*lt, 1.08*lt].
+# Ảnh hưởng: quyết định phạm vi tìm cực đại và đo FWHM quanh mỗi bước sóng mục tiêu.
+win_rel = 0.08
+# Trọng số phạt hấp thụ ngoài dải alpha trong công thức (18).
+# Ảnh hưởng: càng lớn càng ép nền ngoài dải thấp, nhưng có thể làm khó tối ưu A tại 2 đỉnh.
+alpha_off = 0.5
+# Bước lấy mẫu thưa lưới bước sóng (1 = đủ 129 điểm; >1 để test nhanh).
+# Ảnh hưởng: chạy thật bắt buộc để 1 để đo chính xác FWHM và Q.
+grid_stride = 1
+# Biên dưới dải bước sóng khảo sát gốc [um].
+# Ảnh hưởng: xác định giới hạn ngắn nhất của phổ nền và vùng A_off.
+lam_min = 2.0
+# Biên trên dải bước sóng khảo sát gốc [um].
+# Ảnh hưởng: xác định giới hạn dài nhất của phổ nền và vùng A_off.
+lam_max = 6.0
+# Bước lấy mẫu nền ngoài dải [um] (2.0..6.0 bước 0.1 -> 41 điểm nền).
+# Ảnh hưởng: nhỏ hơn -> nền mịn hơn nhưng tăng số tần số cần giải.
+lam_step = 0.1
+# Không cắt lưới (giữ đúng hành vi gốc của bài báo: ±10% quanh 2.2 um mở xuống 1.98 um).
+# Ảnh hưởng: false -> giữ đủ sườn trái/phải quanh mục tiêu; true -> cắt gọn trong [lam_min, lam_max].
+clip_grid = false
+# Nửa bề rộng tương đối vùng lưới siêu mịn quanh mỗi mục tiêu (±3%).
+# Ảnh hưởng: tăng độ chính xác đo đỉnh và FWHM.
+fine_rel = 0.03
+# Bước lưới tương đối trong vùng siêu mịn (0.2%).
+# Ảnh hưởng: nhỏ hơn -> đo Q chính xác hơn nhưng tăng thời gian COMSOL.
+fine_step_rel = 0.002
+# Nửa bề rộng tương đối vùng lưới trung bình quanh mỗi mục tiêu (±10%).
+# Ảnh hưởng: phủ đủ 2 sườn cộng hưởng để tìm điểm nửa cực đại.
+mid_rel = 0.10
+# Bước lưới tương đối trong vùng trung bình (1%).
+# Ảnh hưởng: cân bằng giữa độ mượt sườn đỉnh và tổng số tần số.
+mid_step_rel = 0.01
+# Hệ số loại trừ vùng ngoài dải: |lam - lt| > 3 * lt / Q_ref (công thức 19).
+# Ảnh hưởng: điều chỉnh khoảng cách quanh đỉnh không bị tính vào phạt A_off.
+off_band_q_mult = 3.0
+
+[genes]
+# Chu kỳ ô đơn vị P [nm] (P <= 2200 nm tránh nhiễu xạ tại 2.2 um, Bảng 3).
+# Ảnh hưởng: giới hạn không gian kích thước ô đơn vị của GA.
+P = [1000.0, 2200.0]
+# Bề dày lớp đệm điện môi t_d [nm] (Bảng 3).
+# Ảnh hưởng: điều khiển điều kiện ghép tới hạn của mode cộng hưởng.
+t_d = [20.0, 300.0]
+# Bề dày lớp kim loại mặt trên t_m [nm] (Bảng 3).
+# Ảnh hưởng: điều chỉnh tổn hao và độ chắn truyền qua của hoa văn kim loại.
+t_m = [50.0, 120.0]
+# Bán kính cực đại tràng hoa R_o [nm] (Bảng 3).
+# Ảnh hưởng: quyết định bước sóng cộng hưởng chính của tràng hoa.
+R_o = [300.0, 1050.0]
+# Tham số Gielis n1 của tràng hoa (độ nhọn cánh).
+n1_o = [0.5, 6.0]
+# Tham số Gielis n2 = n3 của tràng hoa (độ phồng cánh).
+n2_o = [0.5, 12.0]
+# Bề rộng dải kim loại tràng hoa w_r [nm] (lớn -> đặc, nhỏ -> rỗng có lỗ).
+w_r = [100.0, 1050.0]
+# Bán kính cực đại nhuỵ trung tâm R_i [nm] (0 -> không có nhuỵ).
+R_i = [0.0, 600.0]
+# Tham số Gielis n1 của nhuỵ.
+n1_i = [0.5, 6.0]
+# Tham số Gielis n2 = n3 của nhuỵ.
+n2_i = [0.5, 12.0]
+# Các bậc đối xứng quay của tràng hoa (bội của 4 đảm bảo đối xứng C4v).
+m_o_values = [0, 4, 8, 12]
+# Các bậc đối xứng quay của nhuỵ.
+m_i_values = [0, 4, 8]
+# Danh sách vật liệu lớp đệm ứng với mat = 0, 1, 2.
+materials = ["Al2O3", "SiO2", "Si"]
+# 4 cá thể hạt giống gốc từ Bảng 1 / Hình 3 của bài báo.
+# Ảnh hưởng: khởi đầu thế hệ 0 bằng 4 cấu trúc điển hình để GA hội tụ nhanh hơn.
+seeds = [
+    [2150.0, 60.0, 80.0, 660.0, 1, 10.0, 10.0, 1050.0,   0.0, 0, 2.0, 2.0, 0],
+    [1600.0, 80.0, 80.0, 520.0, 0,  2.0,  2.0, 1050.0,   0.0, 0, 2.0, 2.0, 0],
+    [1800.0, 70.0, 80.0, 800.0, 1,  0.6,  0.8, 1050.0,   0.0, 0, 2.0, 2.0, 0],
+    [2000.0, 60.0, 80.0, 900.0, 2,  2.0,  4.0,  250.0, 270.0, 0, 2.0, 2.0, 0],
+]
+
+[geometry]
+# Bề rộng chi tiết tối thiểu w_min [nm] (ràng buộc quang khắc EBL).
+w_min = 100.0
+# Khoảng hở tối thiểu giữa 2 ô và giữa nhuỵ–tràng hoa g_min [nm].
+g_min = 100.0
+# Số đỉnh đa giác xấp xỉ mỗi đường cong Gielis (nhiều hơn -> mượt hơn nhưng lưới dày hơn).
+n_theta = 96
+# Tỉ lệ diện tích tối thiểu sau phép mở hình thái, công thức (16).
+open_ratio_min = 0.97
+# Ngưỡng bán kính nhuỵ tối thiểu [nm]; nhỏ hơn sẽ bị ép về 0 (bỏ nhuỵ).
+R_i_min = 50.0
+
+[ga]
+# Kích thước quần thể N (Bảng 5); lớn hơn -> tìm kiếm rộng hơn nhưng lâu hơn.
+pop = 32
+# Số thế hệ tối đa G (Bảng 5); giới hạn tổng thời gian tối ưu.
+gens = 30
+# Số cá thể tốt nhất giữ nguyên sang thế hệ sau (elitism).
+n_elite = 2
+# Xác suất lai ghép SBX (p_c).
+p_cx = 0.9
+# Chỉ số phân bố lai ghép SBX (eta_c); lớn -> con gần cha mẹ.
+eta_cx = 15.0
+# Chỉ số phân bố đột biến đa thức (eta_m); lớn -> bước đột biến nhỏ.
+eta_mut = 20.0
+# Xác suất đột biến mỗi gen (<= 0 -> tự tính 1 / 13).
+pm = 0.0
+# Kích thước giải đấu chọn lọc k.
+tour_k = 3
+# Tỉ lệ cá thể di cư LHS mỗi thế hệ (10%) giúp duy trì đa dạng.
+immigrant_frac = 0.10
+# Số thế hệ trì trệ liên tiếp trước khi dừng sớm.
+stall_gens = 8
+# Mức cải thiện tối thiểu delta_F để không bị tính là trì trệ.
+stall_tol = 1e-3
+# Số chữ số thập phân làm tròn gen làm khoá EvalCache.
+cache_round = 1
+# Dừng sớm ngay khi cá thể tốt nhất đạt đủ mọi ngưỡng Bảng 4.
+early_stop = true
+# Số cá thể top mỗi thế hệ ghi vào ga_log.csv.
+log_top_k = 5
+# Điểm phạt vi phạm ràng buộc hình học (không gọi COMSOL).
+f_infeasible = -1.0
+# Điểm phạt lỗi COMSOL cục bộ (không ghi vào eval_cache.jsonl).
+f_failed = -0.5
+
+[threshold]
+# Ngưỡng độ hấp thụ tối thiểu tại 2 bước sóng mục tiêu (Bảng 4).
+A_min = 0.90
+# Độ lệch đỉnh tương đối tối đa 1% (Bảng 4).
+detune_rel_max = 0.01
+# Hệ số phẩm chất tối thiểu Q >= 10 (Bảng 4).
+Q_min = 10.0
+# Hấp thụ trung bình ngoài dải tối đa 0.15 (Bảng 4).
+A_off_max = 0.15
+# Sai lệch cân bằng năng lượng tối đa max |A_Q - (1 - R)| <= 0.02 (Bảng 4).
+balance_max = 0.02
+
+[refine]
+# Ngân sách số lần đánh giá tối đa cho tinh chỉnh cục bộ Nelder–Mead.
+max_eval = 40
+# Bước khởi tạo simplex ban đầu (5% biên độ miền từng gen).
+init_step = 0.05
+# Sai số hội tụ theo toạ độ chuẩn hoá u của Nelder–Mead.
+xatol = 1e-3
+# Sai số hội tụ theo giá trị F của Nelder–Mead.
+fatol = 1e-4
+
+[verify]
+# Số mẫu nhiễu Monte Carlo đánh giá dung sai chế tạo (Bảng 6).
+mc_samples = 50
+# Sai số kích thước chế tạo ±10 nm cho R_o, w_r, R_i.
+tol_nm = 10.0
+# Sai số bề dày lớp đệm ±5% cho t_d.
+td_rel = 0.05
+# Khoảng biến thiên hệ số tăng tổn hao s_gamma của màng kim loại.
+gam_scale = [1.0, 3.0]
+# Tỉ lệ mẫu Monte Carlo bắt buộc đạt chuẩn (>= 90%).
+pass_frac = 0.90
+# Khoảng hợp lệ cho tỉ số tốc độ suy hao gamma_r / gamma_a khi khớp CMT.
+cmt_ratio = [0.8, 1.25]

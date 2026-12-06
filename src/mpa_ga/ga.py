@@ -15,8 +15,8 @@ import numpy as np
 
 from .cache import EvalCache
 from .config import Config
-from .evaluation import F_INFEASIBLE, init_worker, worker_evaluate
-from .genes import N_GENES, NAMES, decode, latin_hypercube, literature_seeds, repair
+from .evaluation import init_worker, worker_evaluate
+from .genes import N_GENES, NAMES, decode, gene_bounds, latin_hypercube, literature_seeds, repair
 from .io import save_json
 from .operators import poly_mutation, sbx, tournament
 from .spectrum import meets_thresholds
@@ -35,12 +35,13 @@ class GeneticAlgorithm:
         self.run_dir = run_dir
         # np.random.default_rng(): bộ sinh số ngẫu nhiên hiện đại của NumPy theo seed cố định
         self.rng = np.random.default_rng(cfg.run.seed)
-        # Xác suất đột biến mỗi gen p_m = 1 / 13
-        self.pm = 1.0 / N_GENES
+        # Xác suất đột biến mỗi gen (pm <= 0 -> mặc định 1 / N_GENES)
+        self.pm = cfg.ga.pm if cfg.ga.pm > 0 else 1.0 / N_GENES
+        self.lo, self.hi = gene_bounds(cfg.genes)
         # Bộ nhớ đệm bền vững trên đĩa (eval_cache.jsonl), tự nạp lại nếu --resume
         self.cache = EvalCache(self.run_dir / "eval_cache.jsonl", cfg.ga.cache_round)
         # Bộ đếm số lần gọi mô phỏng thực sự (không tính các cá thể bị loại hình học / trùng cache)
-        self.n_sim = sum(1 for k in self.cache if self.cache[k]["F"] != F_INFEASIBLE)
+        self.n_sim = sum(1 for k in self.cache if self.cache[k]["F"] != cfg.ga.f_infeasible)
 
     # ------------------------------------------------------------------ các hàm phụ trợ
     def _evaluate(self, map_fn: Any, pop: np.ndarray) -> list[dict[str, Any]]:
@@ -59,7 +60,7 @@ class GeneticAlgorithm:
                 # Lưu ngay vào cache (EvalCache tự bỏ qua kết quả F=-0.5)
                 self.cache[k] = r
                 batch_res[k] = r
-                if r["F"] != F_INFEASIBLE:  # chỉ đếm các cá thể thực sự qua bước mô phỏng
+                if r["F"] != self.cfg.ga.f_infeasible:  # chỉ đếm các cá thể thực sự qua mô phỏng
                     self.n_sim += 1
                 elapsed = time.perf_counter() - t0
                 eta = elapsed / idx * (n_todo - idx)
@@ -74,15 +75,15 @@ class GeneticAlgorithm:
         return [batch_res[k] if k in batch_res else self.cache[k] for k in keys]
 
     def _initial_population(self) -> np.ndarray:
-        """Khởi tạo thế hệ 0: 4 hạt giống tài liệu + phần còn lại lấy mẫu Latin Hypercube."""
-        g = self.cfg.ga
-        seeds = literature_seeds()[: g.pop]
-        pop = seeds + list(latin_hypercube(self.rng, g.pop - len(seeds)))
-        return np.array([repair(x, self.cfg.geometry) for x in pop])
+        """Khởi tạo thế hệ 0: hạt giống trong config + phần còn lại lấy mẫu Latin Hypercube."""
+        g, gc = self.cfg.ga, self.cfg.genes
+        seeds = literature_seeds(gc)[: g.pop]
+        pop = seeds + list(latin_hypercube(self.rng, g.pop - len(seeds), gc))
+        return np.array([repair(x, self.cfg.geometry, gc) for x in pop])
 
     def _reproduce(self, pop: np.ndarray, fit: np.ndarray, order: np.ndarray) -> np.ndarray:
         """Sinh thế hệ mới: Elitism -> Giải đấu + SBX + Đột biến đa thức -> Di cư LHS 10 %."""
-        g, geo = self.cfg.ga, self.cfg.geometry
+        g, geo, gc = self.cfg.ga, self.cfg.geometry, self.cfg.genes
         n_imm = int(g.immigrant_frac * g.pop)
         # Giữ nguyên n_elite cá thể tốt nhất sang thế hệ tiếp theo
         children = [pop[i].copy() for i in order[: g.n_elite]]
@@ -95,11 +96,12 @@ class GeneticAlgorithm:
             else:
                 c1, c2 = p1.copy(), p2.copy()
             for c in (c1, c2):
-                # Đột biến đa thức rồi sửa chữa Lamarck ngay
-                children.append(repair(poly_mutation(self.rng, c, g.eta_mut, self.pm), geo))
+                # Đột biến đa thức rồi sửa chữa Lamarck ngay theo cận trong cfg.genes
+                mut = poly_mutation(self.rng, c, g.eta_mut, self.pm, self.lo, self.hi)
+                children.append(repair(mut, geo, gc))
         # Cắt đúng số lượng trước khi chèn thêm các cá thể di cư ngẫu nhiên
         children = children[: g.pop - n_imm]
-        children += [repair(x, geo) for x in latin_hypercube(self.rng, n_imm)]
+        children += [repair(x, geo, gc) for x in latin_hypercube(self.rng, n_imm, gc)]
         return np.array(children)
 
     @staticmethod
@@ -155,8 +157,8 @@ class GeneticAlgorithm:
             fit = np.array([r["F"] for r in res])
             # np.argsort(-fit): sắp xếp chỉ số theo thứ tự điểm F giảm dần
             order = np.argsort(-fit)
-            # Ghi top-5 cá thể của thế hệ hiện tại vào CSV và xả đệm đĩa ngay
-            for rank, i in enumerate(order[:5]):
+            # Ghi top-k cá thể của thế hệ hiện tại vào CSV và xả đệm đĩa ngay
+            for rank, i in enumerate(order[: g.log_top_k]):
                 writer.writerow(self._csv_row(gen, rank, pop[i], res[i]))
             fh.flush()
 
@@ -192,7 +194,7 @@ class GeneticAlgorithm:
         # Kiểm tra lại các tiêu chí Bảng 4 trên cá thể tốt nhất và lưu ga_best.json
         passed, failed = meets_thresholds(best_r, cfg.target, cfg.threshold)
         best = dict(
-            genes=decode(best_x),
+            genes=decode(best_x, cfg.genes),
             x=best_x.tolist(),
             result=best_r,
             thresholds=dict(passed=passed, failed=failed),

@@ -33,15 +33,15 @@ def evaluate_design(
     extra: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Đánh giá một nhiễm sắc thể ``x``. ``extra`` truyền thêm tham số phụ (vd ``gam_scale``)."""
-    # Giải mã vector số thành dict tham số vật lý
-    d = decode(x)
+    # Giải mã vector số thành dict tham số vật lý theo bảng gen trong cấu hình
+    d = decode(x, cfg.genes)
     if extra:
         d.update(extra)
     # Dựng đa giác Gielis và kiểm tra ràng buộc chế tạo (14)-(16)
     shapes = build_shapes(d, cfg.geometry)
     if not shapes.feasible:
         log.info("eval skip (infeasible: %s)", shapes.info.get("why", "constraint"))
-        return dict(F=F_INFEASIBLE, ok=False, info=shapes.info)
+        return dict(F=cfg.ga.f_infeasible, ok=False, info=shapes.info)
     try:
         # time.perf_counter(): đo thời gian thực thi chính xác cao
         t0 = time.perf_counter()
@@ -67,7 +67,7 @@ def evaluate_design(
         raise
     except Exception as e:  # noqa: BLE001 - các lỗi hình học/lưới/solver cục bộ nhận điểm phạt
         log.warning("eval failed: %s", str(e)[:200])
-        return dict(F=F_FAILED, ok=False, info={**shapes.info, "error": str(e)[:200]})
+        return dict(F=cfg.ga.f_failed, ok=False, info={**shapes.info, "error": str(e)[:200]})
 
 
 # ----------------------------------------------------------------------------

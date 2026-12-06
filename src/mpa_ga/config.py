@@ -33,19 +33,74 @@ class RunConfig:
     freq_batch: int = 0
 
 
+# --- Nhóm tham số COMSOL / MPh -----------------------------------------------
+@dataclass
+class ComsolConfig:
+    # Tag mặt phẳng làm việc 2D chứa hoa văn kim loại mặt trên
+    wp_tag: str = "wp1"
+    # Tên nút Study trong COMSOL
+    study: str = "Study 1"
+    # Tên dataset dùng để trích xuất phổ
+    dataset: str = "Study 1//Solution 1"
+    # Số lần tự động khởi động lại COMSOL server tối đa khi mất kết nối
+    max_reconnects: int = 2
+
+
 # --- Nhóm tham số phổ mục tiêu (Mục 6.3, 6.4) --------------------------------
 @dataclass
 class TargetConfig:
-    # Hai bước sóng mục tiêu [µm]: λ1 = 4.4 µm, λ2 = 2.2 µm
-    targets: tuple[float, ...] = (4.4, 2.2)
+    # Hai bước sóng mục tiêu [µm] (mặc định LWIR: 13.0 µm và 10.0 µm)
+    targets: tuple[float, ...] = (13.0, 10.0)
     # Hệ số phẩm chất tham chiếu Q_ref trong công thức (18)
     Q_ref: tuple[float, ...] = (20.0, 20.0)
-    # Nửa bề rộng tương đối của cửa sổ tìm đỉnh W_k = [0.92 λ_k, 1.08 λ_k]
+    # Nửa bề rộng tương đối của cửa sổ tìm đỉnh W_k = [(1 - win_rel)λ_k, (1 + win_rel)λ_k]
     win_rel: float = 0.08
     # Trọng số phạt hấp thụ ngoài dải α trong công thức (18)
     alpha_off: float = 0.5
-    # Bước nhảy lấy mẫu thưa lưới bước sóng khi test nhanh (1 = đủ 129 điểm)
+    # Bước nhảy lấy mẫu thưa lưới bước sóng khi test nhanh (1 = đủ toàn bộ lưới)
     grid_stride: int = 1
+    # Dải bước sóng khảo sát tổng thể [µm]
+    lam_min: float = 6.0
+    lam_max: float = 14.0
+    # Bước lấy mẫu nền ngoài dải [µm]
+    lam_step: float = 0.2
+    # True -> cắt toàn bộ điểm lưới gọn trong [lam_min, lam_max]
+    clip_grid: bool = True
+    # Vùng lưới siêu mịn quanh mỗi mục tiêu (±fine_rel, bước fine_step_rel)
+    fine_rel: float = 0.03
+    fine_step_rel: float = 0.002
+    # Vùng lưới trung bình quanh mỗi mục tiêu (±mid_rel, bước mid_step_rel)
+    mid_rel: float = 0.10
+    mid_step_rel: float = 0.01
+    # Hệ số vùng loại trừ ngoài dải Ω_off: |λ - λ_k| > off_band_q_mult * λ_k / Q_ref
+    off_band_q_mult: float = 3.0
+
+
+# --- Nhóm miền tìm kiếm 13 gen và hạt giống khởi tạo (Bảng 3) ----------------
+@dataclass
+class GenesConfig:
+    # Cận [min, max] cho 10 gen số thực (đơn vị nm với kích thước, không thứ nguyên với n1/n2)
+    P: tuple[float, float] = (2000.0, 5800.0)
+    t_d: tuple[float, float] = (20.0, 600.0)
+    t_m: tuple[float, float] = (50.0, 200.0)
+    R_o: tuple[float, float] = (500.0, 2800.0)
+    n1_o: tuple[float, float] = (0.5, 6.0)
+    n2_o: tuple[float, float] = (0.5, 12.0)
+    w_r: tuple[float, float] = (100.0, 2800.0)
+    R_i: tuple[float, float] = (0.0, 1600.0)
+    n1_i: tuple[float, float] = (0.5, 6.0)
+    n2_i: tuple[float, float] = (0.5, 12.0)
+    # Danh sách giá trị rời rạc cho 3 gen nguyên (bậc đối xứng C4v và vật liệu đệm)
+    m_o_values: tuple[int, ...] = (0, 4, 8, 12)
+    m_i_values: tuple[int, ...] = (0, 4, 8)
+    materials: tuple[str, ...] = ("Al2O3", "SiO2", "Si")
+    # Các cá thể hạt giống khởi tạo thế hệ 0 (thứ tự 13 gen trong NAMES)
+    seeds: tuple[tuple[float, ...], ...] = (
+        (5400.0, 150.0, 100.0, 1700.0, 1.0, 6.0, 10.0, 2600.0, 0.0, 0.0, 2.0, 2.0, 0.0),
+        (4000.0, 200.0, 100.0, 1300.0, 0.0, 2.0, 2.0, 2600.0, 0.0, 0.0, 2.0, 2.0, 0.0),
+        (4500.0, 175.0, 100.0, 2000.0, 1.0, 0.6, 0.8, 2600.0, 0.0, 0.0, 2.0, 2.0, 0.0),
+        (5000.0, 150.0, 100.0, 2250.0, 2.0, 2.0, 4.0, 600.0, 680.0, 0.0, 2.0, 2.0, 0.0),
+    )
 
 
 # --- Nhóm tham số ràng buộc hình học & chế tạo (Mục 6.2) ----------------------
@@ -78,6 +133,8 @@ class GAConfig:
     eta_cx: float = 15.0
     # Chỉ số phân bố đột biến đa thức η_m
     eta_mut: float = 20.0
+    # Xác suất đột biến mỗi gen p_m (<= 0 -> tự tính 1 / N_GENES)
+    pm: float = 0.0
     # Kích thước giải đấu k khi chọn lọc
     tour_k: int = 3
     # Tỉ lệ cá thể di cư ngẫu nhiên mỗi thế hệ (10 %)
@@ -90,6 +147,12 @@ class GAConfig:
     cache_round: int = 1
     # Dừng sớm ngay khi cá thể tốt nhất đạt mọi ngưỡng của Bảng 4
     early_stop: bool = True
+    # Số cá thể tốt nhất mỗi thế hệ ghi vào ga_log.csv
+    log_top_k: int = 5
+    # Điểm phạt khi cá thể vi phạm ràng buộc hình học
+    f_infeasible: float = -1.0
+    # Điểm phạt khi COMSOL lỗi dựng hình/lưới/solver cục bộ
+    f_failed: float = -0.5
 
 
 # --- Nhóm ngưỡng nghiệm thu Bảng 4 --------------------------------------------
@@ -114,6 +177,9 @@ class RefineConfig:
     max_eval: int = 40
     # Bước khởi tạo simplex ban đầu (tính theo tỉ lệ trên miền giá trị mỗi gen)
     init_step: float = 0.05
+    # Ngưỡng hội tụ theo toạ độ chuẩn hoá u và theo giá trị hàm mục tiêu F
+    xatol: float = 1e-3
+    fatol: float = 1e-4
 
 
 # --- Nhóm tham số kiểm chứng sau tối ưu (Mục 9, Bảng 6) -----------------------
@@ -138,7 +204,9 @@ class VerifyConfig:
 class Config:
     # field(default_factory=...): tạo instance mặc định riêng cho mỗi lần khởi tạo Config
     run: RunConfig = field(default_factory=RunConfig)
+    comsol: ComsolConfig = field(default_factory=ComsolConfig)
     target: TargetConfig = field(default_factory=TargetConfig)
+    genes: GenesConfig = field(default_factory=GenesConfig)
     geometry: GeometryConfig = field(default_factory=GeometryConfig)
     ga: GAConfig = field(default_factory=GAConfig)
     threshold: ThresholdConfig = field(default_factory=ThresholdConfig)
@@ -154,6 +222,13 @@ class Config:
 def _coerce(value: Any, current: Any) -> Any:
     """Ép kiểu giá trị đọc từ TOML/CLI cho khớp với kiểu mặc định hiện tại."""
     if isinstance(current, tuple):
+        if current and isinstance(current[0], tuple):
+            # Trường hợp tuple lồng nhau (vd genes.seeds)
+            return tuple(tuple(float(v) for v in row) for row in value)
+        if current and isinstance(current[0], int) and not isinstance(current[0], bool):
+            return tuple(int(v) for v in value)
+        if current and isinstance(current[0], float):
+            return tuple(float(v) for v in value)
         return tuple(value)
     if isinstance(current, bool):
         return bool(value)

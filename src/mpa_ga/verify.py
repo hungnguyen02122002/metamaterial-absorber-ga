@@ -25,7 +25,7 @@ from scipy.optimize import curve_fit
 from .cache import is_failed_result
 from .config import Config
 from .evaluation import init_worker, worker_evaluate
-from .genes import HI, LO, idx
+from .genes import gene_bounds, idx
 from .io import _default
 from .spectrum import band_metrics, meets_thresholds
 
@@ -96,8 +96,9 @@ def _perturb(rng: np.random.Generator, x: np.ndarray, cfg: Config) -> np.ndarray
         xp[idx(name)] += rng.uniform(-v.tol_nm, v.tol_nm)
     # Nhân nhiễu tương đối ±td_rel (±5 %) cho bề dày lớp đệm t_d
     xp[idx("t_d")] *= 1 + rng.uniform(-v.td_rel, v.td_rel)
-    # Cắt về biên nhưng không chạy sửa chữa hình học để giữ nguyên sai số thực tế
-    return np.clip(xp, LO, HI)
+    # Cắt về biên theo cấu hình gen nhưng không chạy sửa chữa hình học để giữ sai số thực tế
+    lo, hi = gene_bounds(cfg.genes)
+    return np.clip(xp, lo, hi)
 
 
 def _load_mc_checkpoint(path: Path | None) -> dict[int, dict[str, Any]]:

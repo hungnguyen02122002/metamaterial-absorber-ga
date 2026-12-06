@@ -32,8 +32,17 @@ def sbx(
     return c1, c2
 
 
-def poly_mutation(rng: np.random.Generator, x: np.ndarray, eta: float, pm: float) -> np.ndarray:
+def poly_mutation(
+    rng: np.random.Generator,
+    x: np.ndarray,
+    eta: float,
+    pm: float,
+    lo: np.ndarray | None = None,
+    hi: np.ndarray | None = None,
+) -> np.ndarray:
     """Đột biến đa thức, công thức (21), tác động lên từng gen với xác suất ``pm``."""
+    lo_arr = LO if lo is None else lo
+    hi_arr = HI if hi is None else hi
     # Tạo bản sao x để không làm thay đổi cá thể gốc
     y = x.copy()
     # np.where(rng.random(len(x)) < pm)[0]: lấy chỉ số các gen được chọn để đột biến
@@ -43,6 +52,6 @@ def poly_mutation(rng: np.random.Generator, x: np.ndarray, eta: float, pm: float
             delta = (2 * u) ** (1 / (eta + 1)) - 1
         else:
             delta = 1 - (2 * (1 - u)) ** (1 / (eta + 1))
-        # Dịch chuyển giá trị gen theo biên độ (HI - LO) của đúng gen đó
-        y[j] += delta * (HI[j] - LO[j])
+        # Dịch chuyển giá trị gen theo biên độ (hi - lo) của đúng gen đó
+        y[j] += delta * (hi_arr[j] - lo_arr[j])
     return y

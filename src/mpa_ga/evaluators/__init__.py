@@ -30,7 +30,15 @@ def make_evaluator(cfg: Config) -> Evaluator:
         return MockEvaluator()
     from .comsol import ComsolEvaluator
 
-    return ComsolEvaluator(cfg.run.template, cores=cfg.run.cores, freq_batch=cfg.run.freq_batch)
+    return ComsolEvaluator(
+        cfg.run.template,
+        cores=cfg.run.cores,
+        freq_batch=cfg.run.freq_batch,
+        wp_tag=cfg.comsol.wp_tag,
+        study=cfg.comsol.study,
+        dataset=cfg.comsol.dataset,
+        max_reconnects=cfg.comsol.max_reconnects,
+    )
 
 
 __all__ = ["Evaluator", "make_evaluator"]

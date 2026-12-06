@@ -15,18 +15,25 @@ C0 = 299_792_458.0
 
 
 def wavelength_grid(tc: TargetConfig) -> np.ndarray:
-    """Sinh lưới bước sóng không đều [µm]: dày ±3 %, trung bình ±10 % quanh mục tiêu, thưa 2–6."""
+    """Sinh lưới bước sóng không đều [µm] hoàn toàn theo tham số trong ``TargetConfig``."""
     segs = []
     for lt in tc.targets:
-        # np.arange(): tạo dãy bước sóng cách đều theo bước tương ứng
-        segs.append(np.arange(lt * 0.97, lt * 1.03, lt * 0.002))  # vùng đỉnh: bước 0.2 %
-        segs.append(np.arange(lt * 0.90, lt * 1.10, lt * 0.01))  # vùng sườn: bước 1 %
-    segs.append(np.arange(2.0, 6.0001, 0.1))  # toàn dải ngoài: bước 0.1 µm
-    # np.concatenate(): nối các đoạn; np.round(..., 4): làm tròn; np.unique(): bỏ trùng và sắp tăng
+        # Vùng siêu mịn quanh đỉnh và vùng trung bình quanh sườn
+        segs.append(
+            np.arange(lt * (1 - tc.fine_rel), lt * (1 + tc.fine_rel), lt * tc.fine_step_rel)
+        )
+        segs.append(np.arange(lt * (1 - tc.mid_rel), lt * (1 + tc.mid_rel), lt * tc.mid_step_rel))
+    # Nền toàn dải [lam_min, lam_max] với bước lam_step
+    segs.append(np.arange(tc.lam_min, tc.lam_max + 1e-9, tc.lam_step))
+    # Nối các đoạn, làm tròn 4 chữ số thập phân, bỏ trùng và sắp tăng
     lam = np.unique(np.round(np.concatenate(segs), 4))
+    if tc.clip_grid:
+        # Cắt gọn mọi điểm lưới nằm trong [lam_min, lam_max] và đảm bảo giữ các mục tiêu hợp lệ
+        lam = lam[(lam >= tc.lam_min - 1e-9) & (lam <= tc.lam_max + 1e-9)]
     if tc.grid_stride > 1:
         # Khi test nhanh (grid_stride > 1): lấy thưa nhưng luôn giữ lại đúng các bước sóng mục tiêu
-        lam = np.unique(np.concatenate([lam[:: tc.grid_stride], np.asarray(tc.targets, float)]))
+        keep = [lt for lt in tc.targets if not tc.clip_grid or tc.lam_min <= lt <= tc.lam_max]
+        lam = np.unique(np.concatenate([lam[:: tc.grid_stride], np.asarray(keep, float)]))
     return lam
 
 
@@ -87,8 +94,8 @@ def off_band_mask(lam: np.ndarray, tc: TargetConfig) -> np.ndarray:
     # np.ones_like(..., bool): tạo mảng toàn True cùng kích thước với lam
     off = np.ones_like(lam, bool)
     for lt, Qr in zip(tc.targets, tc.Q_ref, strict=True):
-        # Loại bỏ vùng lân cận ±3*λ_k/Q_ref quanh mỗi bước sóng mục tiêu
-        off &= np.abs(lam - lt) > 3 * lt / Qr
+        # Loại bỏ vùng lân cận ±off_band_q_mult*λ_k/Q_ref quanh mỗi bước sóng mục tiêu
+        off &= np.abs(lam - lt) > tc.off_band_q_mult * lt / Qr
     return off
 
 
