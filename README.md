@@ -56,9 +56,13 @@ metamaterial-absorber-ga/
 ├── pyproject.toml             # Metadata package, yêu cầu Python >=3.12, dependencies, CLI mpa-ga, ruff
 ├── README.md                  # Tài liệu cài đặt, cấu trúc mã nguồn, cách chạy và tiêu chí nghiệm thu
 ├── configs/                   # Thư mục chứa file cấu hình TOML
-│   └── default.toml           # Tham số mặc định theo Bảng 4 & 5 (mục tiêu 4.4/2.2 um, GA, refine, verify)
+│   ├── default.toml           # Cấu hình mặc định dải LWIR 6–14 um (mục tiêu 13.0 & 10.0 um)
+│   └── paper_2_6um.toml       # Preset gốc của bài báo (dải 2–6 um, mục tiêu 4.4 & 2.2 um)
 ├── templates/                 # Thư mục lưu file mẫu COMSOL (.mph)
 │   └── .gitkeep               # Giữ chỗ để Git theo dõi thư mục rỗng templates/
+├── tests/                     # Bộ unit test kiểm thử cấu hình và giả lập lỗi COMSOL
+│   ├── test_config_params.py  # Kiểm thử cấu hình TOML 6–14 um, 2–6 um, lưới bước sóng & miền gen
+│   └── test_resilience.py     # Giả lập COMSOL disconnect, restart, chống bẩn cache & checkpoint MC
 ├── runs/                      # (tự tạo khi chạy) Lưu kết quả runs/<timestamp>/: log, JSON, CSV, PNG
 └── src/                       # Thư mục gốc mã nguồn (src-layout)
     └── mpa_ga/                # Package Python chính
@@ -247,14 +251,19 @@ Mở `templates/absorber_template_geom.mph` bằng COMSOL GUI, hoàn thiện v�
 
 #### Các khoá `--set SECTION.KEY=VALUE` hỗ trợ (theo `configs/default.toml`)
 
-| Nhóm | Khoá & giá trị mặc định | Ý nghĩa |
+- Mặc định dùng `configs/default.toml` (dải **6–14 µm**, mục tiêu **13,0 & 10,0 µm**).
+- Muốn chạy lại bộ thông số gốc của bài báo (dải **2–6 µm**, mục tiêu **4,4 & 2,2 µm**), thêm `--config configs/paper_2_6um.toml`.
+
+| Nhóm | Khoá & giá trị mặc định (`configs/default.toml`) | Ý nghĩa |
 |---|---|---|
 | `run` | `template="templates/absorber_template_geom.mph"`, `workers=1`, `cores=1`, `mock=false`, `seed=1`, `out_dir="runs"`, `freq_batch=0` | Môi trường chạy; `freq_batch=0` giải 1 lần cả lưới, `>0` chia lô in `%` |
-| `target` | `targets=[4.4, 2.2]`, `Q_ref=[20.0, 20.0]`, `win_rel=0.08`, `alpha_off=0.5`, `grid_stride=1` | Phổ mục tiêu; `grid_stride=1` đủ 129 điểm, `50` còn 5 điểm để test nhanh |
+| `comsol` | `wp_tag="wp1"`, `study="Study 1"`, `dataset="Study 1//Solution 1"`, `max_reconnects=2` | Tag COMSOL và số lần tự khởi động lại server khi mất kết nối |
+| `target` | `targets=[13.0, 10.0]`, `Q_ref=[20.0, 20.0]`, `win_rel=0.08`, `alpha_off=0.5`, `grid_stride=1`, `lam_min=6.0`, `lam_max=14.0`, `lam_step=0.2`, `clip_grid=true`, `fine_rel=0.03`, `fine_step_rel=0.002`, `mid_rel=0.10`, `mid_step_rel=0.01`, `off_band_q_mult=3.0` | Dải khảo sát, mục tiêu và mật độ lưới bước sóng |
+| `genes` | `P=[2000, 5800]`, `t_d=[20, 600]`, `t_m=[50, 200]`, `R_o=[500, 2800]`, `w_r=[100, 2800]`, `R_i=[0, 1600]`, `n1_o/n1_i=[0.5, 6]`, `n2_o/n2_i=[0.5, 12]`, `m_o_values=[0,4,8,12]`, `m_i_values=[0,4,8]`, `materials=["Al2O3","SiO2","Si"]`, `seeds=[...]` | Miền tìm kiếm 13 gen và 4 hạt giống khởi tạo |
 | `geometry` | `w_min=100.0`, `g_min=100.0`, `n_theta=96`, `open_ratio_min=0.97`, `R_i_min=50.0` | Ràng buộc hình học EBL (14)–(16) |
-| `ga` | `pop=32`, `gens=30`, `n_elite=2`, `p_cx=0.9`, `eta_cx=15.0`, `eta_mut=20.0`, `tour_k=3`, `immigrant_frac=0.1`, `stall_gens=8`, `stall_tol=1e-3`, `cache_round=1`, `early_stop=true` | Siêu tham số thuật toán di truyền (Bảng 5) |
+| `ga` | `pop=32`, `gens=30`, `n_elite=2`, `p_cx=0.9`, `eta_cx=15.0`, `eta_mut=20.0`, `pm=0.0`, `tour_k=3`, `immigrant_frac=0.1`, `stall_gens=8`, `stall_tol=1e-3`, `cache_round=1`, `early_stop=true`, `log_top_k=5`, `f_infeasible=-1.0`, `f_failed=-0.5` | Siêu tham số thuật toán di truyền (Bảng 5); `pm<=0` tự tính `1/13` |
 | `threshold` | `A_min=0.90`, `detune_rel_max=0.01`, `Q_min=10.0`, `A_off_max=0.15`, `balance_max=0.02` | Ngưỡng nghiệm thu Bảng 4 |
-| `refine` | `max_eval=40`, `init_step=0.05` | Ngân sách đánh giá và bước simplex ban đầu cho Nelder–Mead |
+| `refine` | `max_eval=40`, `init_step=0.05`, `xatol=1e-3`, `fatol=1e-4` | Ngân sách, bước simplex và sai số hội tụ cho Nelder–Mead |
 | `verify` | `mc_samples=50`, `tol_nm=10.0`, `td_rel=0.05`, `gam_scale=[1.0, 3.0]`, `pass_frac=0.90`, `cmt_ratio=[0.8, 1.25]` | Tham số kiểm chứng Monte Carlo và khớp CMT (Bảng 6) |
 
 ---
