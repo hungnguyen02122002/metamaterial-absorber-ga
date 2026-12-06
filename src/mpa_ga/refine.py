@@ -34,6 +34,7 @@ def refine(x0: np.ndarray, cfg: Config, cache: EvalCache | None = None) -> dict[
     if cache is None:
         cache = EvalCache(None, cfg.ga.cache_round)
     tried: list[tuple[float, ...]] = []
+    local_res: dict[tuple[float, ...], dict[str, Any]] = {}
     trace: list[float] = []
 
     def to_x(u: np.ndarray) -> np.ndarray:
@@ -47,11 +48,15 @@ def refine(x0: np.ndarray, cfg: Config, cache: EvalCache | None = None) -> dict[
         x = to_x(u)
         key = cache.key(x)
         tried.append(key)
-        if key not in cache:
-            cache[key] = evaluate_design(np.array(key), evaluator, cfg, lam)
-            trace.append(cache[key]["F"])
-            log.info("refine eval %2d  F = %.4f", len(trace), cache[key]["F"])
-        return -cache[key]["F"]
+        if key in cache:
+            r = cache[key]
+        else:
+            r = evaluate_design(np.array(key), evaluator, cfg, lam)
+            cache[key] = r  # EvalCache tự bỏ qua nếu là F_FAILED (-0.5)
+            trace.append(r["F"])
+            log.info("refine eval %2d  F = %.4f", len(trace), r["F"])
+        local_res[key] = r
+        return -r["F"]
 
     # Đưa x0 về toạ độ chuẩn hoá u0 ∈ [0, 1]^10
     u0 = (x0[real] - LO[real]) / span
@@ -67,8 +72,8 @@ def refine(x0: np.ndarray, cfg: Config, cache: EvalCache | None = None) -> dict[
         options=dict(maxfev=cfg.refine.max_eval, initial_simplex=simplex, xatol=1e-3, fatol=1e-4),
     )
     # Lấy điểm tốt nhất trong các điểm Nelder-Mead đã thử (gồm cả x0 để không bị tệ đi)
-    best_key = max(tried, key=lambda k: cache[k]["F"])
-    x_best, r_best = np.array(best_key), cache[best_key]
+    best_key = max(tried, key=lambda k: local_res[k]["F"])
+    x_best, r_best = np.array(best_key), local_res[best_key]
     passed, failed = meets_thresholds(r_best, cfg.target, cfg.threshold)
     log.info("refine done: F = %.4f (%d evals), passed = %s", r_best["F"], len(trace), passed)
     return dict(

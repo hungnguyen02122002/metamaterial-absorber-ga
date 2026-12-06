@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import logging
 import time
 from pathlib import Path
@@ -18,6 +19,47 @@ log = logging.getLogger(__name__)
 # Hệ số quy đổi toạ độ đa giác từ nm sang đơn vị chiều dài hiện tại của geom1
 _UNIT_SCALE = {"m": 1e-9, "um": 1e-6, "nm": 1.0}
 
+# Các dấu hiệu chuỗi lỗi cho thấy tiến trình COMSOL server đã sập hoặc ngắt kết nối
+_DISCONNECT_MARKERS = (
+    "not connected to a server",
+    "connection reset",
+    "connection refused",
+    "broken pipe",
+    "socket closed",
+    "server disconnected",
+    "tried to disconnect while not connected",
+    "closedchannel",
+    "eofexception",
+)
+
+
+class ComsolConnectionError(RuntimeError):
+    """Ngoại lệ riêng khi COMSOL server sập/ngắt kết nối và không thể tự khôi phục."""
+
+
+def _is_disconnect_error(exc: BaseException) -> bool:
+    """Kiểm tra đệ quy (kể cả __cause__/__context__) xem lỗi có phải mất kết nối server không."""
+    seen: set[int] = set()
+    cur: BaseException | None = exc
+    while cur is not None and id(cur) not in seen:
+        seen.add(id(cur))
+        msg = f"{type(cur).__name__}: {cur}".lower()
+        if any(marker in msg for marker in _DISCONNECT_MARKERS):
+            return True
+        cur = cur.__cause__ or cur.__context__
+    return False
+
+
+def _iter_polygons(geoms: list[BaseGeometry]):
+    """Duyệt đệ quy mọi Polygon hợp lệ, bỏ qua LineString/Point nếu Shapely sinh Collection."""
+    for g in geoms:
+        if g is None or g.is_empty:
+            continue
+        if g.geom_type == "Polygon":
+            yield g
+        elif hasattr(g, "geoms"):
+            yield from _iter_polygons(list(g.geoms))
+
 
 class ComsolEvaluator:
     """Nạp file mẫu COMSOL một lần khi khởi tạo và giải lại cho từng cá thể.
@@ -25,6 +67,8 @@ class ComsolEvaluator:
     Tự động nhận diện quy ước của file ``.mph`` (tên tham số ``t_d``/``td``, ``t_m``/``tm``,
     đơn vị hình học ``nm``/``m``, gốc ô đơn vị ở tâm hay góc, tag vật lý ``ewfd``/``emw`` và
     toán tử ``intop_metal``) để chạy tương thích cả mẫu Bảng 2 lẫn file ``.mph`` tuỳ biến.
+    Nếu COMSOL server bị ngắt kết nối giữa chừng, tự động khởi động lại server (tối đa
+    ``max_reconnects`` lần) rồi chạy lại cá thể đang giải.
     """
 
     def __init__(
@@ -35,21 +79,30 @@ class ComsolEvaluator:
         wp_tag: str = "wp1",
         study: str = "Study 1",
         dataset: str = "Study 1//Solution 1",
+        max_reconnects: int = 2,
     ) -> None:
-        # Nhập mph muộn bên trong __init__ để chế độ --mock không cần cài COMSOL/Java
-        import mph
-
-        template = Path(template)
-        if not template.is_file():
-            raise FileNotFoundError(f"COMSOL template not found: {template.resolve()}")
-        # mph.start(): khởi chạy tiến trình COMSOL server cục bộ và kết nối JVM (JPype)
-        self.client = mph.start(cores=cores)
-        # self.client.load(): nạp file .mph vào bộ nhớ COMSOL
-        self.model = self.client.load(str(template))
+        self.template = Path(template)
+        if not self.template.is_file():
+            raise FileNotFoundError(f"COMSOL template not found: {self.template.resolve()}")
+        self.cores = cores
         self.freq_batch = freq_batch
         self.wp_tag = wp_tag
         self.study = study
         self.ds = dataset
+        self.max_reconnects = max_reconnects
+        self.client = None
+        self.model = None
+        self._start_session()
+
+    def _start_session(self) -> None:
+        """Khởi chạy phiên COMSOL server, nạp file mẫu và tự động nhận diện quy ước model."""
+        # Nhập mph muộn để chế độ --mock không cần cài COMSOL/Java
+        import mph
+
+        # mph.start(): khởi chạy tiến trình COMSOL server cục bộ và kết nối JVM (JPype)
+        self.client = mph.start(cores=self.cores)
+        # self.client.load(): nạp file .mph vào bộ nhớ COMSOL
+        self.model = self.client.load(str(self.template))
 
         # --- Tự động nhận diện quy ước của file .mph --------------------------
         # self.model.parameters(): lấy danh sách tên toàn bộ tham số toàn cục trong model
@@ -103,13 +156,35 @@ class ComsolEvaluator:
         log.info(
             "COMSOL %s loaded %s (phys=%s, pars=%s, unit=%s, corner=%s, AQ=%s)",
             self.client.version,
-            template,
+            self.template,
             self.phys,
             self.par_map,
             unit,
             self.corner_cell,
             self.expr_AQ,
         )
+
+    def _restart_session(self) -> None:
+        """Dọn kết nối COMSOL cũ đã chết và khởi chạy một tiến trình COMSOL server mới."""
+        import mph.session as mph_session
+
+        log.warning("COMSOL server disconnected; restarting COMSOL server...")
+        # Đóng client cũ an toàn (bỏ qua IllegalStateException nếu server đã ngắt sẵn)
+        if self.client is not None:
+            with contextlib.suppress(Exception):
+                self.client.disconnect()
+        # Dừng tiến trình server cũ nếu vẫn còn sống trong mph.session
+        srv = getattr(mph_session, "server", None)
+        if srv is not None:
+            with contextlib.suppress(Exception):
+                if srv.running():
+                    srv.stop()
+        # Reset singleton của mph.session để mph.start() spawn server + client mới hoàn toàn
+        mph_session.client = None
+        mph_session.server = None
+        self.client = None
+        self.model = None
+        self._start_session()
 
     def _set_top_layer(self, polygons: list[BaseGeometry], offset_nm: float) -> None:
         """Xoá hình cũ trong mặt phẳng làm việc ``wp1`` và vẽ lại các đa giác Shapely mới."""
@@ -131,8 +206,10 @@ class ComsolEvaluator:
             return tag
 
         objs: list[str] = []
-        # Tách MultiPolygon thành các Polygon đơn (phòng trường hợp co hình thái làm đứt mảnh)
-        parts = [g for p in polygons for g in getattr(p, "geoms", [p])]
+        # Tách đệ quy MultiPolygon/GeometryCollection, chỉ giữ Polygon hợp lệ
+        parts = list(_iter_polygons(polygons))
+        if not parts:
+            raise ValueError("No valid Polygon geometries to build in COMSOL")
         for k, p in enumerate(parts):
             ext = poly(f"pe{k}", p.exterior)
             holes = [poly(f"ph{k}_{h}", r) for h, r in enumerate(p.interiors)]
@@ -151,10 +228,10 @@ class ComsolEvaluator:
             # jpype.JBoolean(False): tránh lỗi trùng nạp (ambiguous overload) với int trong JPype
             uni.set("intbnd", jpype.JBoolean(False))
 
-    def __call__(
+    def _run_once(
         self, d: Design, shapes: Shapes, lam_um: np.ndarray
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-        """Cập nhật tham số & hình học, chạy mô phỏng COMSOL và trích xuất phổ A_Q, 1-R."""
+        """Thực thi 1 lần dựng hình, chia lưới và giải toàn bộ lưới tần số trên phiên hiện tại."""
         m = self.model
         # Ghi các tham số hình học toàn cục (P, t_d/td, t_m/tm)
         for k, pname in self.par_map.items():
@@ -196,8 +273,11 @@ class ComsolEvaluator:
                     time.perf_counter() - t_b,
                 )
         finally:
-            # m.clear(): xoá lưới và nghiệm sau mỗi cá thể để RAM không tăng theo số thế hệ
-            m.clear()
+            # m.clear(): xoá lưới và nghiệm để tránh rò rỉ RAM; bọc try để không đè lỗi gốc
+            try:
+                m.clear()
+            except Exception as clear_err:  # noqa: BLE001
+                log.debug("COMSOL clear() ignored error: %s", str(clear_err)[:160])
         # Ghép kết quả các lô, quy đổi tần số về bước sóng [µm] và sắp xếp tăng dần
         f = np.concatenate(f_parts)
         A_Q = np.concatenate(aq_parts)
@@ -205,3 +285,32 @@ class ComsolEvaluator:
         lam = C0 / f * 1e6
         order = np.argsort(lam)
         return lam[order], np.real(A_Q[order]), np.real(1 - R[order])
+
+    def __call__(
+        self, d: Design, shapes: Shapes, lam_um: np.ndarray
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """Cập nhật tham số & hình học, chạy COMSOL; tự động khởi động lại nếu mất kết nối."""
+        for attempt in range(self.max_reconnects + 1):
+            try:
+                return self._run_once(d, shapes, lam_um)
+            except Exception as exc:  # noqa: BLE001
+                if not _is_disconnect_error(exc):
+                    raise
+                if attempt >= self.max_reconnects:
+                    raise ComsolConnectionError(
+                        f"COMSOL server disconnected and failed after {self.max_reconnects} "
+                        f"restart attempt(s): {exc}"
+                    ) from exc
+                log.warning(
+                    "COMSOL disconnect detected (retry %d/%d): %s",
+                    attempt + 1,
+                    self.max_reconnects,
+                    str(exc)[:160],
+                )
+                try:
+                    self._restart_session()
+                except Exception as restart_exc:  # noqa: BLE001
+                    raise ComsolConnectionError(
+                        f"Failed to restart COMSOL server: {restart_exc}"
+                    ) from restart_exc
+        raise ComsolConnectionError("COMSOL evaluation aborted after reconnect retries")

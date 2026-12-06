@@ -12,6 +12,7 @@ from typing import Any
 import numpy as np
 
 from .config import Config, load_config
+from .evaluators.comsol import ComsolConnectionError
 from .io import load_json, new_run_dir, save_json, setup_logging
 
 # Lấy logger tên "mpa_ga" để ghi log thống nhất toàn ứng dụng
@@ -110,15 +111,25 @@ def cmd_run(a: argparse.Namespace) -> None:
 
     # Chạy vòng lặp thuật toán di truyền chính (tự nạp eval_cache.jsonl nếu resume)
     ga = GeneticAlgorithm(cfg, run_dir)
-    best = ga.run()
-    if a.refine:
-        from .refine import refine
+    try:
+        best = ga.run()
+        if a.refine:
+            from .refine import refine
 
-        # Truyền cache của GA (và dùng lại phiên COMSOL đang mở nếu workers <= 1)
-        refined = refine(np.asarray(best["x"]), cfg, cache=ga.cache)
-        save_json(run_dir / "refine_best.json", refined)
-        # Chỉ thay thế kết quả tốt nhất nếu bước refine thực sự cải thiện (hoặc bằng) F
-        best = refined if refined["result"]["F"] >= best["result"]["F"] else best
+            # Truyền cache của GA (và dùng lại phiên COMSOL đang mở nếu workers <= 1)
+            refined = refine(np.asarray(best["x"]), cfg, cache=ga.cache)
+            # Giữ lại lịch sử hội tụ GA (best/mean) để --refine --plot vẫn vẽ convergence.png
+            refined["history"] = {**best.get("history", {}), **refined.get("history", {})}
+            save_json(run_dir / "refine_best.json", refined)
+            # Chỉ thay thế kết quả tốt nhất nếu bước refine thực sự cải thiện (hoặc bằng) F
+            best = refined if refined["result"]["F"] >= best["result"]["F"] else best
+    except ComsolConnectionError as err:
+        log.error("COMSOL connection lost permanently: %s", err)
+        sys.exit(
+            f"COMSOL server disconnected and could not recover.\n"
+            f"All completed evaluations are saved in {run_dir / 'eval_cache.jsonl'}.\n"
+            f"Resume with: mpa-ga run --resume {run_dir}"
+        )
     if a.plot:
         _plot(best, cfg, run_dir)
     log.info("best genes: %s", best["genes"])
@@ -135,7 +146,16 @@ def cmd_refine(a: argparse.Namespace) -> None:
     _check_template(cfg)
     setup_logging(best_path.parent / "refine.log", a.verbose)
     cache = EvalCache(best_path.parent / "eval_cache.jsonl", cfg.ga.cache_round)
-    refined = refine(np.asarray(load_json(best_path)["x"]), cfg, cache=cache)
+    src = load_json(best_path)
+    try:
+        refined = refine(np.asarray(src["x"]), cfg, cache=cache)
+    except ComsolConnectionError as err:
+        log.error("COMSOL connection lost permanently: %s", err)
+        sys.exit(
+            f"COMSOL server disconnected and could not recover.\n"
+            f"Resume refine with: mpa-ga refine {best_path}"
+        )
+    refined["history"] = {**src.get("history", {}), **refined.get("history", {})}
     out = save_json(best_path.parent / "refine_best.json", refined)
     log.info("saved %s", out)
 
@@ -151,7 +171,16 @@ def cmd_verify(a: argparse.Namespace) -> None:
     best = load_json(best_path)
     if not best["result"].get("ok"):
         sys.exit("best design has no valid result; nothing to verify")
-    report = verify(np.asarray(best["x"]), best["result"], cfg)
+    ckpt = best_path.parent / f"verify_{best_path.stem}_mc.jsonl"
+    try:
+        report = verify(np.asarray(best["x"]), best["result"], cfg, checkpoint=ckpt)
+    except ComsolConnectionError as err:
+        log.error("COMSOL connection lost permanently: %s", err)
+        sys.exit(
+            f"COMSOL server disconnected and could not recover.\n"
+            f"Completed MC samples are saved in {ckpt}.\n"
+            f"Resume verify with: mpa-ga verify {best_path}"
+        )
     out = save_json(best_path.parent / f"verify_{best_path.stem}.json", report)
     log.info("saved %s", out)
 

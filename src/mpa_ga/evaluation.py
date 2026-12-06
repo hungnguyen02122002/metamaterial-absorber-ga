@@ -11,6 +11,7 @@ import numpy as np
 
 from .config import Config
 from .evaluators import Evaluator, make_evaluator
+from .evaluators.comsol import ComsolConnectionError
 from .genes import decode
 from .geometry import build_shapes
 from .io import setup_logging
@@ -61,7 +62,10 @@ def evaluate_design(
             t=dt,
             spectrum=dict(lam=lam_out.tolist(), A_Q=A_Q.tolist(), A_S=A_S.tolist()),
         )
-    except Exception as e:  # noqa: BLE001 - mọi lỗi COMSOL đều được bắt để không làm sập GA
+    except ComsolConnectionError:
+        # Lỗi mất kết nối COMSOL server không thể khôi phục -> ném lên để dừng có kiểm soát
+        raise
+    except Exception as e:  # noqa: BLE001 - các lỗi hình học/lưới/solver cục bộ nhận điểm phạt
         log.warning("eval failed: %s", str(e)[:200])
         return dict(F=F_FAILED, ok=False, info={**shapes.info, "error": str(e)[:200]})
 

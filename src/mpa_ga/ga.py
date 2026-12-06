@@ -48,14 +48,17 @@ class GeneticAlgorithm:
         keys = [self.cache.key(x) for x in pop]
         # dict.fromkeys(keys): giữ thứ tự và loại bỏ các khoá trùng nhau trong cùng thế hệ
         todo = [k for k in dict.fromkeys(keys) if k not in self.cache]
+        # Lưu tạm kết quả trong thế hệ hiện tại (phòng trường hợp lỗi F=-0.5 không ghi vào cache)
+        batch_res: dict[tuple[float, ...], dict[str, Any]] = {}
         if todo:
             t0 = time.perf_counter()
             n_todo = len(todo)
             for idx, (k, r) in enumerate(
                 zip(todo, map_fn(worker_evaluate, [np.array(k) for k in todo]), strict=True), 1
             ):
-                # Lưu ngay vào cache (và xả xuống eval_cache.jsonl)
+                # Lưu ngay vào cache (EvalCache tự bỏ qua kết quả F=-0.5)
                 self.cache[k] = r
+                batch_res[k] = r
                 if r["F"] != F_INFEASIBLE:  # chỉ đếm các cá thể thực sự qua bước mô phỏng
                     self.n_sim += 1
                 elapsed = time.perf_counter() - t0
@@ -68,7 +71,7 @@ class GeneticAlgorithm:
                     elapsed,
                     eta,
                 )
-        return [self.cache[k] for k in keys]
+        return [batch_res[k] if k in batch_res else self.cache[k] for k in keys]
 
     def _initial_population(self) -> np.ndarray:
         """Khởi tạo thế hệ 0: 4 hạt giống tài liệu + phần còn lại lấy mẫu Latin Hypercube."""

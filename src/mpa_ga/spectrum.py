@@ -32,6 +32,8 @@ def wavelength_grid(tc: TargetConfig) -> np.ndarray:
 
 def band_metrics(lam: np.ndarray, A: np.ndarray, lt: float, win_rel: float) -> dict[str, float]:
     """Trích xuất vị trí đỉnh, A(λ_k), FWHM và Q trong cửa sổ W_k theo công thức (17)."""
+    if not (np.all(np.isfinite(lam)) and np.all(np.isfinite(A))):
+        raise ValueError("non-finite spectrum values (NaN/inf)")
     # Lọc các điểm nằm trong cửa sổ tìm kiếm W_k = [lt*(1 - win_rel), lt*(1 + win_rel)]
     sel = (lam >= lt * (1 - win_rel)) & (lam <= lt * (1 + win_rel))
     l, a = lam[sel], A[sel]
@@ -43,28 +45,38 @@ def band_metrics(lam: np.ndarray, A: np.ndarray, lt: float, win_rel: float) -> d
         return dict(A_t=a_t, A_pk=a_t, l_pk=lt, fwhm=fw, Q=lt / fw, detune=0.0)
     # np.argmax(): tìm chỉ số của cực đại đỉnh hấp thụ trong cửa sổ
     i = int(np.argmax(a))
-    a_pk, l_pk = a[i], l[i]
+    a_pk, l_pk = float(a[i]), float(l[i])
+    if a_pk <= 0.0:
+        # Phổ âm hoặc bằng 0 trong toàn cửa sổ -> phạt FWHM tối đa, tránh chia 0 / sai dấu
+        fw = 2 * win_rel * lt
+        return dict(
+            A_t=a_t, A_pk=a_pk, l_pk=l_pk, fwhm=fw, Q=l_pk / fw, detune=float(abs(l_pk - lt))
+        )
     # Mức nửa cực đại để tính độ rộng phổ FWHM
-    half = a_pk / 2
+    half = a_pk / 2.0
 
     def cross(j_range: range) -> float | None:
         """Tìm giao điểm với đường A = half bằng nội suy tuyến tính từ đỉnh đi về hai phía."""
         for j in j_range:
             if a[j] < half:
                 k = j + 1 if j_range.step == -1 else j - 1
-                return float(l[j] + (half - a[j]) * (l[k] - l[j]) / (a[k] - a[j]))
+                denom = a[k] - a[j]
+                if denom == 0.0:
+                    continue
+                return float(l[j] + (half - a[j]) * (l[k] - l[j]) / denom)
         return None
 
     # Tìm điểm cắt nửa cực đại bên trái (lo) và bên phải (hi) của đỉnh
     lo = cross(range(i, -1, -1))
     hi = cross(range(i, len(a)))
     # Nếu không tìm thấy điểm nửa cực đại trong cửa sổ -> phạt bằng FWHM = 0.16 * λ_k
-    fwhm = (hi - lo) if (lo is not None and hi is not None) else 2 * win_rel * lt
+    fwhm = (hi - lo) if (lo is not None and hi is not None and hi > lo) else 2 * win_rel * lt
+    fwhm = max(float(fwhm), 1e-9)
     return dict(
         A_t=a_t,
-        A_pk=float(a_pk),
-        l_pk=float(l_pk),
-        fwhm=float(fwhm),
+        A_pk=a_pk,
+        l_pk=l_pk,
+        fwhm=fwhm,
         Q=float(l_pk / fwhm),
         detune=float(abs(l_pk - lt)),
     )

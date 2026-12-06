@@ -10,9 +10,11 @@ và được liệt kê vào báo cáo dưới dạng các bước kiểm tra th
 
 from __future__ import annotations
 
+import json
 import logging
 import math
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -20,9 +22,11 @@ import numpy as np
 # scipy.optimize.curve_fit: khớp bình phương tối thiểu phi tuyến đường Lorentzian CMT
 from scipy.optimize import curve_fit
 
+from .cache import is_failed_result
 from .config import Config
 from .evaluation import init_worker, worker_evaluate
 from .genes import HI, LO, idx
+from .io import _default
 from .spectrum import band_metrics, meets_thresholds
 
 log = logging.getLogger(__name__)
@@ -96,7 +100,44 @@ def _perturb(rng: np.random.Generator, x: np.ndarray, cfg: Config) -> np.ndarray
     return np.clip(xp, LO, HI)
 
 
-def verify(x: np.ndarray, nominal: dict[str, Any], cfg: Config) -> dict[str, Any]:
+def _load_mc_checkpoint(path: Path | None) -> dict[int, dict[str, Any]]:
+    """Nạp các mẫu Monte Carlo đã hoàn thành từ file checkpoint JSONL (bỏ qua dòng lỗi)."""
+    cached: dict[int, dict[str, Any]] = {}
+    if path is None or not path.is_file():
+        return cached
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rec = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            res = rec.get("result", {})
+            if is_failed_result(res):
+                continue
+            cached[int(rec["k"])] = res
+    if cached:
+        log.info("loaded %d cached Monte Carlo samples from %s", len(cached), path)
+    return cached
+
+
+def _append_mc_checkpoint(path: Path | None, k: int, result: dict[str, Any]) -> None:
+    """Ghi nối tiếp 1 mẫu Monte Carlo hợp lệ xuống đĩa để chạy tiếp được khi bị ngắt."""
+    if path is None or is_failed_result(result):
+        return
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"k": k, "result": result}, default=_default) + "\n")
+        fh.flush()
+
+
+def verify(
+    x: np.ndarray,
+    nominal: dict[str, Any],
+    cfg: Config,
+    checkpoint: Path | None = None,
+) -> dict[str, Any]:
     """Chạy khớp CMT trên phổ danh định và khảo sát dung sai Monte Carlo."""
     tc, v = cfg.target, cfg.verify
     report: dict[str, Any] = {"manual_checks": MANUAL_CHECKS}
@@ -120,34 +161,52 @@ def verify(x: np.ndarray, nominal: dict[str, Any], cfg: Config) -> dict[str, Any
     extras = [{"gam_scale": float(rng.uniform(*v.gam_scale))} for _ in range(v.mc_samples)]
     fwhm0 = [m["fwhm"] for m in nominal["mets"]]
     lpk0 = [m["l_pk"] for m in nominal["mets"]]
+
+    # Nạp lại các mẫu MC đã hoàn thành (nếu chạy lại sau khi bị gián đoạn)
+    results = _load_mc_checkpoint(checkpoint)
+    todo_idx = [k for k in range(v.mc_samples) if k not in results]
+    if todo_idx:
+        todo_x = [samples[k] for k in todo_idx]
+        todo_ext = [extras[k] for k in todo_idx]
+        if cfg.run.workers <= 1:
+            # Khi workers <= 1: chạy trực tiếp trong tiến trình chính để ghi log vào verify.log
+            init_worker(cfg)
+            for k, r in zip(todo_idx, map(worker_evaluate, todo_x, todo_ext), strict=True):
+                results[k] = r
+                _append_mc_checkpoint(checkpoint, k, r)
+        else:
+            with ProcessPoolExecutor(
+                cfg.run.workers, initializer=init_worker, initargs=(cfg,)
+            ) as ex:
+                for k, r in zip(todo_idx, ex.map(worker_evaluate, todo_x, todo_ext), strict=True):
+                    results[k] = r
+                    _append_mc_checkpoint(checkpoint, k, r)
+
     rows, n_pass = [], 0
-    # Đánh giá song song toàn bộ mẫu Monte Carlo qua ProcessPoolExecutor
-    with ProcessPoolExecutor(cfg.run.workers, initializer=init_worker, initargs=(cfg,)) as ex:
-        for k, (xp, ext, r) in enumerate(
-            zip(samples, extras, ex.map(worker_evaluate, samples, extras), strict=True)
-        ):
-            ok_th, failed = meets_thresholds(r, tc, cfg.threshold)
-            # Tính độ dịch đỉnh |δλ_pk| so với thiết kế danh định
-            shifts = (
-                [abs(m["l_pk"] - l0) for m, l0 in zip(r["mets"], lpk0, strict=True)]
-                if r.get("ok")
-                else [math.inf] * len(tc.targets)
+    for k in range(v.mc_samples):
+        xp, ext, r = samples[k], extras[k], results[k]
+        ok_th, failed = meets_thresholds(r, tc, cfg.threshold)
+        # Tính độ dịch đỉnh |δλ_pk| so với thiết kế danh định
+        shifts = (
+            [abs(m["l_pk"] - l0) for m, l0 in zip(r["mets"], lpk0, strict=True)]
+            if r.get("ok")
+            else [math.inf] * len(tc.targets)
+        )
+        # Tiêu chí Bảng 4: độ dịch đỉnh không vượt quá FWHM danh định Δλ_k
+        ok_shift = all(s <= fw for s, fw in zip(shifts, fwhm0, strict=True))
+        passed = ok_th and ok_shift
+        n_pass += passed
+        rows.append(
+            dict(
+                x=xp.tolist(),
+                gam_scale=ext["gam_scale"],
+                F=r["F"],
+                shifts_um=shifts,
+                passed=passed,
+                failed=failed,
             )
-            # Tiêu chí Bảng 4: độ dịch đỉnh không vượt quá FWHM danh định Δλ_k
-            ok_shift = all(s <= fw for s, fw in zip(shifts, fwhm0, strict=True))
-            passed = ok_th and ok_shift
-            n_pass += passed
-            rows.append(
-                dict(
-                    x=xp.tolist(),
-                    gam_scale=ext["gam_scale"],
-                    F=r["F"],
-                    shifts_um=shifts,
-                    passed=passed,
-                    failed=failed,
-                )
-            )
-            log.info("MC %2d/%d  F = %.4f  passed = %s", k + 1, v.mc_samples, r["F"], passed)
+        )
+        log.info("MC %2d/%d  F = %.4f  passed = %s", k + 1, v.mc_samples, r["F"], passed)
     frac = n_pass / max(v.mc_samples, 1)
     report["monte_carlo"] = dict(
         n=v.mc_samples, pass_fraction=frac, passed=frac >= v.pass_frac, samples=rows
