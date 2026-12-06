@@ -88,16 +88,46 @@ metamaterial-absorber-ga/
 
 ## 4. Cách chạy project
 
-### Bước 1: Kiểm thử pipeline không cần COMSOL (`--mock`)
+### 4.1. Các case kiểm thử (Test)
 
-```powershell
-mpa-ga run --mock --gens 5 --workers 2 --refine --plot
-```
+Chạy kiểm thử theo thứ tự từ nhanh đến chậm để xác nhận môi trường và kết nối COMSOL trước khi chạy thật nhiều giờ:
 
-### Bước 2: Tạo mẫu COMSOL và hoàn thiện trong GUI
+1. **Test nhanh toàn bộ pipeline không cần COMSOL (`--mock`)** *(mất ~5–10 giây)*:
+   ```bat
+   mpa-ga run --mock --gens 5 --pop 12 --workers 2 --refine --plot
+   ```
+   Kiểm tra thư mục `runs\<timestamp>-mock\` sinh đủ: `config.json`, `eval_cache.jsonl`, `ga_log.csv`, `ga_best.json`, `refine_best.json`, `spectrum.png`, `convergence.png`, `run.log`.
 
-```powershell
-mpa-ga build-template --out templates/absorber_template_geom.mph
+2. **Test riêng các lệnh `refine`, `verify`, `plot` với `--mock`**:
+   ```bat
+   mpa-ga refine runs\<timestamp>-mock\ga_best.json --mock
+   mpa-ga verify runs\<timestamp>-mock\refine_best.json --mock --workers 2 --samples 10
+   mpa-ga plot   runs\<timestamp>-mock\refine_best.json
+   ```
+
+3. **Test kết nối COMSOL thật siêu nhanh (5 điểm tần số, 1 thế hệ, 4 cá thể)** *(mất ~5–10 phút)*:
+   ```bat
+   mpa-ga run --workers 1 --cores 10 --gens 1 --pop 4 --plot --set target.grid_stride=50 --set run.freq_batch=1
+   ```
+   - `target.grid_stride=50`: lấy thưa lưới bước sóng còn 5 điểm (luôn giữ đúng 2 bước sóng mục tiêu 4,4 µm và 2,2 µm).
+   - `run.freq_batch=1`: in tiến độ `%` và thời gian sau từng tần số để theo dõi trực tiếp tốc độ giải của COMSOL.
+
+4. **Test COMSOL thật kèm tinh chỉnh cục bộ (`--refine`) ngắn** *(chỉ 5 eval refine)*:
+   ```bat
+   mpa-ga run --workers 1 --cores 10 --gens 1 --pop 4 --refine --plot --set target.grid_stride=50 --set run.freq_batch=1 --set refine.max_eval=5
+   ```
+
+5. **Test `verify` với COMSOL thật trên ít mẫu (3 mẫu Monte Carlo, 5 điểm tần số)**:
+   ```bat
+   mpa-ga verify runs\<timestamp>\ga_best.json --workers 1 --cores 10 --samples 3 --set target.grid_stride=50 --set run.freq_batch=1
+   ```
+
+---
+
+### 4.2. Tạo mẫu COMSOL và hoàn thiện trong GUI
+
+```bat
+mpa-ga build-template --out templates/absorber_template_geom.mph --cores 4
 ```
 
 Mở `templates/absorber_template_geom.mph` bằng COMSOL GUI, hoàn thiện vật lý, lưới và nghiên cứu theo **Bảng 2** của đề bài (giữ đúng các tag):
@@ -107,35 +137,125 @@ Mở `templates/absorber_template_geom.mph` bằng COMSOL GUI, hoàn thiện v�
 | Vật lý `ewfd` | *Electromagnetic Waves, Frequency Domain*; PML (Cartesian, `z`) trên miền `pml`; *Periodic Condition* kiểu Floquet cho cặp mặt `x` và cặp mặt `y` (vectơ $k_F$ lấy từ cổng); *Port 1* kiểu Periodic trên `s_port`, bật kích thích, công suất `P_in`, $E_0 = (1, 0, 0)$, bật *Activate slit condition on interior port*, góc cực $\theta = 0$; *PEC* ở đáy. |
 | Lưới `mesh1` | *Copy Face* cho 2 cặp mặt tuần hoàn; tứ diện tự do với $h_{\max} = \min(t_d/3, 30\text{ nm})$ trong lớp đệm, $15\text{ nm}$ trên biên kim loại, $\lambda_{\min}/8$ trong không khí; PML *Swept* 8 lớp. |
 | Nghiên cứu `std1` | *Frequency Domain* (feature `freq`), `plist` do Python ghi; bộ giải trực tiếp MUMPS; tuỳ chọn Adaptive Frequency Sweep (AWE). |
-| Dữ liệu | Tập dữ liệu `Study 1//Solution 1`; đại lượng `intop_metal(ewfd.Qh)/P_in` và `ewfd.Rtotal`. |
+| Dữ liệu | Tập dữ liệu `Study 1//Solution 1`; đại lượng `intop_metal(ewfd.Qh)/P_in` và `ewfd.Rtotal` (hoặc `1-abs(ewfd.S11)^2` với mẫu 1 cổng tuỳ biến). |
 
-Lưu file hoàn chỉnh thành `templates/absorber_template.mph`.
+> `ComsolEvaluator` tự động nhận diện quy ước của file `.mph` (tên tham số `P`/`L1`, `t_d`/`td`, `t_m`/`tm`/`H6`, đơn vị `m`/`um`/`nm`, gốc ô `center`/`corner`, vật lý `ewfd`/`emw`, biểu thức `intop_metal` hay `|S11|^2`) và tắt sẵn Parametric Sweep (`param`) nếu có.
 
-### Bước 3: Chạy tối ưu GA với COMSOL
+---
 
-```powershell
-mpa-ga run --workers 1 --cores 10 --refine --plot
-mpa-ga run --workers 1 --cores 10 --gens 1 --pop 4 --plot --set target.grid_stride=50 --set run.freq_batch=1
-```
+### 4.3. Các case chạy thật với COMSOL (đủ lưới 129 điểm bước sóng)
 
-- `--workers` bị giới hạn bởi số lượng giấy phép COMSOL (mỗi worker mở một phiên COMSOL riêng).
-- Có thể ghi đè cấu hình bằng file khác (`--config configs/custom.toml`) hoặc cờ `--set`:
-  ```powershell
-  mpa-ga run --set ga.pop=48 --set ga.gens=40 --set target.alpha_off=0.3
-  ```
-- Đầu ra lưu trong `runs/<timestamp>/`: `config.json`, `eval_cache.jsonl` (lưu từng cá thể ngay khi xong), `ga_log.csv`, `ga_best.json`, `refine_best.json` (nếu có `--refine`), `spectrum.png`, `convergence.png` (nếu có `--plot`), `run.log`.
-- Nếu bị ngắt giữa chừng (Ctrl+C, mất điện...), chạy tiếp mà không mất các cá thể đã giải:
-  ```bat
-  mpa-ga run --resume runs\20261201-201500 --refine --plot
-  ```
+1. **Chạy thật chuẩn trên laptop 16 GB RAM (khuyến nghị `--workers 1`, tránh hết RAM)**:
+   ```bat
+   mpa-ga run --workers 1 --cores 10 --refine --plot
+   ```
+   *(Dùng mặc định trong `configs/default.toml`: `pop=32`, `gens=30`, `grid_stride=1` [129 điểm], `freq_batch=0` [giải 1 lần cả lưới nhanh nhất], `refine.max_eval=40`.)*
 
-### Bước 4: Tinh chỉnh, kiểm chứng và vẽ đồ thị cho kết quả đã lưu
+2. **Chạy thật muốn thấy log tiến độ từng lô 16 tần số**:
+   ```bat
+   mpa-ga run --workers 1 --cores 10 --refine --plot --set run.freq_batch=16
+   ```
 
-```powershell
-mpa-ga refine runs\20261201-201500\ga_best.json
-mpa-ga verify runs\20261201-201500\refine_best.json --workers 4 --samples 50
-mpa-ga plot   runs\20261201-201500\refine_best.json
-```
+3. **Chạy thật chỉ định file `.mph` riêng, cấu hình riêng hoặc đổi tham số GA**:
+   ```bat
+   mpa-ga run --template templates/absorber_template.mph --workers 1 --cores 10 --gens 30 --pop 32 --seed 42 --refine --plot
+   mpa-ga run --config configs/custom.toml --workers 1 --cores 10 --set ga.pop=48 --set ga.gens=40 --set target.alpha_off=0.3
+   ```
+
+4. **Chạy thật trên máy trạm nhiều RAM (≥ 64 GB) và nhiều license COMSOL**:
+   ```bat
+   mpa-ga run --workers 4 --cores 4 --refine --plot
+   ```
+   *(Lưu ý: mỗi worker mở 1 tiến trình COMSOL server riêng; tổng nhân CPU sử dụng ≈ `workers × cores`.)*
+
+5. **Chạy tách từng bước sau khi GA xong (tinh chỉnh, kiểm chứng 50 mẫu Monte Carlo, vẽ lại đồ thị)**:
+   ```bat
+   mpa-ga refine runs\20261205-155512\ga_best.json --workers 1 --cores 10
+   mpa-ga verify runs\20261205-155512\refine_best.json --workers 1 --cores 10 --samples 50
+   mpa-ga plot   runs\20261205-155512\refine_best.json
+   ```
+
+- Đầu ra lưu trong `runs\<timestamp>\`: `config.json`, `eval_cache.jsonl` (lưu từng cá thể ngay khi xong), `ga_log.csv`, `ga_best.json`, `refine_best.json` (nếu có `--refine`), `verify_*_mc.jsonl` & `verify_*.json` (sau `verify`), `spectrum.png`, `convergence.png` (nếu có `--plot`), `run.log` / `refine.log` / `verify.log`.
+
+---
+
+### 4.4. Cơ chế tự phục hồi & Hướng dẫn chạy tiếp (`--resume`) chi tiết
+
+#### Cơ chế tự động bảo vệ khi chạy dài nhiều giờ
+- **Tự khởi động lại COMSOL Server**: Nếu tiến trình `comsolmphserver.exe` bị sập / ngắt kết nối giữa chừng (`Not connected to a server`), `ComsolEvaluator` sẽ tự động đóng kết nối chết, khởi chạy server COMSOL mới (RAM sạch từ đầu), nạp lại file `.mph` và chạy lại cá thể đang giải (tối đa **2 lần retry**). Nếu vẫn sập sau 2 lần retry, chương trình dừng có kiểm soát và in sẵn lệnh `--resume` thay vì đốt tiếp eval với `F = -0.5`.
+- **Cache sạch, chống mất dữ liệu**:
+  - Mỗi cá thể giải xong đều được xả ngay (`flush`) xuống `eval_cache.jsonl`.
+  - Các kết quả lỗi COMSOL tạm thời (`F = -0.5`) **không được ghi** vào `eval_cache.jsonl` và sẽ tự động bị bỏ qua khi nạp lại bằng `--resume` để COMSOL mô phỏng lại các cá thể đó.
+
+#### Cách `--resume` cho từng trường hợp bị ngắt (Ctrl+C, mất điện, máy tắt, sập COMSOL)
+
+1. **Chạy tiếp GA đang chạy dở (và làm tiếp `--refine --plot` sau khi GA xong)**:
+   ```bat
+   mpa-ga run --resume runs\20261205-155512 --refine --plot
+   ```
+   - Tự động đọc lại `runs\20261205-155512\config.json` (giữ nguyên `seed`, `pop`, `gens`, `template`, `grid_stride`...) và nạp `eval_cache.jsonl`.
+   - Toàn bộ cá thể đã giải ở các thế hệ trước sẽ hit cache ngay lập tức (~0 giây), chỉ chạy COMSOL cho các cá thể mới hoặc các cá thể trước đó bị lỗi `-0.5`.
+
+2. **Chạy tiếp GA nhưng muốn thay đổi tham số phần cứng hoặc tăng thêm thế hệ**:
+   ```bat
+   mpa-ga run --resume runs\20261205-155512 --workers 1 --cores 12 --gens 40 --refine --plot --set run.freq_batch=16
+   ```
+   *(Lưu ý: **không** nên đổi `--seed`, `--pop` hoặc `target.grid_stride` khi `--resume` nếu muốn tái sử dụng tối đa cache cũ.)*
+
+3. **Chạy tiếp bước `refine` khi GA đã xong (`ga_best.json` đã có) nhưng `refine` bị ngắt giữa chừng**:
+   ```bat
+   mpa-ga refine runs\20261205-155512\ga_best.json --workers 1 --cores 10
+   ```
+   - `refine` tự nạp chung `runs\20261205-155512\eval_cache.jsonl`, nên các điểm Nelder–Mead đã giải thành công trước khi bị ngắt sẽ được lấy lại từ cache ngay lập tức.
+   - Sau đó vẽ lại cả phổ và đường hội tụ bằng:
+     ```bat
+     mpa-ga plot runs\20261205-155512\refine_best.json
+     ```
+
+4. **Chạy tiếp bước `verify` khi Monte Carlo bị ngắt giữa chừng (ví dụ dừng ở mẫu 32/50)**:
+   ```bat
+   mpa-ga verify runs\20261205-155512\refine_best.json --workers 1 --cores 10 --samples 50
+   ```
+   - `verify` tự động đọc checkpoint `verify_refine_best_mc.jsonl` nằm cùng thư mục, bỏ qua 32 mẫu đã hoàn thành và chỉ chạy tiếp 18 mẫu còn lại.
+
+---
+
+### 4.5. Bảng tham số đầy đủ (Full CLI Options)
+
+#### Tham số dùng chung cho `run`, `refine`, `verify`, `plot`
+
+| Cờ CLI | Kiểu | Mô tả |
+|---|---|---|
+| `--config PATH` | đường dẫn | File cấu hình TOML/JSON (mặc định `configs/default.toml`, hoặc `config.json` trong thư mục run khi `--resume`/`refine`/`verify`/`plot`) |
+| `--set SECTION.KEY=VALUE` | lặp lại được | Ghi đè bất kỳ khoá cấu hình nào (ưu tiên cao hơn file config; ví dụ `--set ga.pop=48 --set run.freq_batch=16`) |
+| `--mock` | cờ bật | Dùng mô hình thay thế CMT, không cần COMSOL |
+| `--template PATH` | đường dẫn | Đường dẫn tới file mẫu COMSOL `.mph` |
+| `--workers N` | số nguyên | Số phiên COMSOL song song (`1` = chạy trong tiến trình chính, ít RAM nhất) |
+| `--cores N` | số nguyên | Số nhân CPU cấp cho mỗi phiên COMSOL |
+| `--seed N` | số nguyên | Hạt giống ngẫu nhiên cho GA và Monte Carlo |
+| `-v`, `--verbose` | cờ bật | Bật log mức `DEBUG` chi tiết |
+
+#### Tham số riêng của từng lệnh con
+
+| Lệnh con | Cú pháp & tham số riêng |
+|---|---|
+| `build-template` | `mpa-ga build-template [--out templates/absorber_template_geom.mph] [--cores N] [-v]` |
+| `run` | `mpa-ga run [tham số chung] [--gens N] [--pop N] [--out-dir DIR] [--resume RUN_DIR] [--refine] [--plot]` |
+| `refine` | `mpa-ga refine <path/to/ga_best.json> [tham số chung]` |
+| `verify` | `mpa-ga verify <path/to/best.json> [tham số chung] [--samples N]` |
+| `plot` | `mpa-ga plot <path/to/best.json> [tham số chung]` |
+
+#### Các khoá `--set SECTION.KEY=VALUE` hỗ trợ (theo `configs/default.toml`)
+
+| Nhóm | Khoá & giá trị mặc định | Ý nghĩa |
+|---|---|---|
+| `run` | `template="templates/absorber_template_geom.mph"`, `workers=1`, `cores=1`, `mock=false`, `seed=1`, `out_dir="runs"`, `freq_batch=0` | Môi trường chạy; `freq_batch=0` giải 1 lần cả lưới, `>0` chia lô in `%` |
+| `target` | `targets=[4.4, 2.2]`, `Q_ref=[20.0, 20.0]`, `win_rel=0.08`, `alpha_off=0.5`, `grid_stride=1` | Phổ mục tiêu; `grid_stride=1` đủ 129 điểm, `50` còn 5 điểm để test nhanh |
+| `geometry` | `w_min=100.0`, `g_min=100.0`, `n_theta=96`, `open_ratio_min=0.97`, `R_i_min=50.0` | Ràng buộc hình học EBL (14)–(16) |
+| `ga` | `pop=32`, `gens=30`, `n_elite=2`, `p_cx=0.9`, `eta_cx=15.0`, `eta_mut=20.0`, `tour_k=3`, `immigrant_frac=0.1`, `stall_gens=8`, `stall_tol=1e-3`, `cache_round=1`, `early_stop=true` | Siêu tham số thuật toán di truyền (Bảng 5) |
+| `threshold` | `A_min=0.90`, `detune_rel_max=0.01`, `Q_min=10.0`, `A_off_max=0.15`, `balance_max=0.02` | Ngưỡng nghiệm thu Bảng 4 |
+| `refine` | `max_eval=40`, `init_step=0.05` | Ngân sách đánh giá và bước simplex ban đầu cho Nelder–Mead |
+| `verify` | `mc_samples=50`, `tol_nm=10.0`, `td_rel=0.05`, `gam_scale=[1.0, 3.0]`, `pass_frac=0.90`, `cmt_ratio=[0.8, 1.25]` | Tham số kiểm chứng Monte Carlo và khớp CMT (Bảng 6) |
 
 ---
 
