@@ -60,10 +60,42 @@ metamaterial-absorber-ga/
 │   └── paper_2_6um.toml       # Preset gốc của bài báo (dải 2–6 um, mục tiêu 4.4 & 2.2 um)
 ├── templates/                 # Thư mục lưu file mẫu COMSOL (.mph)
 │   └── .gitkeep               # Giữ chỗ để Git theo dõi thư mục rỗng templates/
-├── tests/                     # Bộ unit test kiểm thử cấu hình và giả lập lỗi COMSOL
+├── tests/                     # Bộ unit test kiểm thử cấu hình, artifact và giả lập lỗi COMSOL
+│   ├── test_artifacts.py      # Kiểm thử xuất geom.png, spectrum.png, summary.json, model.mph & cây thư mục
 │   ├── test_config_params.py  # Kiểm thử cấu hình TOML 6–14 um, 2–6 um, lưới bước sóng & miền gen
 │   └── test_resilience.py     # Giả lập COMSOL disconnect, restart, chống bẩn cache & checkpoint MC
-├── runs/                      # (tự tạo khi chạy) Lưu kết quả runs/<timestamp>/: log, JSON, CSV, PNG
+├── runs/                      # (tự tạo khi chạy) Mỗi lần chạy tạo 1 thư mục runs/<timestamp>[-mock]/
+│   └── <timestamp>/           # Ví dụ: 20261208-221500/
+│       ├── config.json        # Bản chụp đầy đủ cấu hình (TOML + CLI/--set) dùng cho --resume/refine/verify
+│       ├── run.log            # Nhật ký chạy GA & COMSOL (tiến độ %, điểm F, thời gian, ETA, reconnect)
+│       ├── eval_cache.jsonl   # Bộ nhớ đệm bền vững từng cá thể (JSON Lines) giúp --resume không giải lại
+│       ├── ga_log.csv         # Bảng top-K cá thể mỗi thế hệ (gen, rank, F, 13 gen, A_t, Q, A_off, balance)
+│       ├── ga_best.json       # Cá thể tốt nhất sau pha GA (13 gen, phổ A(λ), lịch sử hội tụ, tiêu chí đạt/chưa)
+│       ├── refine_best.json   # (khi bật --refine) Cá thể tốt nhất sau tinh chỉnh cục bộ Nelder–Mead
+│       ├── refine.log         # (khi chạy lệnh `mpa-ga refine` riêng) Nhật ký pha tinh chỉnh cục bộ
+│       ├── spectrum.png       # (khi bật --plot hoặc lệnh `plot`) Biểu đồ phổ hấp thụ A(λ) tổng kết cuối cùng
+│       ├── convergence.png    # (khi bật --plot hoặc lệnh `plot`) Biểu đồ hội tụ best F / mean F qua các thế hệ
+│       ├── verify.log         # (khi chạy lệnh `verify`) Nhật ký kiểm chứng CMT và Monte Carlo
+│       ├── verify_<stem>_mc.jsonl  # (khi chạy `verify`) Checkpoint từng mẫu Monte Carlo hỗ trợ chạy tiếp
+│       ├── verify_<stem>.json      # (khi chạy `verify`) Kết quả khớp CMT và tỷ lệ đạt dung sai Monte Carlo
+│       ├── best/              # Luôn tự cập nhật bản mới nhất của cá thể có điểm F cao nhất hiện tại
+│       │   ├── geom.png       # Ảnh mặt cắt 2D bộ cộng hưởng Gielis trên ô đơn vị P×P (tuỳ run.save_plots)
+│       │   ├── spectrum.png   # Ảnh phổ hấp thụ A(λ), vùng ngoài dải và chú thích A, Q (tuỳ run.save_plots)
+│       │   ├── model.mph      # File COMSOL nhẹ: chỉ Hình học + Tham số sau m.clear() (~50–200 KB, tuỳ run.save_mph)
+│       │   └── summary.json   # Tóm tắt gọn 13 gen, điểm F, mets, A_off, balance và thông số hình học
+│       ├── ga/                # Kết quả chi tiết từng cá thể hợp lệ trong pha GA (khi save_plots/save_mph="all")
+│       │   └── the_he_00/     # Thư mục theo từng thế hệ (the_he_00, the_he_01, ...)
+│       │       └── ca_the_01_F+0.0832/  # Thứ tự cá thể trong thế hệ + điểm Fitness F (4 chữ số thập phân)
+│       │           ├── geom.png         # Ảnh mặt cắt 2D ô đơn vị của cá thể này
+│       │           ├── spectrum.png     # Ảnh phổ hấp thụ A(λ) của cá thể này
+│       │           ├── model.mph        # File COMSOL nhẹ (chỉ Hình học + Tham số; bỏ qua khi chạy --mock)
+│       │           └── summary.json     # Thông số 13 gen, điểm F và các chỉ số phổ của cá thể này
+│       └── refine/            # Kết quả từng bước đánh giá trong pha tinh chỉnh cục bộ (--refine)
+│           └── buoc_01_F+0.4120/        # Bước tinh chỉnh thứ 01 + điểm Fitness F
+│               ├── geom.png             # Ảnh mặt cắt 2D của bước tinh chỉnh này
+│               ├── spectrum.png         # Ảnh phổ hấp thụ A(λ) của bước tinh chỉnh này
+│               ├── model.mph            # File COMSOL nhẹ (chỉ Hình học + Tham số)
+│               └── summary.json         # Thông số 13 gen và chỉ số phổ của bước tinh chỉnh này
 └── src/                       # Thư mục gốc mã nguồn (src-layout)
     └── mpa_ga/                # Package Python chính
         ├── __init__.py        # Khởi tạo package mpa_ga và khai báo __version__
@@ -73,18 +105,18 @@ metamaterial-absorber-ga/
         ├── config.py          # Dataclass cấu hình, đọc TOML/JSON và ghi đè qua --set / CLI
         ├── genes.py           # 13 gen (Bảng 3), decode/encode, repair Lamarck, LHS, 4 hạt giống tài liệu
         ├── geometry.py        # Siêu công thức Gielis (tràng hoa-nhụy) và ràng buộc chế tạo (14)-(16)
-        ├── spectrum.py        # Lưới bước sóng 129 điểm, đặc trưng phổ (17), fitness (18)-(19), Bảng 4
-        ├── evaluation.py      # Đánh giá 1 cá thể (F=-1 / -0.5) và _WorkerState riêng mỗi tiến trình con
+        ├── spectrum.py        # Lưới bước sóng, đặc trưng phổ (17), fitness (18)-(19), Bảng 4
+        ├── evaluation.py      # Đánh giá 1 cá thể (F=-1 / -0.5), lưu .mph tạm và _WorkerState mỗi worker
         ├── operators.py       # Toán tử GA: giải đấu, lai ghép SBX (20), đột biến đa thức (21)
-        ├── ga.py              # Vòng lặp GA: cache, song song, elitism, di cư 10%, log CSV/JSON, dừng sớm
-        ├── refine.py          # Tinh chỉnh cục bộ Nelder-Mead (tối đa 40 đánh giá) trên các gen thực
+        ├── ga.py              # Vòng lặp GA: cache, song song, elitism, di cư 10%, log CSV/JSON, lưu từng cá thể
+        ├── refine.py          # Tinh chỉnh cục bộ Nelder-Mead trên các gen thực, lưu từng bước & cập nhật best/
         ├── verify.py          # Kiểm chứng Mục 9: khớp CMT (9) và Monte Carlo dung sai chế tạo
-        ├── plotting.py        # Vẽ phổ hấp thụ A(lambda) (spectrum.png) và đường hội tụ (convergence.png)
+        ├── plotting.py        # Vẽ geom.png, spectrum.png, convergence.png và đóng gói artifact từng cá thể
         ├── template.py        # Tạo mẫu COMSOL ban đầu (Phụ lục B: hình học, vật liệu, biến, intop_metal)
         ├── io.py              # Tạo thư mục runs/<timestamp>/, đọc/ghi JSON và cấu hình logging
         └── evaluators/        # Subpackage các bộ đánh giá phổ hấp thụ
             ├── __init__.py    # Protocol Evaluator và factory make_evaluator() chọn COMSOL hoặc Mock
-            ├── comsol.py      # Điều khiển COMSOL qua MPh/JPype (dựng wp1, giải std1, trích xuất A_Q, 1-R)
+            ├── comsol.py      # Điều khiển COMSOL qua MPh/JPype (dựng wp1, giải std1, auto-reconnect, save .mph)
             └── mock.py        # Mô hình thay thế CMT (--mock) để kiểm thử pipeline không cần COMSOL
 ```
 
@@ -256,7 +288,7 @@ Mở `templates/absorber_template_geom.mph` bằng COMSOL GUI, hoàn thiện v�
 
 | Nhóm | Khoá & giá trị mặc định (`configs/default.toml`) | Ý nghĩa |
 |---|---|---|
-| `run` | `template="templates/absorber_template_geom.mph"`, `workers=1`, `cores=1`, `mock=false`, `seed=1`, `out_dir="runs"`, `freq_batch=0` | Môi trường chạy; `freq_batch=0` giải 1 lần cả lưới, `>0` chia lô in `%` |
+| `run` | `template="templates/absorber_template_geom.mph"`, `workers=1`, `cores=1`, `mock=false`, `seed=1`, `out_dir="runs"`, `freq_batch=0`, `save_plots="all"`, `save_mph="all"` | Môi trường chạy; `freq_batch=0` giải 1 lần cả lưới, `>0` chia lô in `%`; `save_plots`/`save_mph` nhận `"all" \| "best" \| "none"` |
 | `comsol` | `wp_tag="wp1"`, `study="Study 1"`, `dataset="Study 1//Solution 1"`, `max_reconnects=2` | Tag COMSOL và số lần tự khởi động lại server khi mất kết nối |
 | `target` | `targets=[13.0, 10.0]`, `Q_ref=[20.0, 20.0]`, `win_rel=0.08`, `alpha_off=0.5`, `grid_stride=1`, `lam_min=6.0`, `lam_max=14.0`, `lam_step=0.2`, `clip_grid=true`, `fine_rel=0.03`, `fine_step_rel=0.002`, `mid_rel=0.10`, `mid_step_rel=0.01`, `off_band_q_mult=3.0` | Dải khảo sát, mục tiêu và mật độ lưới bước sóng |
 | `genes` | `P=[2000, 5800]`, `t_d=[20, 600]`, `t_m=[50, 200]`, `R_o=[500, 2800]`, `w_r=[100, 2800]`, `R_i=[0, 1600]`, `n1_o/n1_i=[0.5, 6]`, `n2_o/n2_i=[0.5, 12]`, `m_o_values=[0,4,8,12]`, `m_i_values=[0,4,8]`, `materials=["Al2O3","SiO2","Si"]`, `seeds=[...]` | Miền tìm kiếm 13 gen và 4 hạt giống khởi tạo |
@@ -265,6 +297,69 @@ Mở `templates/absorber_template_geom.mph` bằng COMSOL GUI, hoàn thiện v�
 | `threshold` | `A_min=0.90`, `detune_rel_max=0.01`, `Q_min=10.0`, `A_off_max=0.15`, `balance_max=0.02` | Ngưỡng nghiệm thu Bảng 4 |
 | `refine` | `max_eval=40`, `init_step=0.05`, `xatol=1e-3`, `fatol=1e-4` | Ngân sách, bước simplex và sai số hội tụ cho Nelder–Mead |
 | `verify` | `mc_samples=50`, `tol_nm=10.0`, `td_rel=0.05`, `gam_scale=[1.0, 3.0]`, `pass_frac=0.90`, `cmt_ratio=[0.8, 1.25]` | Tham số kiểm chứng Monte Carlo và khớp CMT (Bảng 6) |
+
+#### Ví dụ thay đổi tham số trực tiếp trong lệnh chạy
+
+> **Thứ tự ưu tiên tham số**: Giá trị mặc định trong code < file `--config` (`configs/default.toml`) < cờ `--set SECTION.KEY=VALUE` < các cờ CLI riêng (`--workers`, `--cores`, `--gens`, `--pop`, `--seed`, `--template`, `--mock`, `--out-dir`).
+> Mọi tham số thực tế đều được lưu lại trong `runs/<timestamp>/config.json` để dễ đối chiếu và `--resume`.
+
+1. **Đổi chế độ lưu ảnh 2D / phổ và file COMSOL `.mph`** *(mặc định đều là `all`)*:
+   ```bat
+   :: Lưu ảnh mọi cá thể nhưng chỉ lưu model.mph cho cá thể tốt nhất (best/)
+   mpa-ga run --workers 1 --cores 10 --refine --plot --set run.save_plots=all --set run.save_mph=best
+
+   :: Tắt hoàn toàn lưu thư mục từng cá thể, chỉ giữ file tổng kết ở thư mục gốc
+   mpa-ga run --workers 1 --cores 10 --refine --plot --set run.save_plots=none --set run.save_mph=none
+   ```
+
+2. **Đổi quy mô GA (số thế hệ, số cá thể, điều kiện dừng) và ngân sách tinh chỉnh**:
+   ```bat
+   mpa-ga run --workers 1 --cores 10 --gens 15 --pop 16 --refine --plot --set ga.stall_gens=5 --set refine.max_eval=20
+   ```
+
+3. **Thay đổi số điểm tần số để tăng tốc pha GA** *(trên mặc định 6–14 µm, mục tiêu 13 & 10 µm)*:
+   - **Cách nhanh nhất — dùng `target.grid_stride`** (lấy thưa đều toàn lưới nhưng luôn giữ đúng 2 bước sóng mục tiêu `13.0 µm`, `10.0 µm` và 2 đầu mút `6.0 µm`, `14.0 µm`):
+
+     | Lệnh `--set` | Số điểm tần số | Tốc độ ước tính so với mặc định |
+     |---|---:|---|
+     | `target.grid_stride=1` *(mặc định)* | **116 điểm** | 1× (đầy đủ nhất) |
+     | `target.grid_stride=2` | **60 điểm** | ~2× nhanh hơn |
+     | `target.grid_stride=3` | **41 điểm** | ~2,8× nhanh hơn |
+     | `target.grid_stride=4` | **31 điểm** | ~3,7× nhanh hơn |
+     | `target.grid_stride=6` | **22 điểm** | ~5,3× nhanh hơn |
+     | `target.grid_stride=10` | **14 điểm** | ~8,3× nhanh hơn |
+     | `target.grid_stride=50` | **5 điểm** | ~23× nhanh hơn *(chỉ dùng để test)* |
+
+     ```bat
+     :: Chạy nhanh với 31 điểm tần số (grid_stride=4) và in tiến độ mỗi 8 tần số
+     mpa-ga run --workers 1 --cores 10 --refine --plot --set target.grid_stride=4 --set run.freq_batch=8
+     ```
+
+   - **Cách tinh chỉnh chi tiết từng vùng bước sóng** (`lam_step`: nền ngoài dải, `fine_rel`/`fine_step_rel`: vùng siêu mịn quanh đỉnh, `mid_rel`/`mid_step_rel`: vùng chuyển tiếp):
+     ```bat
+     :: Giảm xuống còn 55 điểm tần số (giữ mịn vừa quanh đỉnh, thưa vùng nền)
+     mpa-ga run --workers 1 --cores 10 --plot --set target.lam_step=0.4 --set target.fine_step_rel=0.005 --set target.mid_step_rel=0.02
+     ```
+
+4. **Đổi bước sóng mục tiêu và dải bước sóng khảo sát trực tiếp từ CLI** *(bọc danh sách `[...]` trong dấu ngoặc kép trên Windows)*:
+   ```bat
+   mpa-ga run --workers 1 --cores 10 --plot --set target.targets="[12.0,9.0]" --set target.lam_min=6.0 --set target.lam_max=14.0 --set target.lam_step=0.25
+   ```
+
+5. **Thu hẹp miền tìm kiếm kích thước hình học `P`, `R_o`, `w_r`** *(giảm kích thước lưới COMSOL khi cần)*:
+   ```bat
+   mpa-ga run --workers 1 --cores 10 --plot --set genes.P="[2000,4200]" --set genes.R_o="[500,2000]" --set genes.w_r="[100,1800]"
+   ```
+
+6. **Đổi ngưỡng nghiệm thu hoặc số lần tự kết nối lại COMSOL khi server sập**:
+   ```bat
+   mpa-ga run --workers 1 --cores 10 --plot --set threshold.A_min=0.85 --set threshold.Q_min=8.0 --set comsol.max_reconnects=5
+   ```
+
+7. **Chạy lại cấu hình gốc của bài báo (dải 2–6 µm, mục tiêu 4,4 & 2,2 µm) và ghi đè thêm tham số**:
+   ```bat
+   mpa-ga run --config configs/paper_2_6um.toml --workers 1 --cores 10 --refine --plot --set run.freq_batch=16
+   ```
 
 ---
 
