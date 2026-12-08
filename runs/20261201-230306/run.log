@@ -1,0 +1,95 @@
+23:03:06 INFO    mpa_ga: run directory: runs\20261201-230306
+23:03:06 INFO    mph: Starting local Comsol session.
+23:03:06 INFO    mph: Starting external server process.
+23:03:06 INFO    mph: Server restricted to 10 processor cores.
+23:03:11 INFO    mph: Server listening on port 59867.
+23:03:11 INFO    mph: Starting Java virtual machine.
+23:03:11 INFO    mph: Java virtual machine has started.
+23:03:11 INFO    mph: Connecting to server "localhost" at port 59867.
+23:03:12 INFO    mph: Loading model "absorber_template_geom.mph".
+23:03:19 INFO    mph: Finished loading model.
+23:03:19 INFO    mpa_ga.evaluators.comsol: COMSOL 6.2 loaded templates\absorber_template_geom.mph (phys=emw, unit=m, corner=True, AQ=1-emw.Rtotal)
+23:03:19 INFO    mpa_ga.evaluators.comsol: COMSOL: build() + mesh() (P=2150.0 nm, 5 freqs)...
+23:03:19 INFO    mph: Running geometry sequence "Geometry 1".
+23:03:20 INFO    mph: Finished geometry sequence.
+23:03:20 INFO    mph: Running mesh sequence "Mesh 1".
+23:03:21 INFO    mph: Finished mesh sequence.
+23:03:21 INFO    mph: Running study "Study 1".
+23:04:02 INFO    mph: Finished solving study.
+23:04:03 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+23:04:03 INFO    mph: Finished global evaluation.
+23:04:03 INFO    mph: Evaluating "1-emw.Rtotal" on dataset "Study 1//Solution 1".
+23:04:03 INFO    mph: Retrieving data.
+23:04:03 INFO    mph: Clearing stored plot data.
+23:04:03 INFO    mph: Finished clearing plots.
+23:04:03 INFO    mph: Clearing solution data.
+23:04:04 INFO    mph: Finished clearing solutions.
+23:04:04 INFO    mph: Clearing mesh data.
+23:04:04 INFO    mph: Finished clearing meshes.
+23:04:04 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Failed to evaluate expression
+Messages:
+	Cannot evaluate expression.
+
+	Undefined variable.
+	- Variable: emw.Rtotal
+	- Geometry: geom1
+	- Dom
+23:04:04 INFO    mpa_ga.evaluators.comsol: COMSOL: build() + mesh() (P=1600.0 nm, 5 freqs)...
+23:04:04 INFO    mph: Running geometry sequence "Geometry 1".
+23:04:04 INFO    mph: Finished geometry sequence.
+23:04:04 INFO    mph: Running mesh sequence "Mesh 1".
+23:04:05 INFO    mph: Finished mesh sequence.
+23:04:05 INFO    mph: Running study "Study 1".
+23:04:17 INFO    mph: Finished solving study.
+23:04:17 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+23:04:17 INFO    mph: Finished global evaluation.
+23:04:17 INFO    mph: Evaluating "1-emw.Rtotal" on dataset "Study 1//Solution 1".
+23:04:17 INFO    mph: Retrieving data.
+23:04:17 INFO    mph: Clearing stored plot data.
+23:04:17 INFO    mph: Finished clearing plots.
+23:04:17 INFO    mph: Clearing solution data.
+23:04:17 INFO    mph: Finished clearing solutions.
+23:04:17 INFO    mph: Clearing mesh data.
+23:04:17 INFO    mph: Finished clearing meshes.
+23:04:17 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Failed to evaluate expression
+Messages:
+	Cannot evaluate expression.
+
+	Undefined variable.
+	- Variable: emw.Rtotal
+	- Geometry: geom1
+	- Dom
+23:04:17 INFO    mpa_ga.evaluators.comsol: COMSOL: build() + mesh() (P=1800.0 nm, 5 freqs)...
+23:04:17 INFO    mph: Running geometry sequence "Geometry 1".
+23:04:18 INFO    mph: Finished geometry sequence.
+23:04:18 INFO    mph: Running mesh sequence "Mesh 1".
+23:04:18 INFO    mph: Finished mesh sequence.
+23:04:18 INFO    mph: Running study "Study 1".
+23:04:38 INFO    mph: Finished solving study.
+23:04:38 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+23:04:39 INFO    mph: Finished global evaluation.
+23:04:39 INFO    mph: Evaluating "1-emw.Rtotal" on dataset "Study 1//Solution 1".
+23:04:39 INFO    mph: Retrieving data.
+23:04:39 INFO    mph: Clearing stored plot data.
+23:04:39 INFO    mph: Finished clearing plots.
+23:04:39 INFO    mph: Clearing solution data.
+23:04:39 INFO    mph: Finished clearing solutions.
+23:04:39 INFO    mph: Clearing mesh data.
+23:04:39 INFO    mph: Finished clearing meshes.
+23:04:39 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Failed to evaluate expression
+Messages:
+	Cannot evaluate expression.
+
+	Undefined variable.
+	- Variable: emw.Rtotal
+	- Geometry: geom1
+	- Dom
+23:04:39 INFO    mpa_ga.evaluators.comsol: COMSOL: build() + mesh() (P=2000.0 nm, 5 freqs)...
+23:04:39 INFO    mph: Running geometry sequence "Geometry 1".
+23:04:40 INFO    mph: Finished geometry sequence.
+23:04:40 INFO    mph: Running mesh sequence "Mesh 1".
+23:04:41 INFO    mph: Finished mesh sequence.
+23:04:41 INFO    mph: Running study "Study 1".

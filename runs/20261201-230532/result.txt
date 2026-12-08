@@ -1,0 +1,14 @@
+Toàn bộ pipeline chạy thật với COMSOL 6.2 đã hoàn thành sạch sẽ không lỗi và đã xuất đủ kết quả vào runs\20261201-230532\ (ga_log.csv, ga_best.json, spectrum.png, convergence.png, config.json,
+run.log).
+
+Điểm rút ra quan trọng từ lần chạy này
+
+1. Thời gian giải chênh lệch rất lớn theo độ phức tạp hình học:
+    • Cá thể 1–3 (hình đặc đơn giản): 192s / 62.6s / 98.1s cho 5 tần số (~12–40s/tần số).
+    • Cá thể 4 (tràng hoa 8 cánh có lỗ + nhuỵ): 1182.3s (~20 phút) (~215–257s/tần số) do đa giác 96 đỉnh tạo nhiều cạnh nhỏ trên biên cong làm lưới 3D dày lên.
+    • Mẹo tăng tốc khi chạy thật: thêm --set geometry.n_theta=48 (giảm số đỉnh đa giác Gielis từ 96 xuống 48; hình vẫn mượt nhưng giảm mạnh số phần tử lưới) và giảm Air trong .mph từ 5 µm xuống ~3 µm.
+2. Về kết quả A(lambda1)=0.007, A(lambda2)=0.014:
+    • Đây là 4 hạt giống khởi tạo (gen 0) được quy đổi cho mẫu $\text{Al}_2\text{O}_3$ của đề bài, nên khi đặt vào file .mph của bạn (đang dùng vật liệu mat2 Plastic) thì cộng hưởng bị lệch khỏi 2,2
+    / 4,4 µm.
+    • Để tối ưu thật ra kết quả tốt, bạn cần kiểm tra lại vật liệu lớp đệm (mat2/wee2) trong .mph đúng với dải 2–6 µm rồi chạy GA nhiều thế hệ hơn (ví dụ --gens 15 --pop 16 --set geometry.n_theta=48 
+    --set target.grid_stride=5).

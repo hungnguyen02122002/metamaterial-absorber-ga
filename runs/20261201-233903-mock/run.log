@@ -1,0 +1,91 @@
+23:39:03 INFO    mpa_ga: run directory: runs\20261201-233903-mock
+23:39:03 INFO    mpa_ga.ga: gen   0  best F = 0.1012  mean F = -0.7814  sims = 7
+23:39:03 INFO    mpa_ga.ga: gen   1  best F = 0.1223  mean F = -0.5320  sims = 19
+23:39:03 INFO    mpa_ga.ga: gen   2  best F = 0.3475  mean F = -0.4478  sims = 31
+23:39:03 INFO    mpa_ga.ga: gen   3  best F = 0.3475  mean F = -0.2540  sims = 51
+23:39:03 INFO    mpa_ga.ga: gen   4  best F = 0.3475  mean F = -0.1540  sims = 73
+23:39:03 INFO    mpa_ga.ga: stop: max generations | best F = 0.3475 | passed = False
+23:39:03 INFO    mpa_ga.ga:   not met: A(lambda1)=0.410 < 0.9
+23:39:03 INFO    mpa_ga.ga:   not met: detune1=2.60% > 1%
+23:39:03 INFO    mpa_ga.ga:   not met: A(lambda2)=0.625 < 0.9
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.3475  A_off = 0.016  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval  1  F = 0.3475
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.0818  A_off = 0.016  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval  2  F = 0.0818
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4535  A_off = 0.016  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval  3  F = 0.4535
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.3475  A_off = 0.016  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval  4  F = 0.3475
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.1215  A_off = 0.030  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval  5  F = 0.1215
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.3538  A_off = 0.015  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval  6  F = 0.3538
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.3635  A_off = 0.015  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval  7  F = 0.3635
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.3475  A_off = 0.016  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval  8  F = 0.3475
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.3475  A_off = 0.016  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval  9  F = 0.3475
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.3475  A_off = 0.016  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 10  F = 0.3475
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.3342  A_off = 0.017  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 11  F = 0.3342
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.2062  A_off = 0.012  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 12  F = 0.2062
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4309  A_off = 0.013  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 13  F = 0.4309
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.1058  A_off = 0.014  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 14  F = 0.1058
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.3577  A_off = 0.016  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 15  F = 0.3577
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4201  A_off = 0.015  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 16  F = 0.4201
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4294  A_off = 0.015  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 17  F = 0.4294
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4382  A_off = 0.015  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 18  F = 0.4382
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4447  A_off = 0.015  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 19  F = 0.4447
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4453  A_off = 0.015  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 20  F = 0.4453
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4387  A_off = 0.015  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 21  F = 0.4387
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4230  A_off = 0.015  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 22  F = 0.4230
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4380  A_off = 0.014  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 23  F = 0.4380
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.3709  A_off = 0.015  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 24  F = 0.3709
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4180  A_off = 0.015  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 25  F = 0.4180
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4257  A_off = 0.015  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 26  F = 0.4257
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4068  A_off = 0.014  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 27  F = 0.4068
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4417  A_off = 0.015  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 28  F = 0.4417
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4776  A_off = 0.015  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 29  F = 0.4776
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.2515  A_off = 0.015  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 30  F = 0.2515
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4291  A_off = 0.015  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 31  F = 0.4291
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4411  A_off = 0.014  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 32  F = 0.4411
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4191  A_off = 0.014  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 33  F = 0.4191
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4430  A_off = 0.015  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 34  F = 0.4430
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4485  A_off = 0.016  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 35  F = 0.4485
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.3724  A_off = 0.016  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 36  F = 0.3724
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4341  A_off = 0.014  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 37  F = 0.4341
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4885  A_off = 0.015  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 38  F = 0.4885
+23:39:04 INFO    mpa_ga.evaluation: eval done  F = 0.4461  A_off = 0.015  (0.0s)
+23:39:04 INFO    mpa_ga.refine: refine eval 39  F = 0.4461
+23:39:04 INFO    mpa_ga.refine: refine done: F = 0.4885 (39 evals), passed = False
+23:39:05 INFO    mpa_ga: saved runs\20261201-233903-mock\spectrum.png
+23:39:05 INFO    mpa_ga: best genes: {'P': 2196.7, 't_d': 68.4, 't_m': 74.2, 'R_o': 657.8, 'm_o': 4, 'n1_o': 5.9, 'n2_o': 10.0, 'w_r': 1050.0, 'R_i': 0.0, 'm_i': 0, 'n1_i': 2.0, 'n2_i': 2.0, 'mat': 0}

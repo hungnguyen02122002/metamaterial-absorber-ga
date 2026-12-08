@@ -1,0 +1,33 @@
+22:45:19 INFO    mpa_ga: run directory: runs\20261201-224519
+22:45:20 INFO    mph: Starting local Comsol session.
+22:45:21 INFO    mph: Starting external server process.
+22:45:21 INFO    mph: Server restricted to 10 processor cores.
+22:45:28 INFO    mph: Server listening on port 51751.
+22:45:28 INFO    mph: Starting Java virtual machine.
+22:45:28 INFO    mph: Java virtual machine has started.
+22:45:28 INFO    mph: Connecting to server "localhost" at port 51751.
+22:45:29 INFO    mph: Loading model "absorber_template_geom.mph".
+22:45:35 INFO    mph: Finished loading model.
+22:45:35 INFO    mpa_ga.evaluators.comsol: COMSOL 6.2 loaded templates\absorber_template_geom.mph (phys=emw, unit=m, corner=True, AQ=1-emw.Rtotal)
+22:45:35 INFO    mpa_ga.evaluators.comsol: COMSOL: build() + mesh() (P=2150.0 nm, 129 freqs)...
+22:45:35 INFO    mph: Running geometry sequence "Geometry 1".
+22:45:36 INFO    mph: Finished geometry sequence.
+22:45:36 INFO    mph: Running mesh sequence "Mesh 1".
+22:45:37 INFO    mph: Finished mesh sequence.
+22:45:37 INFO    mpa_ga.evaluators.comsol: COMSOL: solve(Study 1)...
+22:45:37 INFO    mph: Running study "Study 1".
+22:56:40 INFO    mph: Clearing stored plot data.
+22:56:40 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+22:56:40 INFO    mpa_ga.ga: gen   0  best F = -0.5000  mean F = -0.5000  sims = 1
+22:56:40 INFO    mpa_ga.ga: stop: max generations | best F = -0.5000 | passed = False
+22:56:40 INFO    mpa_ga.ga:   not met: infeasible or failed
+22:56:43 INFO    mpa_ga: saved runs\20261201-224519\convergence.png
+22:56:43 INFO    mpa_ga: best genes: {'P': 2150.0, 't_d': 60.0, 't_m': 80.0, 'R_o': 660.0, 'm_o': 4, 'n1_o': 6.0, 'n2_o': 10.0, 'w_r': 1050.0, 'R_i': 0.0, 'm_i': 0, 'n1_i': 2.0, 'n2_i': 2.0, 'mat': 0}
+22:56:43 ERROR   mph: Error while disconnecting client at session clean-up.
+Traceback (most recent call last):
+  File "C:\Users\CYBORG15\miniconda3\envs\python312\Lib\site-packages\mph\session.py", line 160, in cleanup
+    client.disconnect()
+  File "C:\Users\CYBORG15\miniconda3\envs\python312\Lib\site-packages\mph\client.py", line 449, in disconnect
+    self.java.disconnect()
+    ^^^^^^^^^^^^^^^^^^^^
+jpype._core.JVMNotRunning: Java Virtual Machine is not running

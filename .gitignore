@@ -9,7 +9,6 @@ venv/
 .ruff_cache/
 
 # Outputs
-runs/
 *.png
 
 # COMSOL (large binaries; keep .mph templates out of git)

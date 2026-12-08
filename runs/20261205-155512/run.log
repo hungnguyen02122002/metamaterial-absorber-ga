@@ -1,0 +1,1445 @@
+15:55:12 INFO    mpa_ga: run directory: runs\20261205-155512
+15:55:13 INFO    mph: Starting local Comsol session.
+15:55:15 INFO    mph: Starting external server process.
+15:55:15 INFO    mph: Server restricted to 10 processor cores.
+15:55:38 INFO    mph: Server listening on port 63504.
+15:55:38 INFO    mph: Starting Java virtual machine.
+15:55:42 INFO    mph: Java virtual machine has started.
+15:55:43 INFO    mph: Connecting to server "localhost" at port 63504.
+15:55:45 INFO    mph: Loading model "absorber_template_geom.mph".
+15:56:16 INFO    mph: Finished loading model.
+15:56:17 INFO    mpa_ga.evaluators.comsol: COMSOL 6.2 loaded templates\absorber_template_geom.mph (phys=ewfd, pars={'P': 'L1', 't_m': 'H6'}, unit=m, corner=True, AQ=1-abs(ewfd.S11)^2)
+15:56:17 INFO    mpa_ga.evaluators.comsol: COMSOL: build() + mesh() (P=2150.0 nm, 129 freqs)...
+15:56:17 INFO    mph: Running geometry sequence "Geometry 1".
+15:56:18 INFO    mph: Finished geometry sequence.
+15:56:19 INFO    mph: Running mesh sequence "Mesh 1".
+15:56:21 INFO    mph: Finished mesh sequence.
+15:56:21 INFO    mph: Running study "Study 1".
+18:27:35 INFO    mph: Finished solving study.
+18:27:35 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+18:27:37 INFO    mph: Finished global evaluation.
+18:27:37 INFO    mph: Evaluating "1-abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+18:27:40 INFO    mph: Finished global evaluation.
+18:27:40 INFO    mph: Evaluating "abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+18:27:43 INFO    mph: Finished global evaluation.
+18:27:43 INFO    mpa_ga.evaluators.comsol: COMSOL: solved 129/129 freqs (100%) in 9082.2s
+18:27:43 INFO    mph: Clearing stored plot data.
+18:27:43 INFO    mph: Finished clearing plots.
+18:27:43 INFO    mph: Clearing solution data.
+18:27:43 INFO    mph: Finished clearing solutions.
+18:27:43 INFO    mph: Clearing mesh data.
+18:27:43 INFO    mph: Finished clearing meshes.
+18:27:43 INFO    mpa_ga.evaluation: eval done  F = 0.0076  A_off = 0.139  (9086.8s)
+18:27:43 INFO    mpa_ga.ga: gen eval  1/32  F = 0.0076  elapsed = 9087s  ETA = 281692s
+18:27:43 INFO    mpa_ga.evaluators.comsol: COMSOL: build() + mesh() (P=1600.0 nm, 129 freqs)...
+18:27:43 INFO    mph: Running geometry sequence "Geometry 1".
+18:27:44 INFO    mph: Finished geometry sequence.
+18:27:44 INFO    mph: Running mesh sequence "Mesh 1".
+18:27:45 INFO    mph: Finished mesh sequence.
+18:27:45 INFO    mph: Running study "Study 1".
+18:54:13 INFO    mph: Finished solving study.
+18:54:13 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+18:54:14 INFO    mph: Finished global evaluation.
+18:54:14 INFO    mph: Evaluating "1-abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+18:54:17 INFO    mph: Finished global evaluation.
+18:54:17 INFO    mph: Evaluating "abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+18:54:20 INFO    mph: Finished global evaluation.
+18:54:20 INFO    mpa_ga.evaluators.comsol: COMSOL: solved 129/129 freqs (100%) in 1594.7s
+18:54:20 INFO    mph: Clearing stored plot data.
+18:54:20 INFO    mph: Finished clearing plots.
+18:54:20 INFO    mph: Clearing solution data.
+18:54:20 INFO    mph: Finished clearing solutions.
+18:54:20 INFO    mph: Clearing mesh data.
+18:54:20 INFO    mph: Finished clearing meshes.
+18:54:20 INFO    mpa_ga.evaluation: eval done  F = 0.0557  A_off = 0.142  (1596.9s)
+18:54:20 INFO    mpa_ga.ga: gen eval  2/32  F = 0.0557  elapsed = 10684s  ETA = 160257s
+18:54:20 INFO    mpa_ga.evaluators.comsol: COMSOL: build() + mesh() (P=1800.0 nm, 129 freqs)...
+18:54:20 INFO    mph: Running geometry sequence "Geometry 1".
+18:54:21 INFO    mph: Finished geometry sequence.
+18:54:21 INFO    mph: Running mesh sequence "Mesh 1".
+18:54:22 INFO    mph: Finished mesh sequence.
+18:54:22 INFO    mph: Running study "Study 1".
+19:28:52 INFO    mph: Finished solving study.
+19:28:52 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+19:28:55 INFO    mph: Finished global evaluation.
+19:28:55 INFO    mph: Evaluating "1-abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+19:29:05 INFO    mph: Finished global evaluation.
+19:29:05 INFO    mph: Evaluating "abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+19:29:15 INFO    mph: Finished global evaluation.
+19:29:15 INFO    mpa_ga.evaluators.comsol: COMSOL: solved 129/129 freqs (100%) in 2092.9s
+19:29:15 INFO    mph: Clearing stored plot data.
+19:29:15 INFO    mph: Finished clearing plots.
+19:29:15 INFO    mph: Clearing solution data.
+19:29:15 INFO    mph: Finished clearing solutions.
+19:29:15 INFO    mph: Clearing mesh data.
+19:29:15 INFO    mph: Finished clearing meshes.
+19:29:15 INFO    mpa_ga.evaluation: eval done  F = 0.4214  A_off = 0.187  (2095.0s)
+19:29:15 INFO    mpa_ga.ga: gen eval  3/32  F = 0.4214  elapsed = 12779s  ETA = 123529s
+19:29:16 INFO    mpa_ga.evaluators.comsol: COMSOL: build() + mesh() (P=2000.0 nm, 129 freqs)...
+19:29:16 INFO    mph: Running geometry sequence "Geometry 1".
+19:29:18 INFO    mph: Finished geometry sequence.
+19:29:18 INFO    mph: Running mesh sequence "Mesh 1".
+19:29:24 INFO    mph: Finished mesh sequence.
+19:29:24 INFO    mph: Running study "Study 1".
+21:24:58 INFO    mph: Clearing stored plot data.
+21:24:59 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:24:59 INFO    mpa_ga.ga: gen eval  4/32  F = -0.5000  elapsed = 19722s  ETA = 138055s
+21:24:59 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:24:59 INFO    mpa_ga.ga: gen eval  5/32  F = -1.0000  elapsed = 19722s  ETA = 106500s
+21:24:59 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:24:59 INFO    mpa_ga.ga: gen eval  6/32  F = -1.0000  elapsed = 19722s  ETA = 85464s
+21:24:59 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:24:59 INFO    mpa_ga.ga: gen eval  7/32  F = -0.5000  elapsed = 19722s  ETA = 70437s
+21:24:59 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:24:59 INFO    mpa_ga.ga: gen eval  8/32  F = -1.0000  elapsed = 19723s  ETA = 59168s
+21:24:59 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:24:59 INFO    mpa_ga.ga: gen eval  9/32  F = -1.0000  elapsed = 19723s  ETA = 50402s
+21:24:59 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:24:59 INFO    mpa_ga.ga: gen eval 10/32  F = -1.0000  elapsed = 19723s  ETA = 43390s
+21:24:59 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:24:59 INFO    mpa_ga.ga: gen eval 11/32  F = -1.0000  elapsed = 19723s  ETA = 37652s
+21:24:59 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:24:59 INFO    mpa_ga.ga: gen eval 12/32  F = -1.0000  elapsed = 19723s  ETA = 32871s
+21:24:59 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:24:59 INFO    mpa_ga.ga: gen eval 13/32  F = -1.0000  elapsed = 19723s  ETA = 28826s
+21:24:59 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:24:59 INFO    mpa_ga.ga: gen eval 14/32  F = -1.0000  elapsed = 19723s  ETA = 25358s
+21:24:59 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:24:59 INFO    mpa_ga.ga: gen eval 15/32  F = -1.0000  elapsed = 19723s  ETA = 22353s
+21:24:59 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:24:59 INFO    mpa_ga.ga: gen eval 16/32  F = -1.0000  elapsed = 19723s  ETA = 19723s
+21:25:00 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:00 INFO    mpa_ga.ga: gen eval 17/32  F = -1.0000  elapsed = 19723s  ETA = 17403s
+21:25:00 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:00 INFO    mpa_ga.ga: gen eval 18/32  F = -1.0000  elapsed = 19723s  ETA = 15340s
+21:25:00 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:00 INFO    mpa_ga.ga: gen eval 19/32  F = -1.0000  elapsed = 19723s  ETA = 13495s
+21:25:00 INFO    mpa_ga.evaluation: eval skip (infeasible: min feature width)
+21:25:00 INFO    mpa_ga.ga: gen eval 20/32  F = -1.0000  elapsed = 19723s  ETA = 11834s
+21:25:00 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:00 INFO    mpa_ga.ga: gen eval 21/32  F = -0.5000  elapsed = 19723s  ETA = 10331s
+21:25:00 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:00 INFO    mpa_ga.ga: gen eval 22/32  F = -1.0000  elapsed = 19723s  ETA = 8965s
+21:25:00 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:00 INFO    mpa_ga.ga: gen eval 23/32  F = -0.5000  elapsed = 19723s  ETA = 7718s
+21:25:00 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:00 INFO    mpa_ga.ga: gen eval 24/32  F = -1.0000  elapsed = 19723s  ETA = 6574s
+21:25:00 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:00 INFO    mpa_ga.ga: gen eval 25/32  F = -1.0000  elapsed = 19724s  ETA = 5523s
+21:25:00 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:00 INFO    mpa_ga.ga: gen eval 26/32  F = -1.0000  elapsed = 19724s  ETA = 4552s
+21:25:00 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:00 INFO    mpa_ga.ga: gen eval 27/32  F = -1.0000  elapsed = 19724s  ETA = 3653s
+21:25:00 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:25:00 INFO    mpa_ga.ga: gen eval 28/32  F = -1.0000  elapsed = 19724s  ETA = 2818s
+21:25:00 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:25:00 INFO    mpa_ga.ga: gen eval 29/32  F = -1.0000  elapsed = 19724s  ETA = 2040s
+21:25:00 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:00 INFO    mpa_ga.ga: gen eval 30/32  F = -1.0000  elapsed = 19724s  ETA = 1315s
+21:25:00 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:01 INFO    mpa_ga.ga: gen eval 31/32  F = -1.0000  elapsed = 19724s  ETA = 636s
+21:25:01 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:01 INFO    mpa_ga.ga: gen eval 32/32  F = -1.0000  elapsed = 19724s  ETA = 0s
+21:25:01 INFO    mpa_ga.ga: gen   0  best F = 0.4214  mean F = -0.8286  sims = 7
+21:25:01 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:25:01 INFO    mpa_ga.ga: gen eval  1/27  F = -1.0000  elapsed = 0s  ETA = 1s
+21:25:01 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:01 INFO    mpa_ga.ga: gen eval  2/27  F = -1.0000  elapsed = 0s  ETA = 1s
+21:25:01 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:01 INFO    mpa_ga.ga: gen eval  3/27  F = -0.5000  elapsed = 0s  ETA = 1s
+21:25:01 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:25:01 INFO    mpa_ga.ga: gen eval  4/27  F = -1.0000  elapsed = 0s  ETA = 1s
+21:25:01 INFO    mpa_ga.evaluation: eval skip (infeasible: min feature width)
+21:25:01 INFO    mpa_ga.ga: gen eval  5/27  F = -1.0000  elapsed = 0s  ETA = 1s
+21:25:01 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:01 INFO    mpa_ga.ga: gen eval  6/27  F = -1.0000  elapsed = 0s  ETA = 1s
+21:25:01 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:01 INFO    mpa_ga.ga: gen eval  7/27  F = -0.5000  elapsed = 0s  ETA = 1s
+21:25:01 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:01 INFO    mpa_ga.ga: gen eval  8/27  F = -0.5000  elapsed = 0s  ETA = 1s
+21:25:01 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:01 INFO    mpa_ga.ga: gen eval  9/27  F = -1.0000  elapsed = 0s  ETA = 1s
+21:25:01 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:01 INFO    mpa_ga.ga: gen eval 10/27  F = -0.5000  elapsed = 0s  ETA = 1s
+21:25:01 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:01 INFO    mpa_ga.ga: gen eval 11/27  F = -1.0000  elapsed = 0s  ETA = 1s
+21:25:01 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:01 INFO    mpa_ga.ga: gen eval 12/27  F = -0.5000  elapsed = 0s  ETA = 1s
+21:25:01 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:25:01 INFO    mpa_ga.ga: gen eval 13/27  F = -1.0000  elapsed = 0s  ETA = 1s
+21:25:01 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:01 INFO    mpa_ga.ga: gen eval 14/27  F = -0.5000  elapsed = 1s  ETA = 0s
+21:25:01 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:01 INFO    mpa_ga.ga: gen eval 15/27  F = -0.5000  elapsed = 1s  ETA = 0s
+21:25:01 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:25:01 INFO    mpa_ga.ga: gen eval 16/27  F = -1.0000  elapsed = 1s  ETA = 0s
+21:25:01 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:01 INFO    mpa_ga.ga: gen eval 17/27  F = -1.0000  elapsed = 1s  ETA = 0s
+21:25:01 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:01 INFO    mpa_ga.ga: gen eval 18/27  F = -1.0000  elapsed = 1s  ETA = 0s
+21:25:01 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval 19/27  F = -0.5000  elapsed = 1s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval 20/27  F = -0.5000  elapsed = 1s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval 21/27  F = -0.5000  elapsed = 1s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval 22/27  F = -0.5000  elapsed = 1s  ETA = 0s
+21:25:02 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:25:02 INFO    mpa_ga.ga: gen eval 23/27  F = -1.0000  elapsed = 1s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval 24/27  F = -0.5000  elapsed = 1s  ETA = 0s
+21:25:02 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:02 INFO    mpa_ga.ga: gen eval 25/27  F = -1.0000  elapsed = 1s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval 26/27  F = -0.5000  elapsed = 1s  ETA = 0s
+21:25:02 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:02 INFO    mpa_ga.ga: gen eval 27/27  F = -1.0000  elapsed = 1s  ETA = 0s
+21:25:02 INFO    mpa_ga.ga: gen   1  best F = 0.4214  mean F = -0.7038  sims = 20
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval  1/26  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:02 INFO    mpa_ga.ga: gen eval  2/26  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:02 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:02 INFO    mpa_ga.ga: gen eval  3/26  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval  4/26  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval  5/26  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval  6/26  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval  7/26  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:25:02 INFO    mpa_ga.ga: gen eval  8/26  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval  9/26  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 INFO    mpa_ga.evaluation: eval skip (infeasible: min feature width)
+21:25:02 INFO    mpa_ga.ga: gen eval 10/26  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval 11/26  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval 12/26  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:25:02 INFO    mpa_ga.ga: gen eval 13/26  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval 14/26  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval 15/26  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval 16/26  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:25:02 INFO    mpa_ga.ga: gen eval 17/26  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:02 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:25:02 INFO    mpa_ga.ga: gen eval 18/26  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval 19/26  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:25:02 INFO    mpa_ga.ga: gen eval 20/26  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:02 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:02 INFO    mpa_ga.ga: gen eval 21/26  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:02 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:25:02 INFO    mpa_ga.ga: gen eval 22/26  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:02 INFO    mpa_ga.evaluation: eval skip (infeasible: cell gap)
+21:25:02 INFO    mpa_ga.ga: gen eval 23/26  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:02 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:02 INFO    mpa_ga.ga: gen eval 24/26  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:02 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:25:02 INFO    mpa_ga.ga: gen eval 25/26  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:02 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:02 INFO    mpa_ga.ga: gen eval 26/26  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:02 INFO    mpa_ga.ga: gen   2  best F = 0.4214  mean F = -0.6306  sims = 32
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval  1/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval  2/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval  3/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval  4/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval  5/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 INFO    mpa_ga.evaluation: eval skip (infeasible: min feature width)
+21:25:02 INFO    mpa_ga.ga: gen eval  6/29  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval  7/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval  8/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval  9/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval 10/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval 11/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval 12/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:25:02 INFO    mpa_ga.ga: gen eval 13/29  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval 14/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:02 INFO    mpa_ga.ga: gen eval 15/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:02 INFO    mpa_ga.evaluation: eval skip (infeasible: min feature width)
+21:25:02 INFO    mpa_ga.ga: gen eval 16/29  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:02 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval 17/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 INFO    mpa_ga.evaluation: eval skip (infeasible: min feature width)
+21:25:03 INFO    mpa_ga.ga: gen eval 18/29  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval 19/29  F = -0.5000  elapsed = 1s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval 20/29  F = -0.5000  elapsed = 1s  ETA = 0s
+21:25:03 INFO    mpa_ga.evaluation: eval skip (infeasible: cell gap)
+21:25:03 INFO    mpa_ga.ga: gen eval 21/29  F = -1.0000  elapsed = 1s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval 22/29  F = -0.5000  elapsed = 1s  ETA = 0s
+21:25:03 INFO    mpa_ga.evaluation: eval skip (infeasible: min feature width)
+21:25:03 INFO    mpa_ga.ga: gen eval 23/29  F = -1.0000  elapsed = 1s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval 24/29  F = -0.5000  elapsed = 1s  ETA = 0s
+21:25:03 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:03 INFO    mpa_ga.ga: gen eval 25/29  F = -1.0000  elapsed = 1s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval 26/29  F = -0.5000  elapsed = 1s  ETA = 0s
+21:25:03 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:03 INFO    mpa_ga.ga: gen eval 27/29  F = -1.0000  elapsed = 1s  ETA = 0s
+21:25:03 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:03 INFO    mpa_ga.ga: gen eval 28/29  F = -1.0000  elapsed = 1s  ETA = 0s
+21:25:03 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:03 INFO    mpa_ga.ga: gen eval 29/29  F = -1.0000  elapsed = 1s  ETA = 0s
+21:25:03 INFO    mpa_ga.ga: gen   3  best F = 0.4214  mean F = -0.5699  sims = 51
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval  1/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval  2/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval  3/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval  4/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:03 INFO    mpa_ga.ga: gen eval  5/27  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval  6/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval  7/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval  8/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval  9/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval 10/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval 11/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval 12/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 INFO    mpa_ga.evaluation: eval skip (infeasible: cell gap)
+21:25:03 INFO    mpa_ga.ga: gen eval 13/27  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval 14/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval 15/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:25:03 INFO    mpa_ga.ga: gen eval 16/27  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval 17/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval 18/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval 19/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval 20/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval 21/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval 22/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval 23/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval 24/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:03 INFO    mpa_ga.ga: gen eval 25/27  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:03 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:03 INFO    mpa_ga.ga: gen eval 26/27  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:03 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:03 INFO    mpa_ga.ga: gen eval 27/27  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:03 INFO    mpa_ga.ga: gen   4  best F = 0.4214  mean F = -0.5074  sims = 72
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval  1/27  F = -0.5000  elapsed = 0s  ETA = 1s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval  2/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval  3/27  F = -0.5000  elapsed = 0s  ETA = 1s
+21:25:03 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:03 INFO    mpa_ga.ga: gen eval  4/27  F = -0.5000  elapsed = 0s  ETA = 1s
+21:25:04 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:04 INFO    mpa_ga.ga: gen eval  5/27  F = -0.5000  elapsed = 0s  ETA = 1s
+21:25:04 INFO    mpa_ga.evaluation: eval skip (infeasible: min feature width)
+21:25:04 INFO    mpa_ga.ga: gen eval  6/27  F = -1.0000  elapsed = 0s  ETA = 1s
+21:25:04 INFO    mpa_ga.evaluation: eval skip (infeasible: min feature width)
+21:25:04 INFO    mpa_ga.ga: gen eval  7/27  F = -1.0000  elapsed = 0s  ETA = 1s
+21:25:04 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:04 INFO    mpa_ga.ga: gen eval  8/27  F = -0.5000  elapsed = 1s  ETA = 1s
+21:25:04 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:04 INFO    mpa_ga.ga: gen eval  9/27  F = -0.5000  elapsed = 1s  ETA = 1s
+21:25:04 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:04 INFO    mpa_ga.ga: gen eval 10/27  F = -0.5000  elapsed = 1s  ETA = 1s
+21:25:04 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:04 INFO    mpa_ga.ga: gen eval 11/27  F = -0.5000  elapsed = 1s  ETA = 1s
+21:25:04 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:04 INFO    mpa_ga.ga: gen eval 12/27  F = -0.5000  elapsed = 1s  ETA = 1s
+21:25:04 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:04 INFO    mpa_ga.ga: gen eval 13/27  F = -0.5000  elapsed = 1s  ETA = 1s
+21:25:04 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:04 INFO    mpa_ga.ga: gen eval 14/27  F = -0.5000  elapsed = 1s  ETA = 1s
+21:25:04 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:04 INFO    mpa_ga.ga: gen eval 15/27  F = -0.5000  elapsed = 1s  ETA = 1s
+21:25:04 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:04 INFO    mpa_ga.ga: gen eval 16/27  F = -0.5000  elapsed = 1s  ETA = 1s
+21:25:04 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:04 INFO    mpa_ga.ga: gen eval 17/27  F = -0.5000  elapsed = 1s  ETA = 1s
+21:25:04 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:04 INFO    mpa_ga.ga: gen eval 18/27  F = -0.5000  elapsed = 1s  ETA = 0s
+21:25:04 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:04 INFO    mpa_ga.ga: gen eval 19/27  F = -0.5000  elapsed = 1s  ETA = 0s
+21:25:04 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:04 INFO    mpa_ga.ga: gen eval 20/27  F = -0.5000  elapsed = 1s  ETA = 0s
+21:25:04 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:04 INFO    mpa_ga.ga: gen eval 21/27  F = -0.5000  elapsed = 1s  ETA = 0s
+21:25:04 INFO    mpa_ga.evaluation: eval skip (infeasible: cell gap)
+21:25:04 INFO    mpa_ga.ga: gen eval 22/27  F = -1.0000  elapsed = 1s  ETA = 0s
+21:25:04 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:04 INFO    mpa_ga.ga: gen eval 23/27  F = -0.5000  elapsed = 1s  ETA = 0s
+21:25:04 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:04 INFO    mpa_ga.ga: gen eval 24/27  F = -0.5000  elapsed = 1s  ETA = 0s
+21:25:04 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:04 INFO    mpa_ga.ga: gen eval 25/27  F = -1.0000  elapsed = 1s  ETA = 0s
+21:25:05 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:25:05 INFO    mpa_ga.ga: gen eval 26/27  F = -1.0000  elapsed = 1s  ETA = 0s
+21:25:05 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:05 INFO    mpa_ga.ga: gen eval 27/27  F = -1.0000  elapsed = 1s  ETA = 0s
+21:25:05 INFO    mpa_ga.ga: gen   5  best F = 0.4214  mean F = -0.5074  sims = 93
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval  1/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval  2/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 INFO    mpa_ga.evaluation: eval skip (infeasible: min feature width)
+21:25:05 INFO    mpa_ga.ga: gen eval  3/29  F = -1.0000  elapsed = 0s  ETA = 1s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval  4/29  F = -0.5000  elapsed = 0s  ETA = 1s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval  5/29  F = -0.5000  elapsed = 0s  ETA = 1s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval  6/29  F = -0.5000  elapsed = 0s  ETA = 1s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval  7/29  F = -0.5000  elapsed = 0s  ETA = 1s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval  8/29  F = -0.5000  elapsed = 0s  ETA = 1s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval  9/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 10/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 11/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 12/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 13/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 14/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 15/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 16/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 17/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 18/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 19/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 20/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 21/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 22/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 INFO    mpa_ga.evaluation: eval skip (infeasible: min feature width)
+21:25:05 INFO    mpa_ga.ga: gen eval 23/29  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 24/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 25/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 26/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:05 INFO    mpa_ga.ga: gen eval 27/29  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:05 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:25:05 INFO    mpa_ga.ga: gen eval 28/29  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:05 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:05 INFO    mpa_ga.ga: gen eval 29/29  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:05 INFO    mpa_ga.ga: gen   6  best F = 0.4214  mean F = -0.4917  sims = 117
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval  1/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval  2/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:05 INFO    mpa_ga.ga: gen eval  3/29  F = -1.0000  elapsed = 0s  ETA = 1s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval  4/29  F = -0.5000  elapsed = 0s  ETA = 1s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval  5/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval  6/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 INFO    mpa_ga.evaluation: eval skip (infeasible: min feature width)
+21:25:05 INFO    mpa_ga.ga: gen eval  7/29  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval  8/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 INFO    mpa_ga.evaluation: eval skip (infeasible: min feature width)
+21:25:05 INFO    mpa_ga.ga: gen eval  9/29  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 10/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 11/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 12/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 13/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 14/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 15/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 16/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 17/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 18/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 19/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 20/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 21/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 22/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 23/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 INFO    mpa_ga.evaluation: eval skip (infeasible: min feature width)
+21:25:05 INFO    mpa_ga.ga: gen eval 24/29  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:05 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:05 INFO    mpa_ga.ga: gen eval 25/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:05 INFO    mpa_ga.evaluation: eval skip (infeasible: min feature width)
+21:25:05 INFO    mpa_ga.ga: gen eval 26/29  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:05 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:05 INFO    mpa_ga.ga: gen eval 27/29  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:06 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:06 INFO    mpa_ga.ga: gen eval 28/29  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:06 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:06 INFO    mpa_ga.ga: gen eval 29/29  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:06 INFO    mpa_ga.ga: gen   7  best F = 0.4214  mean F = -0.5230  sims = 139
+21:25:06 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:06 INFO    mpa_ga.ga: gen eval  1/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:06 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:06 INFO    mpa_ga.ga: gen eval  2/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:06 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:06 INFO    mpa_ga.ga: gen eval  3/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:06 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:06 INFO    mpa_ga.ga: gen eval  4/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:06 INFO    mpa_ga.evaluation: eval skip (infeasible: cell gap)
+21:25:06 INFO    mpa_ga.ga: gen eval  5/27  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:06 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:06 INFO    mpa_ga.ga: gen eval  6/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:06 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:06 INFO    mpa_ga.ga: gen eval  7/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:06 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:06 INFO    mpa_ga.ga: gen eval  8/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:06 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:06 INFO    mpa_ga.ga: gen eval  9/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:06 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:06 INFO    mpa_ga.ga: gen eval 10/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:06 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:06 INFO    mpa_ga.ga: gen eval 11/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:06 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:06 INFO    mpa_ga.ga: gen eval 12/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:06 INFO    mpa_ga.evaluation: eval skip (infeasible: cell gap)
+21:25:06 INFO    mpa_ga.ga: gen eval 13/27  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:06 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:06 INFO    mpa_ga.ga: gen eval 14/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:06 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:06 INFO    mpa_ga.ga: gen eval 15/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:06 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:06 INFO    mpa_ga.ga: gen eval 16/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:06 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:06 INFO    mpa_ga.ga: gen eval 17/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:06 INFO    mpa_ga.evaluation: eval skip (infeasible: min feature width)
+21:25:06 INFO    mpa_ga.ga: gen eval 18/27  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:06 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:06 INFO    mpa_ga.ga: gen eval 19/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:06 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:06 INFO    mpa_ga.ga: gen eval 20/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:06 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:06 INFO    mpa_ga.ga: gen eval 21/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:06 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:06 INFO    mpa_ga.ga: gen eval 22/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:06 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:06 INFO    mpa_ga.ga: gen eval 23/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:06 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:06 INFO    mpa_ga.ga: gen eval 24/27  F = -0.5000  elapsed = 0s  ETA = 0s
+21:25:06 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:06 INFO    mpa_ga.ga: gen eval 25/27  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:06 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+21:25:06 INFO    mpa_ga.ga: gen eval 26/27  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:06 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+21:25:06 INFO    mpa_ga.ga: gen eval 27/27  F = -1.0000  elapsed = 0s  ETA = 0s
+21:25:06 INFO    mpa_ga.ga: gen   8  best F = 0.4214  mean F = -0.5074  sims = 160
+21:25:06 INFO    mpa_ga.ga: stop: stagnation (8 generations) | best F = 0.4214 | passed = False
+21:25:06 INFO    mpa_ga.ga:   not met: A(lambda1)=0.368 < 0.9
+21:25:06 INFO    mpa_ga.ga:   not met: detune1=2.80% > 1%
+21:25:06 INFO    mpa_ga.ga:   not met: A(lambda2)=0.724 < 0.9
+21:25:06 INFO    mpa_ga.ga:   not met: detune2=1.80% > 1%
+21:25:06 INFO    mpa_ga.ga:   not met: A_off=0.187 > 0.15
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval  1  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval  2  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval  3  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval  4  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval  5  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval  6  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval  7  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval  8  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval  9  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 10  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 11  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 12  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 13  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 14  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 15  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 16  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 17  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 18  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 19  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 20  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 21  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 22  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 23  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 24  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 25  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 26  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 27  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 28  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 29  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 30  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 31  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 32  F = -0.5000
+21:25:10 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+21:25:10 INFO    mpa_ga.refine: refine eval 33  F = -0.5000
+21:25:10 INFO    mpa_ga.refine: refine done: F = 0.4214 (33 evals), passed = False
+21:25:14 INFO    mpa_ga: saved runs\20261205-155512\spectrum.png
+21:25:14 INFO    mpa_ga: best genes: {'P': 1800.0, 't_d': 70.0, 't_m': 80.0, 'R_o': 800.0, 'm_o': 4, 'n1_o': 0.6, 'n2_o': 0.8, 'w_r': 1050.0, 'R_i': 0.0, 'm_i': 0, 'n1_i': 2.0, 'n2_i': 2.0, 'mat': 0}
+21:25:14 ERROR   mph: Error while disconnecting client at session clean-up.
+Traceback (most recent call last):
+  File "SourceFile", line 290, in com.comsol.model.util.ModelUtil.disconnect
+  File "SourceFile", line 180, in com.comsol.clientapi.engine.MphServerConnection.disconnect
+  File "SourceFile", line 208, in com.comsol.clientapi.engine.APIEngine.disConnect
+  File "SourceFile", line 531, in com.comsol.client.interfaces.ClientWebSocketCommandManager.closeConnection
+Exception: Java Exception
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\CYBORG15\miniconda3\envs\python312\Lib\site-packages\mph\session.py", line 160, in cleanup
+    client.disconnect()
+  File "C:\Users\CYBORG15\miniconda3\envs\python312\Lib\site-packages\mph\client.py", line 449, in disconnect
+    self.java.disconnect()
+java.lang.java.lang.IllegalStateException: java.lang.IllegalStateException: Tried to disconnect while not connected.
+21:25:14 INFO    mph: Exiting the Java virtual machine.

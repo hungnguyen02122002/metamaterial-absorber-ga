@@ -1,0 +1,22 @@
+20:53:08 INFO    mpa_ga.verify: MC  1/20  F = 0.4526  passed = False
+20:53:08 INFO    mpa_ga.verify: MC  2/20  F = 0.3897  passed = False
+20:53:08 INFO    mpa_ga.verify: MC  3/20  F = 0.3515  passed = False
+20:53:08 INFO    mpa_ga.verify: MC  4/20  F = 0.2515  passed = False
+20:53:08 INFO    mpa_ga.verify: MC  5/20  F = 0.3199  passed = False
+20:53:08 INFO    mpa_ga.verify: MC  6/20  F = 0.2494  passed = False
+20:53:08 INFO    mpa_ga.verify: MC  7/20  F = 0.2745  passed = False
+20:53:08 INFO    mpa_ga.verify: MC  8/20  F = 0.1882  passed = False
+20:53:08 INFO    mpa_ga.verify: MC  9/20  F = 0.2256  passed = False
+20:53:08 INFO    mpa_ga.verify: MC 10/20  F = 0.2098  passed = False
+20:53:08 INFO    mpa_ga.verify: MC 11/20  F = 0.3452  passed = False
+20:53:08 INFO    mpa_ga.verify: MC 12/20  F = 0.2643  passed = False
+20:53:08 INFO    mpa_ga.verify: MC 13/20  F = 0.1915  passed = False
+20:53:08 INFO    mpa_ga.verify: MC 14/20  F = 0.2260  passed = False
+20:53:08 INFO    mpa_ga.verify: MC 15/20  F = 0.3957  passed = False
+20:53:08 INFO    mpa_ga.verify: MC 16/20  F = 0.2789  passed = False
+20:53:08 INFO    mpa_ga.verify: MC 17/20  F = 0.4183  passed = False
+20:53:08 INFO    mpa_ga.verify: MC 18/20  F = 0.3177  passed = False
+20:53:08 INFO    mpa_ga.verify: MC 19/20  F = 0.2318  passed = False
+20:53:08 INFO    mpa_ga.verify: MC 20/20  F = 0.3687  passed = False
+20:53:08 INFO    mpa_ga.verify: Monte Carlo pass fraction = 0 % (required 90 %)
+20:53:08 INFO    mpa_ga: saved runs\20261201-204936-mock\verify_refine_best.json
