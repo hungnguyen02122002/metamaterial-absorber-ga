@@ -345,7 +345,7 @@ def test_ga_and_refine_handle_f_failed_without_keyerror(
         }
 
     monkeypatch.setattr("mpa_ga.ga.worker_evaluate", _flaky_worker)
-    monkeypatch.setattr("mpa_ga.ga.init_worker", lambda _cfg: None)
+    monkeypatch.setattr("mpa_ga.ga.init_worker", lambda *_a, **_kw: None)
 
     ga = GeneticAlgorithm(cfg, tmp_path)
     best = ga.run()
