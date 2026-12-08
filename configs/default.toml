@@ -28,6 +28,12 @@ out_dir = "runs"
 # Số tần số giải gộp trong mỗi lệnh solve(): 0 = giải cả lưới trong 1 lần; >0 = chia thành nhiều lô.
 # Ảnh hưởng: 0 là nhanh nhất (ít overhead); >0 (vd 16 hoặc 1) chậm hơn một chút nhưng in log tiến độ % chi tiết.
 freq_batch = 0
+# Chế độ lưu ảnh 2D hình học + phổ cho từng cá thể: "all" (mọi cá thể hợp lệ), "best" (chỉ best/), "none" (tắt).
+# Ảnh hưởng: giúp theo dõi trực quan hình dạng & phổ từng cá thể ngay khi chạy xong (~100 KB/cá thể).
+save_plots = "all"
+# Chế độ lưu file COMSOL .mph nhẹ (chỉ Hình học + Tham số, đã xoá mesh/solution): "all" | "best" | "none".
+# Ảnh hưởng: mỗi file chỉ ~50-200 KB, mở bằng COMSOL GUI xem lại đúng cấu trúc 3D của cá thể đó.
+save_mph = "all"
 
 [comsol]
 # Tag của Work Plane 2D trong geom1 nơi Python vẽ đa giác hoa văn kim loại mặt trên.

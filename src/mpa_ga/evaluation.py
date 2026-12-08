@@ -5,7 +5,9 @@ from __future__ import annotations
 import logging
 import time
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
+from uuid import uuid4
 
 import numpy as np
 
@@ -31,6 +33,7 @@ def evaluate_design(
     cfg: Config,
     lam: np.ndarray,
     extra: dict[str, Any] | None = None,
+    mph_tmp_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Đánh giá một nhiễm sắc thể ``x``. ``extra`` truyền thêm tham số phụ (vd ``gam_scale``)."""
     # Giải mã vector số thành dict tham số vật lý theo bảng gen trong cấu hình
@@ -51,7 +54,7 @@ def evaluate_design(
         fr = fitness(lam_out, A_Q, cfg.target)
         dt = time.perf_counter() - t0
         log.info("eval done  F = %.4f  A_off = %.3f  (%.1fs)", fr.F, fr.A_off, dt)
-        return dict(
+        res: dict[str, Any] = dict(
             F=fr.F,
             ok=True,
             mets=fr.mets,
@@ -62,6 +65,15 @@ def evaluate_design(
             t=dt,
             spectrum=dict(lam=lam_out.tolist(), A_Q=A_Q.tolist(), A_S=A_S.tolist()),
         )
+        # Nếu cần lưu .mph nhẹ (Hình học + Tham số sau m.clear()), xuất ra file tạm
+        if mph_tmp_dir is not None and hasattr(evaluator, "save_geometry_mph"):
+            try:
+                saved = evaluator.save_geometry_mph(mph_tmp_dir / f"{uuid4().hex}.mph")
+                if saved is not None:
+                    res["_mph_tmp"] = str(saved)
+            except Exception as save_err:  # noqa: BLE001 - lỗi lưu .mph không làm mất kết quả giải
+                log.warning("Could not save geometry .mph: %s", str(save_err)[:160])
+        return res
     except ComsolConnectionError:
         # Lỗi mất kết nối COMSOL server không thể khôi phục -> ném lên để dừng có kiểm soát
         raise
@@ -79,25 +91,33 @@ class _WorkerState:
     cfg: Config
     lam: np.ndarray
     evaluator: Evaluator
+    mph_tmp_dir: Path | None = None
 
 
 _STATE: _WorkerState | None = None
 
 
-def init_worker(cfg: Config) -> None:
+def init_worker(cfg: Config, mph_tmp_dir: Path | None = None) -> None:
     """Hàm khởi tạo chạy 1 lần khi mỗi worker sinh ra: cấu hình log, nạp lưới và mở COMSOL."""
     global _STATE
     # Trên Windows (spawn), tiến trình con chưa có handler -> cấu hình log ra console
     if not logging.getLogger().handlers:
         setup_logging()
-    _STATE = _WorkerState(cfg=cfg, lam=wavelength_grid(cfg.target), evaluator=make_evaluator(cfg))
+    _STATE = _WorkerState(
+        cfg=cfg,
+        lam=wavelength_grid(cfg.target),
+        evaluator=make_evaluator(cfg),
+        mph_tmp_dir=Path(mph_tmp_dir) if mph_tmp_dir is not None else None,
+    )
 
 
 def worker_evaluate(x: np.ndarray, extra: dict[str, Any] | None = None) -> dict[str, Any]:
     """Hàm thực thi trong worker để đánh giá một cá thể bằng ``_STATE`` đã khởi tạo."""
     if _STATE is None:
         raise RuntimeError("worker not initialised")
-    return evaluate_design(x, _STATE.evaluator, _STATE.cfg, _STATE.lam, extra)
+    return evaluate_design(
+        x, _STATE.evaluator, _STATE.cfg, _STATE.lam, extra, mph_tmp_dir=_STATE.mph_tmp_dir
+    )
 
 
 def get_active_evaluator(cfg: Config) -> Evaluator:

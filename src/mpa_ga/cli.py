@@ -117,7 +117,7 @@ def cmd_run(a: argparse.Namespace) -> None:
             from .refine import refine
 
             # Truyền cache của GA (và dùng lại phiên COMSOL đang mở nếu workers <= 1)
-            refined = refine(np.asarray(best["x"]), cfg, cache=ga.cache)
+            refined = refine(np.asarray(best["x"]), cfg, cache=ga.cache, run_dir=run_dir)
             # Giữ lại lịch sử hội tụ GA (best/mean) để --refine --plot vẫn vẽ convergence.png
             refined["history"] = {**best.get("history", {}), **refined.get("history", {})}
             save_json(run_dir / "refine_best.json", refined)
@@ -148,7 +148,7 @@ def cmd_refine(a: argparse.Namespace) -> None:
     cache = EvalCache(best_path.parent / "eval_cache.jsonl", cfg.ga.cache_round)
     src = load_json(best_path)
     try:
-        refined = refine(np.asarray(src["x"]), cfg, cache=cache)
+        refined = refine(np.asarray(src["x"]), cfg, cache=cache, run_dir=best_path.parent)
     except ComsolConnectionError as err:
         log.error("COMSOL connection lost permanently: %s", err)
         sys.exit(

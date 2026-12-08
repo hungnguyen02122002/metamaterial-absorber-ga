@@ -26,6 +26,12 @@ out_dir = "runs"
 # Số tần số mỗi lần solve(): 0 = giải cả lưới trong 1 lần (nhanh nhất); >0 = chia lô in %.
 # Ảnh hưởng: 0 nhanh nhất; >0 chậm hơn nhẹ nhưng theo dõi được tiến độ từng lô.
 freq_batch = 0
+# Chế độ lưu ảnh 2D hình học + phổ cho từng cá thể: "all" (mọi cá thể hợp lệ), "best" (chỉ best/), "none" (tắt).
+# Ảnh hưởng: giúp quan sát ngay hình học & phổ từng cá thể sau khi đánh giá (~100 KB/cá thể).
+save_plots = "all"
+# Chế độ lưu file COMSOL .mph nhẹ (chỉ Hình học + Tham số, đã xoá mesh/solution): "all" | "best" | "none".
+# Ảnh hưởng: mỗi file ~50-200 KB, có thể mở lại bằng COMSOL GUI để kiểm tra hoặc giải thêm tại tần số đỉnh.
+save_mph = "all"
 
 [comsol]
 # Tag Work Plane 2D chứa hoa văn kim loại mặt trên trong geom1.

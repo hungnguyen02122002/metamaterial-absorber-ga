@@ -31,6 +31,10 @@ class RunConfig:
     out_dir: str = "runs"
     # 0 = giải 1 lần cả lưới (nhanh nhất); >0 = chia lô để in tiến độ %
     freq_batch: int = 0
+    # Chế độ lưu ảnh cho từng cá thể ("all" = mọi cá thể hợp lệ, "best" = chỉ best/, "none" = tắt)
+    save_plots: str = "all"
+    # Chế độ lưu file .mph nhẹ (Hình học + Tham số, sau m.clear()): "all" | "best" | "none"
+    save_mph: str = "all"
 
 
 # --- Nhóm tham số COMSOL / MPh -----------------------------------------------

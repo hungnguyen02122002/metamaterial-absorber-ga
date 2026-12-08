@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import contextlib
 import logging
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -14,12 +16,18 @@ from .cache import EvalCache
 from .config import Config
 from .evaluation import evaluate_design, get_active_evaluator
 from .genes import INT, decode, gene_bounds, repair
+from .plotting import format_score_tag, normalize_save_mode, save_individual_artifacts
 from .spectrum import meets_thresholds, wavelength_grid
 
 log = logging.getLogger(__name__)
 
 
-def refine(x0: np.ndarray, cfg: Config, cache: EvalCache | None = None) -> dict[str, Any]:
+def refine(
+    x0: np.ndarray,
+    cfg: Config,
+    cache: EvalCache | None = None,
+    run_dir: Path | None = None,
+) -> dict[str, Any]:
     """Tinh chỉnh cá thể ``x0`` với tối đa ``cfg.refine.max_eval`` lần đánh giá.
 
     Dùng lại phiên COMSOL đang mở (nếu có) và ``cache`` của GA để không giải lại các điểm
@@ -34,6 +42,10 @@ def refine(x0: np.ndarray, cfg: Config, cache: EvalCache | None = None) -> dict[
     x0 = repair(np.asarray(x0, float), cfg.geometry, cfg.genes)
     if cache is None:
         cache = EvalCache(None, cfg.ga.cache_round)
+    save_plots = normalize_save_mode(cfg.run.save_plots, "run.save_plots")
+    save_mph = normalize_save_mode(cfg.run.save_mph, "run.save_mph")
+    mph_tmp_dir = (run_dir / ".tmp_mph") if (run_dir is not None and save_mph != "none") else None
+    best_F = max((float(cache[k]["F"]) for k in cache if cache[k].get("ok")), default=-np.inf)
     tried: list[tuple[float, ...]] = []
     local_res: dict[tuple[float, ...], dict[str, Any]] = {}
     trace: list[float] = []
@@ -46,16 +58,61 @@ def refine(x0: np.ndarray, cfg: Config, cache: EvalCache | None = None) -> dict[
 
     def objective(u: np.ndarray) -> float:
         """Hàm mục tiêu cần cực tiểu hoá (-F) cho Nelder-Mead, dùng chung cache với GA."""
+        nonlocal best_F
         x = to_x(u)
         key = cache.key(x)
         tried.append(key)
         if key in cache:
             r = cache[key]
         else:
-            r = evaluate_design(np.array(key), evaluator, cfg, lam)
+            r = (
+                evaluate_design(np.array(key), evaluator, cfg, lam, mph_tmp_dir=mph_tmp_dir)
+                if mph_tmp_dir is not None
+                else evaluate_design(np.array(key), evaluator, cfg, lam)
+            )
+            mph_raw = r.pop("_mph_tmp", None)
+            mph_tmp = Path(mph_raw) if mph_raw else None
             cache[key] = r  # EvalCache tự bỏ qua nếu là F_FAILED (-0.5)
             trace.append(r["F"])
-            log.info("refine eval %2d  F = %.4f", len(trace), r["F"])
+            step_idx = len(trace)
+            log.info("refine eval %2d  F = %.4f", step_idx, r["F"])
+            try:
+                if run_dir is not None and r.get("ok"):
+                    score = float(r["F"])
+                    is_new_best = score > best_F
+                    if is_new_best:
+                        best_F = score
+                    mph_for_best = mph_tmp
+                    if save_plots == "all" or save_mph == "all":
+                        step_dir = (
+                            run_dir / "refine" / f"buoc_{step_idx:02d}_{format_score_tag(score)}"
+                        )
+                        saved = save_individual_artifacts(
+                            step_dir,
+                            np.array(key),
+                            r,
+                            cfg,
+                            save_plots=(save_plots == "all"),
+                            mph_src=(mph_tmp if save_mph == "all" else None),
+                            copy_mph=False,
+                            label=f"Tinh chinh - Buoc {step_idx:02d}",
+                        )
+                        if saved is not None:
+                            mph_for_best = saved
+                    if is_new_best and (save_plots != "none" or save_mph != "none"):
+                        save_individual_artifacts(
+                            run_dir / "best",
+                            np.array(key),
+                            r,
+                            cfg,
+                            save_plots=(save_plots != "none"),
+                            mph_src=(mph_for_best if save_mph != "none" else None),
+                            copy_mph=(mph_for_best is not None and mph_for_best != mph_tmp),
+                            label=f"Best (Tinh chinh - Buoc {step_idx:02d})",
+                        )
+            finally:
+                if mph_tmp is not None and mph_tmp.exists():
+                    mph_tmp.unlink(missing_ok=True)
         local_res[key] = r
         return -r["F"]
 
@@ -66,17 +123,22 @@ def refine(x0: np.ndarray, cfg: Config, cache: EvalCache | None = None) -> dict[
     # np.vstack(): xếp chồng u0 và các đỉnh lệch thành ma trận simplex (11 x 10)
     simplex = np.vstack([u0, u0 + np.diag(step)])
     # Chạy thuật toán Nelder–Mead giới hạn tối đa maxfev lần gọi hàm objective
-    minimize(
-        objective,
-        u0,
-        method="Nelder-Mead",
-        options=dict(
-            maxfev=cfg.refine.max_eval,
-            initial_simplex=simplex,
-            xatol=cfg.refine.xatol,
-            fatol=cfg.refine.fatol,
-        ),
-    )
+    try:
+        minimize(
+            objective,
+            u0,
+            method="Nelder-Mead",
+            options=dict(
+                maxfev=cfg.refine.max_eval,
+                initial_simplex=simplex,
+                xatol=cfg.refine.xatol,
+                fatol=cfg.refine.fatol,
+            ),
+        )
+    finally:
+        if mph_tmp_dir is not None and mph_tmp_dir.exists():
+            with contextlib.suppress(OSError):
+                mph_tmp_dir.rmdir()
     # Lấy điểm tốt nhất trong các điểm Nelder-Mead đã thử (gồm cả x0 để không bị tệ đi)
     best_key = max(tried, key=lambda k: local_res[k]["F"])
     x_best, r_best = np.array(best_key), local_res[best_key]

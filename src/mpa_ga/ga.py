@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import csv
 import logging
 import time
@@ -19,6 +20,7 @@ from .evaluation import init_worker, worker_evaluate
 from .genes import N_GENES, NAMES, decode, gene_bounds, latin_hypercube, literature_seeds, repair
 from .io import save_json
 from .operators import poly_mutation, sbx, tournament
+from .plotting import format_score_tag, normalize_save_mode, save_individual_artifacts
 from .spectrum import meets_thresholds
 
 log = logging.getLogger(__name__)
@@ -42,9 +44,66 @@ class GeneticAlgorithm:
         self.cache = EvalCache(self.run_dir / "eval_cache.jsonl", cfg.ga.cache_round)
         # Bộ đếm số lần gọi mô phỏng thực sự (không tính các cá thể bị loại hình học / trùng cache)
         self.n_sim = sum(1 for k in self.cache if self.cache[k]["F"] != cfg.ga.f_infeasible)
+        # Cấu hình xuất ảnh 2D + phổ + file COMSOL .mph nhẹ cho từng cá thể và best/
+        self.save_plots = normalize_save_mode(cfg.run.save_plots, "run.save_plots")
+        self.save_mph = normalize_save_mode(cfg.run.save_mph, "run.save_mph")
+        self.mph_tmp_dir = (self.run_dir / ".tmp_mph") if self.save_mph != "none" else None
+        # Khởi tạo kỷ lục F từ cache (nếu --resume) để tránh ghi đè best/ bằng cá thể kém hơn
+        self.best_F = max(
+            (float(self.cache[k]["F"]) for k in self.cache if self.cache[k].get("ok")),
+            default=-np.inf,
+        )
 
     # ------------------------------------------------------------------ các hàm phụ trợ
-    def _evaluate(self, map_fn: Any, pop: np.ndarray) -> list[dict[str, Any]]:
+    def _save_eval_artifacts(
+        self, gen: int, idx: int, x: np.ndarray, r: dict[str, Any], mph_tmp: Path | None
+    ) -> None:
+        """Xuất thư mục cá thể ``ga/the_he_XX/ca_the_YY_F.../`` và cập nhật ``best/``."""
+        try:
+            if not r.get("ok"):
+                return
+            score = float(r["F"])
+            is_new_best = score > self.best_F
+            if is_new_best:
+                self.best_F = score
+
+            mph_for_best = mph_tmp
+            if self.save_plots == "all" or self.save_mph == "all":
+                ind_dir = (
+                    self.run_dir
+                    / "ga"
+                    / f"the_he_{gen:02d}"
+                    / f"ca_the_{idx:02d}_{format_score_tag(score)}"
+                )
+                saved = save_individual_artifacts(
+                    ind_dir,
+                    x,
+                    r,
+                    self.cfg,
+                    save_plots=(self.save_plots == "all"),
+                    mph_src=(mph_tmp if self.save_mph == "all" else None),
+                    copy_mph=False,
+                    label=f"The he {gen:02d} - Ca the {idx:02d}",
+                )
+                if saved is not None:
+                    mph_for_best = saved
+
+            if is_new_best and (self.save_plots != "none" or self.save_mph != "none"):
+                save_individual_artifacts(
+                    self.run_dir / "best",
+                    x,
+                    r,
+                    self.cfg,
+                    save_plots=(self.save_plots != "none"),
+                    mph_src=(mph_for_best if self.save_mph != "none" else None),
+                    copy_mph=(mph_for_best is not None and mph_for_best != mph_tmp),
+                    label=f"Best (The he {gen:02d} - Ca the {idx:02d})",
+                )
+        finally:
+            if mph_tmp is not None and mph_tmp.exists():
+                mph_tmp.unlink(missing_ok=True)
+
+    def _evaluate(self, map_fn: Any, pop: np.ndarray, gen: int = 0) -> list[dict[str, Any]]:
         """Đánh giá quần thể: tra cache trước, chỉ gửi cá thể mới sang ``map_fn`` và in ETA."""
         keys = [self.cache.key(x) for x in pop]
         # dict.fromkeys(keys): giữ thứ tự và loại bỏ các khoá trùng nhau trong cùng thế hệ
@@ -57,11 +116,15 @@ class GeneticAlgorithm:
             for idx, (k, r) in enumerate(
                 zip(todo, map_fn(worker_evaluate, [np.array(k) for k in todo]), strict=True), 1
             ):
+                # Tách đường dẫn .mph tạm trước khi lưu cache để eval_cache.jsonl luôn sạch
+                mph_raw = r.pop("_mph_tmp", None)
+                mph_tmp = Path(mph_raw) if mph_raw else None
                 # Lưu ngay vào cache (EvalCache tự bỏ qua kết quả F=-0.5)
                 self.cache[k] = r
                 batch_res[k] = r
                 if r["F"] != self.cfg.ga.f_infeasible:  # chỉ đếm các cá thể thực sự qua mô phỏng
                     self.n_sim += 1
+                self._save_eval_artifacts(gen, idx, np.array(k), r, mph_tmp)
                 elapsed = time.perf_counter() - t0
                 eta = elapsed / idx * (n_todo - idx)
                 log.info(
@@ -127,17 +190,26 @@ class GeneticAlgorithm:
         cfg, g = self.cfg, self.cfg.ga
         t_start = time.perf_counter()
         log_path = self.run_dir / "ga_log.csv"
-        if cfg.run.workers <= 1:
-            # Khi workers == 1: chạy trực tiếp trong tiến trình chính (không spawn), log vào run.log
-            init_worker(cfg)
-            with open(log_path, "w", newline="", encoding="utf-8") as fh:
-                return self._run_loop(cfg, g, fh, map, t_start)
-        with (
-            # Khởi tạo pool tiến trình con và gọi init_worker(cfg) ở mỗi tiến trình
-            ProcessPoolExecutor(cfg.run.workers, initializer=init_worker, initargs=(cfg,)) as ex,
-            open(log_path, "w", newline="", encoding="utf-8") as fh,
-        ):
-            return self._run_loop(cfg, g, fh, ex.map, t_start)
+        try:
+            if cfg.run.workers <= 1:
+                # workers == 1: chạy trực tiếp trong tiến trình chính (không spawn), log vào run.log
+                init_worker(cfg, self.mph_tmp_dir)
+                with open(log_path, "w", newline="", encoding="utf-8") as fh:
+                    return self._run_loop(cfg, g, fh, map, t_start)
+            with (
+                # Khởi tạo pool tiến trình con và gọi init_worker ở mỗi tiến trình
+                ProcessPoolExecutor(
+                    cfg.run.workers,
+                    initializer=init_worker,
+                    initargs=(cfg, self.mph_tmp_dir),
+                ) as ex,
+                open(log_path, "w", newline="", encoding="utf-8") as fh,
+            ):
+                return self._run_loop(cfg, g, fh, ex.map, t_start)
+        finally:
+            if self.mph_tmp_dir is not None and self.mph_tmp_dir.exists():
+                with contextlib.suppress(OSError):
+                    self.mph_tmp_dir.rmdir()
 
     def _run_loop(
         self, cfg: Config, g: Any, fh: Any, map_fn: Any, t_start: float
@@ -150,7 +222,7 @@ class GeneticAlgorithm:
         # csv.writer(): ghi các dòng dữ liệu dạng bảng CSV
         writer = csv.writer(fh)
         writer.writerow(CSV_HEADER)
-        res = self._evaluate(map_fn, pop)
+        res = self._evaluate(map_fn, pop, gen=0)
         stall = 0
         stop_reason = "max generations"
         for gen in range(g.gens):
@@ -189,7 +261,7 @@ class GeneticAlgorithm:
             if gen == g.gens - 1:
                 break  # không lai tạo/đánh giá thêm một thế hệ dư thừa ở vòng cuối
             pop = self._reproduce(pop, fit, order)
-            res = self._evaluate(map_fn, pop)
+            res = self._evaluate(map_fn, pop, gen=gen + 1)
 
         # Kiểm tra lại các tiêu chí Bảng 4 trên cá thể tốt nhất và lưu ga_best.json
         passed, failed = meets_thresholds(best_r, cfg.target, cfg.threshold)

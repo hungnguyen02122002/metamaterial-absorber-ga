@@ -314,3 +314,12 @@ class ComsolEvaluator:
                         f"Failed to restart COMSOL server: {restart_exc}"
                     ) from restart_exc
         raise ComsolConnectionError("COMSOL evaluation aborted after reconnect retries")
+
+    def save_geometry_mph(self, out_path: str | Path) -> Path | None:
+        """Lưu file ``.mph`` nhẹ (Hình học + Tham số, đã xoá lưới/nghiệm sau ``m.clear()``)."""
+        if self.model is None:
+            return None
+        dst = Path(out_path)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        self.model.save(str(dst))
+        return dst
