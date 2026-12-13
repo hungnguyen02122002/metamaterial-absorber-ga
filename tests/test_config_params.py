@@ -15,16 +15,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_default_toml_lwir_6_14_um_grid_and_seeds() -> None:
-    """default.toml dùng dải 6–14 um, mục tiêu 13/10 um, cắt lưới gọn và 4 hạt giống đều khả thi."""
+    """default.toml dùng dải 6–14 um, mục tiêu đơn 10.0 um, cắt lưới gọn và 4 hạt giống khả thi."""
     cfg = load_config(ROOT / "configs/default.toml")
 
-    assert cfg.target.targets == (13.0, 10.0)
+    assert cfg.target.targets == (10.0,)
+    assert cfg.target.Q_ref == (20.0,)
     assert cfg.target.lam_min == 6.0
     assert cfg.target.lam_max == 14.0
     assert cfg.target.clip_grid is True
     assert cfg.comsol.max_reconnects == 2
 
     lam = wavelength_grid(cfg.target)
+    assert len(lam) == 75
     assert lam.min() >= 6.0 - 1e-9
     assert lam.max() <= 14.0 + 1e-9
     # Vùng ngoài dải có điểm trong khoảng 6–8.5 um
@@ -72,6 +74,7 @@ def test_cli_set_overrides_wavelength_and_comsol_config() -> None:
         ROOT / "configs/default.toml",
         sets=[
             "target.targets=[10.0, 6.0]",
+            "target.Q_ref=[20.0, 20.0]",
             "target.clip_grid=false",
             "genes.P=[1800.0, 5500.0]",
             "comsol.max_reconnects=4",
@@ -88,3 +91,38 @@ def test_cli_set_overrides_wavelength_and_comsol_config() -> None:
     # Khi clip_grid=false, vùng ±10% quanh 6.0 um mở rộng xuống 5.4 um
     assert lam.min() < 6.0
     assert np.isclose(lam.min(), 5.4, atol=0.02)
+
+
+def test_single_target_fitness_and_ga_csv_columns(tmp_path: Path) -> None:
+    """Mục tiêu đơn 10.0 um: fitness() không IndexError và ga_log.csv ghi đúng cột A_t1, Q1."""
+    import csv
+    import math
+
+    from mpa_ga.ga import GeneticAlgorithm
+    from mpa_ga.spectrum import fitness
+
+    cfg = load_config(ROOT / "configs/default.toml")
+    cfg.run.mock = True
+    cfg.run.workers = 1
+    cfg.run.save_plots = "none"
+    cfg.run.save_mph = "none"
+    cfg.target.grid_stride = 4
+    cfg.ga.pop = 3
+    cfg.ga.gens = 1
+    cfg.ga.early_stop = False
+
+    lam = wavelength_grid(cfg.target)
+    # Phổ Lorentzian giả lập đỉnh tại 10.0 um, A=1, FWHM=0.5 (Q=20)
+    A = 1.0 / (1.0 + ((lam - 10.0) / 0.25) ** 2)
+    fr = fitness(lam, A, cfg.target)
+    assert len(fr.mets) == 1
+    expected_f0 = fr.mets[0]["A_t"] * (1.0 - math.exp(-fr.mets[0]["Q"] / 20.0))
+    assert np.isclose(fr.F, expected_f0 - cfg.target.alpha_off * fr.A_off, atol=1e-9)
+
+    best = GeneticAlgorithm(cfg, tmp_path).run()
+    assert len(best["result"]["mets"]) == 1
+    with open(tmp_path / "ga_log.csv", encoding="utf-8") as fh:
+        rows = list(csv.reader(fh))
+    assert "A_t1" in rows[0] and "Q1" in rows[0]
+    assert "A_t2" not in rows[0] and "Q2" not in rows[0]
+    assert len(rows) == 4  # 1 header + 3 cá thể top-k

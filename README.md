@@ -283,14 +283,14 @@ Mở `templates/absorber_template_geom.mph` bằng COMSOL GUI, hoàn thiện v�
 
 #### Các khoá `--set SECTION.KEY=VALUE` hỗ trợ (theo `configs/default.toml`)
 
-- Mặc định dùng `configs/default.toml` (dải **6–14 µm**, mục tiêu **13,0 & 10,0 µm**).
+- Mặc định dùng `configs/default.toml` (dải **6–14 µm**, mục tiêu đơn **10,0 µm**).
 - Muốn chạy lại bộ thông số gốc của bài báo (dải **2–6 µm**, mục tiêu **4,4 & 2,2 µm**), thêm `--config configs/paper_2_6um.toml`.
 
 | Nhóm | Khoá & giá trị mặc định (`configs/default.toml`) | Ý nghĩa |
 |---|---|---|
 | `run` | `template="templates/absorber_template_geom.mph"`, `workers=1`, `cores=1`, `mock=false`, `seed=1`, `out_dir="runs"`, `freq_batch=0`, `save_plots="all"`, `save_mph="all"` | Môi trường chạy; `freq_batch=0` giải 1 lần cả lưới, `>0` chia lô in `%`; `save_plots`/`save_mph` nhận `"all" \| "best" \| "none"` |
 | `comsol` | `wp_tag="wp1"`, `study="Study 1"`, `dataset="Study 1//Solution 1"`, `max_reconnects=2` | Tag COMSOL và số lần tự khởi động lại server khi mất kết nối |
-| `target` | `targets=[13.0, 10.0]`, `Q_ref=[20.0, 20.0]`, `win_rel=0.08`, `alpha_off=0.5`, `grid_stride=1`, `lam_min=6.0`, `lam_max=14.0`, `lam_step=0.2`, `clip_grid=true`, `fine_rel=0.03`, `fine_step_rel=0.002`, `mid_rel=0.10`, `mid_step_rel=0.01`, `off_band_q_mult=3.0` | Dải khảo sát, mục tiêu và mật độ lưới bước sóng |
+| `target` | `targets=[10.0]`, `Q_ref=[20.0]`, `win_rel=0.08`, `alpha_off=0.5`, `grid_stride=1`, `lam_min=6.0`, `lam_max=14.0`, `lam_step=0.2`, `clip_grid=true`, `fine_rel=0.03`, `fine_step_rel=0.002`, `mid_rel=0.10`, `mid_step_rel=0.01`, `off_band_q_mult=3.0` | Dải khảo sát, mục tiêu và mật độ lưới bước sóng |
 | `genes` | `P=[2000, 5800]`, `t_d=[20, 600]`, `t_m=[50, 200]`, `R_o=[500, 2800]`, `w_r=[100, 2800]`, `R_i=[0, 1600]`, `n1_o/n1_i=[0.5, 6]`, `n2_o/n2_i=[0.5, 12]`, `m_o_values=[0,4,8,12]`, `m_i_values=[0,4,8]`, `materials=["Al2O3","SiO2","Si"]`, `seeds=[...]` | Miền tìm kiếm 13 gen và 4 hạt giống khởi tạo |
 | `geometry` | `w_min=100.0`, `g_min=100.0`, `n_theta=96`, `open_ratio_min=0.97`, `R_i_min=50.0` | Ràng buộc hình học EBL (14)–(16) |
 | `ga` | `pop=32`, `gens=30`, `n_elite=2`, `p_cx=0.9`, `eta_cx=15.0`, `eta_mut=20.0`, `pm=0.0`, `tour_k=3`, `immigrant_frac=0.1`, `stall_gens=8`, `stall_tol=1e-3`, `cache_round=1`, `early_stop=true`, `log_top_k=5`, `f_infeasible=-1.0`, `f_failed=-0.5` | Siêu tham số thuật toán di truyền (Bảng 5); `pm<=0` tự tính `1/13` |
@@ -317,27 +317,27 @@ Mở `templates/absorber_template_geom.mph` bằng COMSOL GUI, hoàn thiện v�
    mpa-ga run --workers 1 --cores 10 --gens 15 --pop 16 --refine --plot --set ga.stall_gens=5 --set refine.max_eval=20
    ```
 
-3. **Thay đổi số điểm tần số để tăng tốc pha GA** *(trên mặc định 6–14 µm, mục tiêu 13 & 10 µm)*:
-   - **Cách nhanh nhất — dùng `target.grid_stride`** (lấy thưa đều toàn lưới nhưng luôn giữ đúng 2 bước sóng mục tiêu `13.0 µm`, `10.0 µm` và 2 đầu mút `6.0 µm`, `14.0 µm`):
+3. **Thay đổi số điểm tần số để tăng tốc pha GA** *(trên mặc định 6–14 µm, mục tiêu đơn 10,0 µm)*:
+   - **Cách nhanh nhất — dùng `target.grid_stride`** (lấy thưa đều toàn lưới nhưng luôn giữ đúng bước sóng mục tiêu `10.0 µm` và 2 đầu mút `6.0 µm`, `14.0 µm`):
 
      | Lệnh `--set` | Số điểm tần số | Tốc độ ước tính so với mặc định |
      |---|---:|---|
-     | `target.grid_stride=1` *(mặc định)* | **116 điểm** | 1× (đầy đủ nhất) |
-     | `target.grid_stride=2` | **60 điểm** | ~2× nhanh hơn |
-     | `target.grid_stride=3` | **41 điểm** | ~2,8× nhanh hơn |
-     | `target.grid_stride=4` | **31 điểm** | ~3,7× nhanh hơn |
-     | `target.grid_stride=6` | **22 điểm** | ~5,3× nhanh hơn |
-     | `target.grid_stride=10` | **14 điểm** | ~8,3× nhanh hơn |
-     | `target.grid_stride=50` | **5 điểm** | ~23× nhanh hơn *(chỉ dùng để test)* |
+     | `target.grid_stride=1` *(mặc định)* | **75 điểm** | 1× (đầy đủ nhất) |
+     | `target.grid_stride=2` | **39 điểm** | ~1,9× nhanh hơn |
+     | `target.grid_stride=3` | **26 điểm** | ~2,9× nhanh hơn |
+     | `target.grid_stride=4` | **20 điểm** | ~3,8× nhanh hơn |
+     | `target.grid_stride=6` | **14 điểm** | ~5,4× nhanh hơn |
+     | `target.grid_stride=10` | **9 điểm** | ~8,3× nhanh hơn |
+     | `target.grid_stride=50` | **3 điểm** | ~25× nhanh hơn *(chỉ dùng để test)* |
 
      ```bat
-     :: Chạy nhanh với 31 điểm tần số (grid_stride=4) và in tiến độ mỗi 8 tần số
-     mpa-ga run --workers 1 --cores 10 --refine --plot --set target.grid_stride=4 --set run.freq_batch=8
+     :: Chạy nhanh với 20 điểm tần số (grid_stride=4) và in tiến độ mỗi 5 tần số
+     mpa-ga run --workers 1 --cores 10 --refine --plot --set target.grid_stride=4 --set run.freq_batch=5
      ```
 
    - **Cách tinh chỉnh chi tiết từng vùng bước sóng** (`lam_step`: nền ngoài dải, `fine_rel`/`fine_step_rel`: vùng siêu mịn quanh đỉnh, `mid_rel`/`mid_step_rel`: vùng chuyển tiếp):
      ```bat
-     :: Giảm xuống còn 55 điểm tần số (giữ mịn vừa quanh đỉnh, thưa vùng nền)
+     :: Giảm xuống còn 36 điểm tần số (giữ mịn vừa quanh đỉnh, thưa vùng nền)
      mpa-ga run --workers 1 --cores 10 --plot --set target.lam_step=0.4 --set target.fine_step_rel=0.005 --set target.mid_step_rel=0.02
      ```
 

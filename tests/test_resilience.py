@@ -339,7 +339,8 @@ def test_ga_and_refine_handle_f_failed_without_keyerror(
         return {
             "F": 0.5,
             "ok": True,
-            "mets": [{"A_t": 0.9, "Q": 15.0, "l_pk": 4.4, "fwhm": 0.2, "detune": 0.0}] * 2,
+            "mets": [{"A_t": 0.9, "Q": 15.0, "l_pk": 10.0, "fwhm": 0.2, "detune": 0.0}]
+            * len(cfg.target.targets),
             "A_off": 0.1,
             "balance": 0.0,
         }
@@ -363,7 +364,8 @@ def test_ga_and_refine_handle_f_failed_without_keyerror(
         return {
             "F": 0.6,
             "ok": True,
-            "mets": [{"A_t": 0.9, "Q": 15.0, "l_pk": 4.4, "fwhm": 0.2, "detune": 0.0}] * 2,
+            "mets": [{"A_t": 0.9, "Q": 15.0, "l_pk": 10.0, "fwhm": 0.2, "detune": 0.0}]
+            * len(cfg.target.targets),
             "A_off": 0.1,
             "balance": 0.0,
         }
