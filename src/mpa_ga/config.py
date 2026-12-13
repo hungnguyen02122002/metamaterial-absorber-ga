@@ -53,10 +53,10 @@ class ComsolConfig:
 # --- Nhóm tham số phổ mục tiêu (Mục 6.3, 6.4) --------------------------------
 @dataclass
 class TargetConfig:
-    # Hai bước sóng mục tiêu [µm] (mặc định LWIR: 13.0 µm và 10.0 µm)
-    targets: tuple[float, ...] = (13.0, 10.0)
-    # Hệ số phẩm chất tham chiếu Q_ref trong công thức (18)
-    Q_ref: tuple[float, ...] = (20.0, 20.0)
+    # Bước sóng mục tiêu [µm] (mặc định đơn dải LWIR: 10.0 µm; có thể đặt nhiều mục tiêu)
+    targets: tuple[float, ...] = (10.0,)
+    # Hệ số phẩm chất tham chiếu Q_ref trong công thức (18) (khớp độ dài với targets)
+    Q_ref: tuple[float, ...] = (20.0,)
     # Nửa bề rộng tương đối của cửa sổ tìm đỉnh W_k = [(1 - win_rel)λ_k, (1 + win_rel)λ_k]
     win_rel: float = 0.08
     # Trọng số phạt hấp thụ ngoài dải α trong công thức (18)

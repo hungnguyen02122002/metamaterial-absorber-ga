@@ -25,8 +25,15 @@ from .spectrum import meets_thresholds
 
 log = logging.getLogger(__name__)
 
-# Tiêu đề các cột ghi vào file nhật ký ga_log.csv
-CSV_HEADER = ["gen", "rank", "F", *NAMES, "A_t1", "Q1", "A_t2", "Q2", "A_off", "balance"]
+
+def csv_header(n_targets: int) -> list[str]:
+    """Sinh tiêu đề các cột ghi vào file nhật ký ``ga_log.csv`` theo số bước sóng mục tiêu."""
+    band_cols = [col for k in range(1, n_targets + 1) for col in (f"A_t{k}", f"Q{k}")]
+    return ["gen", "rank", "F", *NAMES, *band_cols, "A_off", "balance"]
+
+
+# Giữ tên CSV_HEADER tương thích ngược cho mặc định 2 dải nếu có module ngoài tham chiếu
+CSV_HEADER = csv_header(2)
 
 
 class GeneticAlgorithm:
@@ -168,18 +175,21 @@ class GeneticAlgorithm:
         return np.array(children)
 
     @staticmethod
-    def _csv_row(gen: int, rank: int, x: np.ndarray, r: dict[str, Any]) -> list[Any]:
+    def _csv_row(
+        gen: int, rank: int, x: np.ndarray, r: dict[str, Any], n_targets: int = 2
+    ) -> list[Any]:
         """Đóng gói một dòng dữ liệu để ghi vào file ``ga_log.csv``."""
-        m = r.get("mets", [{}, {}])
+        m = r.get("mets") or []
+        band_vals: list[Any] = []
+        for k in range(n_targets):
+            mk = m[k] if k < len(m) else {}
+            band_vals.extend((mk.get("A_t"), mk.get("Q")))
         return [
             gen,
             rank,
             f"{r['F']:.4f}",
             *np.round(x, 2).tolist(),
-            m[0].get("A_t"),
-            m[0].get("Q"),
-            m[1].get("A_t"),
-            m[1].get("Q"),
+            *band_vals,
             r.get("A_off"),
             r.get("balance"),
         ]
@@ -219,9 +229,10 @@ class GeneticAlgorithm:
         best_hist: list[float] = []
         mean_hist: list[float] = []
         best_x, best_r = pop[0], {"F": -np.inf}
+        n_targets = len(cfg.target.targets)
         # csv.writer(): ghi các dòng dữ liệu dạng bảng CSV
         writer = csv.writer(fh)
-        writer.writerow(CSV_HEADER)
+        writer.writerow(csv_header(n_targets))
         res = self._evaluate(map_fn, pop, gen=0)
         stall = 0
         stop_reason = "max generations"
@@ -231,7 +242,7 @@ class GeneticAlgorithm:
             order = np.argsort(-fit)
             # Ghi top-k cá thể của thế hệ hiện tại vào CSV và xả đệm đĩa ngay
             for rank, i in enumerate(order[: g.log_top_k]):
-                writer.writerow(self._csv_row(gen, rank, pop[i], res[i]))
+                writer.writerow(self._csv_row(gen, rank, pop[i], res[i], n_targets))
             fh.flush()
 
             i0 = int(order[0])

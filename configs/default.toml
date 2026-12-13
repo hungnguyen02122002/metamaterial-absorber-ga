@@ -1,8 +1,8 @@
 # ==============================================================================
-# CẤU HÌNH MẶC ĐỊNH — BÀI TOÁN HẤP THỤ HAI DẢI LWIR (6–14 um, mục tiêu 13 & 10 um)
+# CẤU HÌNH MẶC ĐỊNH — BÀI TOÁN HẤP THỤ ĐƠN DẢI LWIR (6–14 um, mục tiêu 10.0 um)
 # ==============================================================================
 # Mọi tham số đều có thể ghi đè từ CLI mà không cần sửa file, ví dụ:
-#   mpa-ga run --set target.targets="[10.0,6.0]" --set ga.pop=48
+#   mpa-ga run --set target.targets="[13.0,10.0]" --set target.Q_ref="[20.0,20.0]"
 # Muốn chạy lại bộ thông số gốc của bài báo (dải 2–6 um, mục tiêu 4.4 & 2.2 um):
 #   mpa-ga run --config configs/paper_2_6um.toml
 
@@ -50,12 +50,12 @@ dataset = "Study 1//Solution 1"
 max_reconnects = 2
 
 [target]
-# Hai bước sóng mục tiêu [um] cần đạt hấp thụ cực đại đồng thời (A -> 1).
-# Ảnh hưởng: định vị tâm 2 đỉnh cộng hưởng trong hàm mục tiêu F; thay đổi sẽ đổi hẳn cấu trúc tối ưu tìm được.
-targets = [13.0, 10.0]
-# Hệ số phẩm chất tham chiếu Q_ref cho từng dải trong công thức (18): 1 - exp(-Q / Q_ref).
+# Bước sóng mục tiêu [um] cần đạt hấp thụ cực đại (hiện đặt đơn dải 10.0 um; hỗ trợ 1 hoặc nhiều dải).
+# Ảnh hưởng: định vị tâm đỉnh cộng hưởng trong hàm mục tiêu F; thay đổi sẽ đổi hẳn cấu trúc tối ưu tìm được.
+targets = [10.0]
+# Hệ số phẩm chất tham chiếu Q_ref cho từng dải (cùng độ dài với targets): 1 - exp(-Q / Q_ref).
 # Ảnh hưởng: Q_ref càng lớn, GA càng ưu tiên ép đỉnh nhọn (Q cao) thay vì chỉ tăng độ hấp thụ A.
-Q_ref = [20.0, 20.0]
+Q_ref = [20.0]
 # Nửa bề rộng tương đối của cửa sổ tìm đỉnh W_k = [(1 - win_rel)*lt, (1 + win_rel)*lt].
 # Ảnh hưởng: quá nhỏ dễ bỏ sót đỉnh bị lệch nhẹ; quá lớn có thể bắt nhầm đỉnh giả hoặc chạm sang dải kia.
 win_rel = 0.08

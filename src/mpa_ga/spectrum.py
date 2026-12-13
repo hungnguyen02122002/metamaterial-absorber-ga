@@ -101,7 +101,7 @@ def off_band_mask(lam: np.ndarray, tc: TargetConfig) -> np.ndarray:
 
 @dataclass
 class FitnessResult:
-    """Kết quả tính hàm thích nghi gồm tổng điểm F, chỉ số 2 dải và hấp thụ ngoài dải."""
+    """Kết quả tính hàm thích nghi gồm tổng điểm F, chỉ số các dải và hấp thụ ngoài dải."""
 
     F: float
     mets: list[dict[str, float]]
@@ -109,7 +109,9 @@ class FitnessResult:
 
 
 def fitness(lam: np.ndarray, A: np.ndarray, tc: TargetConfig) -> FitnessResult:
-    """Tính F(x) = sqrt(f1 * f2) - α * mean(A_off) với f_k = A_k * (1 - exp(-Q_k / Q_ref,k))."""
+    """Tính F(x) = (∏ f_k)^(1/N) - α * mean(A_off) với f_k = A_k * (1 - exp(-Q_k / Q_ref,k))."""
+    if not tc.targets:
+        raise ValueError("target.targets must contain at least one target wavelength")
     mets, f = [], []
     for lt, Qr in zip(tc.targets, tc.Q_ref, strict=True):
         m = band_metrics(lam, A, lt, tc.win_rel)
@@ -118,8 +120,9 @@ def fitness(lam: np.ndarray, A: np.ndarray, tc: TargetConfig) -> FitnessResult:
         f.append(m["A_t"] * (1 - math.exp(-m["Q"] / Qr)))
     off = off_band_mask(lam, tc)
     A_off = float(A[off].mean()) if off.any() else 0.0
-    # Trung bình nhân sqrt(f1 * f2) buộc thiết kế phải hấp thụ cả 2 dải mới có điểm cao
-    F = math.sqrt(max(f[0], 0) * max(f[1], 0)) - tc.alpha_off * A_off
+    # Trung bình nhân N dải (khi N=1 trở về đúng f_0; khi N=2 là sqrt(f1 * f2))
+    geom_mean = math.prod(max(fk, 0.0) for fk in f) ** (1.0 / len(f))
+    F = geom_mean - tc.alpha_off * A_off
     return FitnessResult(F=F, mets=mets, A_off=A_off)
 
 
