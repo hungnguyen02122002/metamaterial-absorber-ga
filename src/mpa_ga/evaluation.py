@@ -48,12 +48,41 @@ def evaluate_design(
     try:
         # time.perf_counter(): đo thời gian thực thi chính xác cao
         t0 = time.perf_counter()
+        mat_name = (
+            cfg.genes.materials[d["mat"]]
+            if 0 <= d["mat"] < len(cfg.genes.materials)
+            else str(d["mat"])
+        )
+        log.info(
+            "eval start P=%.1f t_d=%.1f t_m=%.1f R_o=%.1f w_r=%.1f R_i=%.1f m=(%d,%d) mat=%s",
+            d["P"],
+            d["t_d"],
+            d["t_m"],
+            d["R_o"],
+            d["w_r"],
+            d["R_i"],
+            d["m_o"],
+            d["m_i"],
+            mat_name,
+        )
         # Gọi COMSOL (hoặc Mock) để tính phổ hấp thụ
         lam_out, A_Q, A_S = evaluator(d, shapes, lam)
         # Tính điểm thích nghi F và các chỉ số từng dải
         fr = fitness(lam_out, A_Q, cfg.target)
         dt = time.perf_counter() - t0
-        log.info("eval done  F = %.4f  A_off = %.3f  (%.1fs)", fr.F, fr.A_off, dt)
+        bands_str = " | ".join(
+            f"b{i}: l_pk={m['l_pk']:.3f} A_t={m['A_t']:.3f} A_pk={m['A_pk']:.3f} Q={m['Q']:.1f}"
+            for i, m in enumerate(fr.mets, 1)
+        )
+        bal = float(np.max(np.abs(A_Q - A_S)))
+        log.info(
+            "eval done  F = %.4f  A_off = %.3f  bal = %.4f  (%.1fs) | %s",
+            fr.F,
+            fr.A_off,
+            bal,
+            dt,
+            bands_str,
+        )
         res: dict[str, Any] = dict(
             F=fr.F,
             ok=True,
@@ -61,7 +90,7 @@ def evaluate_design(
             A_off=fr.A_off,
             info=shapes.info,
             # Độ lệch cân bằng năng lượng max |A_Q - (1 - R)|
-            balance=float(np.max(np.abs(A_Q - A_S))),
+            balance=bal,
             t=dt,
             spectrum=dict(lam=lam_out.tolist(), A_Q=A_Q.tolist(), A_S=A_S.tolist()),
         )
@@ -78,7 +107,7 @@ def evaluate_design(
         # Lỗi mất kết nối COMSOL server không thể khôi phục -> ném lên để dừng có kiểm soát
         raise
     except Exception as e:  # noqa: BLE001 - các lỗi hình học/lưới/solver cục bộ nhận điểm phạt
-        log.warning("eval failed: %s", str(e)[:200])
+        log.warning("eval failed: %s", str(e)[:500], exc_info=True)
         return dict(F=cfg.ga.f_failed, ok=False, info={**shapes.info, "error": str(e)[:200]})
 
 

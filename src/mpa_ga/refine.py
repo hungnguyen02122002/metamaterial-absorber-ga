@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-import contextlib
 import logging
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -110,6 +110,7 @@ def refine(
                             copy_mph=(mph_for_best is not None and mph_for_best != mph_tmp),
                             label=f"Best (Tinh chinh - Buoc {step_idx:02d})",
                         )
+                        log.info("NEW BEST (refine) F = %+.4f -> updated best/", score)
             finally:
                 if mph_tmp is not None and mph_tmp.exists():
                     mph_tmp.unlink(missing_ok=True)
@@ -137,8 +138,7 @@ def refine(
         )
     finally:
         if mph_tmp_dir is not None and mph_tmp_dir.exists():
-            with contextlib.suppress(OSError):
-                mph_tmp_dir.rmdir()
+            shutil.rmtree(mph_tmp_dir, ignore_errors=True)
     # Lấy điểm tốt nhất trong các điểm Nelder-Mead đã thử (gồm cả x0 để không bị tệ đi)
     best_key = max(tried, key=lambda k: local_res[k]["F"])
     x_best, r_best = np.array(best_key), local_res[best_key]

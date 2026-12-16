@@ -22,6 +22,7 @@ _UNIT_SCALE = {"m": 1e-9, "um": 1e-6, "nm": 1.0}
 # Các dấu hiệu chuỗi lỗi cho thấy tiến trình COMSOL server đã sập hoặc ngắt kết nối
 _DISCONNECT_MARKERS = (
     "not connected to a server",
+    "interrupted while waiting for reply",
     "connection reset",
     "connection refused",
     "broken pipe",
@@ -32,22 +33,38 @@ _DISCONNECT_MARKERS = (
     "eofexception",
 )
 
+# Nếu chính JVM của JPype đã tắt thì không thể restart trong cùng tiến trình Python
+_JVM_DEAD_MARKERS = (
+    "java virtual machine is not running",
+    "jvmnotrunning",
+)
+
 
 class ComsolConnectionError(RuntimeError):
     """Ngoại lệ riêng khi COMSOL server sập/ngắt kết nối và không thể tự khôi phục."""
 
 
-def _is_disconnect_error(exc: BaseException) -> bool:
-    """Kiểm tra đệ quy (kể cả __cause__/__context__) xem lỗi có phải mất kết nối server không."""
+def _matches_markers(exc: BaseException, markers: tuple[str, ...]) -> bool:
+    """Kiểm tra đệ quy (kể cả __cause__/__context__) xem chuỗi lỗi có khớp ``markers``."""
     seen: set[int] = set()
     cur: BaseException | None = exc
     while cur is not None and id(cur) not in seen:
         seen.add(id(cur))
         msg = f"{type(cur).__name__}: {cur}".lower()
-        if any(marker in msg for marker in _DISCONNECT_MARKERS):
+        if any(marker in msg for marker in markers):
             return True
         cur = cur.__cause__ or cur.__context__
     return False
+
+
+def _is_disconnect_error(exc: BaseException) -> bool:
+    """Kiểm tra lỗi mất kết nối COMSOL server (có thể thử khởi động lại server)."""
+    return _matches_markers(exc, _DISCONNECT_MARKERS)
+
+
+def _is_jvm_dead_error(exc: BaseException) -> bool:
+    """Kiểm tra lỗi JPype JVM đã dừng hẳn (không thể restart trong cùng tiến trình)."""
+    return _matches_markers(exc, _JVM_DEAD_MARKERS)
 
 
 def _iter_polygons(geoms: list[BaseGeometry]):
@@ -93,6 +110,7 @@ class ComsolEvaluator:
         self.client = None
         self.model = None
         self._start_session()
+        log.info("COMSOL server restarted cleanly")
 
     def _start_session(self) -> None:
         """Khởi chạy phiên COMSOL server, nạp file mẫu và tự động nhận diện quy ước model."""
@@ -185,6 +203,7 @@ class ComsolEvaluator:
         self.client = None
         self.model = None
         self._start_session()
+        log.info("COMSOL server restarted cleanly")
 
     def _set_top_layer(self, polygons: list[BaseGeometry], offset_nm: float) -> None:
         """Xoá hình cũ trong mặt phẳng làm việc ``wp1`` và vẽ lại các đa giác Shapely mới."""
@@ -253,10 +272,19 @@ class ComsolEvaluator:
         done = 0
         try:
             # Dựng hình học và chia lưới 1 lần duy nhất cho toàn bộ các lô tần số
-            log.info("COMSOL: build() + mesh() (P=%.1f nm, %d freqs)...", d["P"], len(freqs))
+            t_mesh = time.perf_counter()
+            log.info(
+                "COMSOL: build() + mesh() (P=%.1f nm, %d freqs, batches=%d)...",
+                d["P"],
+                len(freqs),
+                len(batches),
+            )
             m.build()
             m.mesh()
-            for batch in batches:
+            log.info("COMSOL: build() + mesh() done in %.1fs", time.perf_counter() - t_mesh)
+            if len(batches) == 1:
+                log.info("COMSOL: solving all %d freqs in 1 batch...", len(freqs))
+            for b_idx, batch in enumerate(batches, 1):
                 t_b = time.perf_counter()
                 freq_node.set("plist", " ".join(f"{val:.8e}" for val in batch))
                 m.solve(self.study)
@@ -266,7 +294,9 @@ class ComsolEvaluator:
                 r_parts.append(np.atleast_1d(m.evaluate(self.expr_R, dataset=self.ds)))
                 done += len(batch)
                 log.info(
-                    "COMSOL: solved %d/%d freqs (%.0f%%) in %.1fs",
+                    "COMSOL: batch %d/%d -> solved %d/%d freqs (%.0f%%) in %.1fs",
+                    b_idx,
+                    len(batches),
                     done,
                     len(freqs),
                     100.0 * done / len(freqs),
@@ -277,7 +307,7 @@ class ComsolEvaluator:
             try:
                 m.clear()
             except Exception as clear_err:  # noqa: BLE001
-                log.debug("COMSOL clear() ignored error: %s", str(clear_err)[:160])
+                log.warning("COMSOL clear() ignored error: %s", str(clear_err)[:200])
         # Ghép kết quả các lô, quy đổi tần số về bước sóng [µm] và sắp xếp tăng dần
         f = np.concatenate(f_parts)
         A_Q = np.concatenate(aq_parts)
@@ -294,6 +324,10 @@ class ComsolEvaluator:
             try:
                 return self._run_once(d, shapes, lam_um)
             except Exception as exc:  # noqa: BLE001
+                if _is_jvm_dead_error(exc):
+                    raise ComsolConnectionError(
+                        f"JPype Java Virtual Machine stopped and cannot restart in-process: {exc}"
+                    ) from exc
                 if not _is_disconnect_error(exc):
                     raise
                 if attempt >= self.max_reconnects:
@@ -322,4 +356,5 @@ class ComsolEvaluator:
         dst = Path(out_path)
         dst.parent.mkdir(parents=True, exist_ok=True)
         self.model.save(str(dst))
+        log.debug("COMSOL: saved geometry .mph to %s", dst)
         return dst

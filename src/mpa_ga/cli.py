@@ -114,15 +114,21 @@ def cmd_run(a: argparse.Namespace) -> None:
     try:
         best = ga.run()
         if a.refine:
-            from .refine import refine
+            if not best["result"].get("ok"):
+                log.warning(
+                    "skipping --refine: GA did not produce a valid design (F=%.4f)",
+                    best["result"]["F"],
+                )
+            else:
+                from .refine import refine
 
-            # Truyền cache của GA (và dùng lại phiên COMSOL đang mở nếu workers <= 1)
-            refined = refine(np.asarray(best["x"]), cfg, cache=ga.cache, run_dir=run_dir)
-            # Giữ lại lịch sử hội tụ GA (best/mean) để --refine --plot vẫn vẽ convergence.png
-            refined["history"] = {**best.get("history", {}), **refined.get("history", {})}
-            save_json(run_dir / "refine_best.json", refined)
-            # Chỉ thay thế kết quả tốt nhất nếu bước refine thực sự cải thiện (hoặc bằng) F
-            best = refined if refined["result"]["F"] >= best["result"]["F"] else best
+                # Truyền cache của GA (và dùng lại phiên COMSOL đang mở nếu workers <= 1)
+                refined = refine(np.asarray(best["x"]), cfg, cache=ga.cache, run_dir=run_dir)
+                # Giữ lại lịch sử hội tụ GA (best/mean) để --refine --plot vẫn vẽ convergence.png
+                refined["history"] = {**best.get("history", {}), **refined.get("history", {})}
+                save_json(run_dir / "refine_best.json", refined)
+                # Chỉ thay thế kết quả tốt nhất nếu bước refine thực sự cải thiện (hoặc bằng) F
+                best = refined if refined["result"]["F"] >= best["result"]["F"] else best
     except ComsolConnectionError as err:
         log.error("COMSOL connection lost permanently: %s", err)
         sys.exit(
@@ -130,6 +136,12 @@ def cmd_run(a: argparse.Namespace) -> None:
             f"All completed evaluations are saved in {run_dir / 'eval_cache.jsonl'}.\n"
             f"Resume with: mpa-ga run --resume {run_dir}"
         )
+    except KeyboardInterrupt:
+        log.warning("run interrupted by user (Ctrl+C); progress saved in %s", run_dir)
+        sys.exit(130)
+    except Exception:
+        log.exception("fatal error during run in %s", run_dir)
+        raise
     if a.plot:
         _plot(best, cfg, run_dir)
     log.info("best genes: %s", best["genes"])
@@ -155,6 +167,12 @@ def cmd_refine(a: argparse.Namespace) -> None:
             f"COMSOL server disconnected and could not recover.\n"
             f"Resume refine with: mpa-ga refine {best_path}"
         )
+    except KeyboardInterrupt:
+        log.warning("refine interrupted by user (Ctrl+C); cache saved in %s", best_path.parent)
+        sys.exit(130)
+    except Exception:
+        log.exception("fatal error during refine for %s", best_path)
+        raise
     refined["history"] = {**src.get("history", {}), **refined.get("history", {})}
     out = save_json(best_path.parent / "refine_best.json", refined)
     log.info("saved %s", out)
@@ -181,6 +199,12 @@ def cmd_verify(a: argparse.Namespace) -> None:
             f"Completed MC samples are saved in {ckpt}.\n"
             f"Resume verify with: mpa-ga verify {best_path}"
         )
+    except KeyboardInterrupt:
+        log.warning("verify interrupted by user (Ctrl+C); checkpoint saved in %s", ckpt)
+        sys.exit(130)
+    except Exception:
+        log.exception("fatal error during verify for %s", best_path)
+        raise
     out = save_json(best_path.parent / f"verify_{best_path.stem}.json", report)
     log.info("saved %s", out)
 

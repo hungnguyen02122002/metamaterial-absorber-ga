@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-import contextlib
 import csv
 import logging
+import shutil
 import time
 
 # ProcessPoolExecutor: chạy song song nhiều tiến trình con độc lập (mỗi tiến trình 1 phiên COMSOL)
@@ -94,6 +94,12 @@ class GeneticAlgorithm:
                 )
                 if saved is not None:
                     mph_for_best = saved
+                log.info(
+                    "saved artifacts -> %s (plots=%s, mph=%s)",
+                    ind_dir.relative_to(self.run_dir),
+                    self.save_plots == "all",
+                    saved is not None,
+                )
 
             if is_new_best and (self.save_plots != "none" or self.save_mph != "none"):
                 save_individual_artifacts(
@@ -106,6 +112,7 @@ class GeneticAlgorithm:
                     copy_mph=(mph_for_best is not None and mph_for_best != mph_tmp),
                     label=f"Best (The he {gen:02d} - Ca the {idx:02d})",
                 )
+                log.info("NEW BEST F = %+.4f -> updated %s", score, "best/")
         finally:
             if mph_tmp is not None and mph_tmp.exists():
                 mph_tmp.unlink(missing_ok=True)
@@ -114,7 +121,16 @@ class GeneticAlgorithm:
         """Đánh giá quần thể: tra cache trước, chỉ gửi cá thể mới sang ``map_fn`` và in ETA."""
         keys = [self.cache.key(x) for x in pop]
         # dict.fromkeys(keys): giữ thứ tự và loại bỏ các khoá trùng nhau trong cùng thế hệ
-        todo = [k for k in dict.fromkeys(keys) if k not in self.cache]
+        unique_keys = list(dict.fromkeys(keys))
+        todo = [k for k in unique_keys if k not in self.cache]
+        log.info(
+            "gen %3d start: pop=%d, unique=%d, cache_hit=%d, to_eval=%d",
+            gen,
+            len(keys),
+            len(unique_keys),
+            len(unique_keys) - len(todo),
+            len(todo),
+        )
         # Lưu tạm kết quả trong thế hệ hiện tại (phòng trường hợp lỗi F=-0.5 không ghi vào cache)
         batch_res: dict[tuple[float, ...], dict[str, Any]] = {}
         if todo:
@@ -200,6 +216,9 @@ class GeneticAlgorithm:
         cfg, g = self.cfg, self.cfg.ga
         t_start = time.perf_counter()
         log_path = self.run_dir / "ga_log.csv"
+        if self.mph_tmp_dir is not None and self.mph_tmp_dir.exists():
+            # Dọn file .mph tạm còn sót từ phiên bị ngắt trước đó (nếu --resume)
+            shutil.rmtree(self.mph_tmp_dir, ignore_errors=True)
         try:
             if cfg.run.workers <= 1:
                 # workers == 1: chạy trực tiếp trong tiến trình chính (không spawn), log vào run.log
@@ -218,8 +237,7 @@ class GeneticAlgorithm:
                 return self._run_loop(cfg, g, fh, ex.map, t_start)
         finally:
             if self.mph_tmp_dir is not None and self.mph_tmp_dir.exists():
-                with contextlib.suppress(OSError):
-                    self.mph_tmp_dir.rmdir()
+                shutil.rmtree(self.mph_tmp_dir, ignore_errors=True)
 
     def _run_loop(
         self, cfg: Config, g: Any, fh: Any, map_fn: Any, t_start: float
