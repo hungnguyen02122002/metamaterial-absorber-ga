@@ -1,0 +1,688 @@
+16:22:29 INFO    mpa_ga: run directory: runs\20261216-162229
+16:22:29 INFO    mph: Starting local Comsol session.
+16:22:30 INFO    mph: Starting external server process.
+16:22:30 INFO    mph: Server restricted to 10 processor cores.
+16:22:35 INFO    mph: Server listening on port 53664.
+16:22:35 INFO    mph: Starting Java virtual machine.
+16:22:35 INFO    mph: Java virtual machine has started.
+16:22:35 INFO    mph: Connecting to server "localhost" at port 53664.
+16:22:36 INFO    mph: Loading model "absorber_template_geom.mph".
+16:22:42 INFO    mph: Finished loading model.
+16:22:42 INFO    mpa_ga.evaluators.comsol: COMSOL 6.2 loaded templates\absorber_template_geom.mph (phys=ewfd, pars={'P': 'L1', 't_m': 'H6'}, unit=m, corner=True, AQ=1-abs(ewfd.S11)^2)
+16:22:42 INFO    mpa_ga.evaluators.comsol: COMSOL: build() + mesh() (P=5400.0 nm, 75 freqs)...
+16:22:42 INFO    mph: Running geometry sequence "Geometry 1".
+16:22:43 INFO    mph: Finished geometry sequence.
+16:22:43 INFO    mph: Running mesh sequence "Mesh 1".
+16:22:46 INFO    mph: Finished mesh sequence.
+16:22:47 INFO    mph: Running study "Study 1".
+20:06:11 INFO    mph: Clearing stored plot data.
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Exception:
+	java.lang.IllegalStateException: Internal error. Interrupted while waiting for reply.
+	(rethrown as com.comsol.util.exceptions.FlException)
+Messages:
+	Internal error. Interrupted while 
+20:06:11 INFO    mpa_ga.ga: gen eval  1/32  F = -0.5000  elapsed = 13409s  ETA = 415670s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  2/32  F = -0.5000  elapsed = 13409s  ETA = 201132s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  3/32  F = -0.5000  elapsed = 13409s  ETA = 129618s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  4/32  F = -0.5000  elapsed = 13409s  ETA = 93862s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval  5/32  F = -1.0000  elapsed = 13409s  ETA = 72408s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval  6/32  F = -1.0000  elapsed = 13409s  ETA = 58105s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  7/32  F = -0.5000  elapsed = 13409s  ETA = 47889s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+20:06:11 INFO    mpa_ga.ga: gen eval  8/32  F = -1.0000  elapsed = 13409s  ETA = 40226s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval  9/32  F = -1.0000  elapsed = 13409s  ETA = 34267s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+20:06:11 INFO    mpa_ga.ga: gen eval 10/32  F = -1.0000  elapsed = 13409s  ETA = 29499s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+20:06:11 INFO    mpa_ga.ga: gen eval 11/32  F = -1.0000  elapsed = 13409s  ETA = 25599s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 12/32  F = -1.0000  elapsed = 13409s  ETA = 22348s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 13/32  F = -1.0000  elapsed = 13409s  ETA = 19598s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 14/32  F = -1.0000  elapsed = 13409s  ETA = 17240s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 15/32  F = -1.0000  elapsed = 13409s  ETA = 15197s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+20:06:11 INFO    mpa_ga.ga: gen eval 16/32  F = -1.0000  elapsed = 13409s  ETA = 13409s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 17/32  F = -1.0000  elapsed = 13409s  ETA = 11831s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 18/32  F = -1.0000  elapsed = 13409s  ETA = 10429s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 19/32  F = -1.0000  elapsed = 13409s  ETA = 9174s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: min feature width)
+20:06:11 INFO    mpa_ga.ga: gen eval 20/32  F = -1.0000  elapsed = 13409s  ETA = 8045s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 21/32  F = -0.5000  elapsed = 13409s  ETA = 7024s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 22/32  F = -1.0000  elapsed = 13409s  ETA = 6095s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 23/32  F = -0.5000  elapsed = 13409s  ETA = 5247s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 24/32  F = -1.0000  elapsed = 13409s  ETA = 4470s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 25/32  F = -1.0000  elapsed = 13409s  ETA = 3754s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 26/32  F = -1.0000  elapsed = 13409s  ETA = 3094s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 27/32  F = -1.0000  elapsed = 13409s  ETA = 2483s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+20:06:11 INFO    mpa_ga.ga: gen eval 28/32  F = -1.0000  elapsed = 13409s  ETA = 1916s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+20:06:11 INFO    mpa_ga.ga: gen eval 29/32  F = -1.0000  elapsed = 13409s  ETA = 1387s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 30/32  F = -1.0000  elapsed = 13409s  ETA = 894s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 31/32  F = -1.0000  elapsed = 13409s  ETA = 433s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 32/32  F = -1.0000  elapsed = 13409s  ETA = 0s
+20:06:11 INFO    mpa_ga.ga: gen   0  best F = -0.5000  mean F = -0.8906  sims = 7
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  1/30  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  2/30  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  3/30  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval  4/30  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  5/30  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+20:06:11 INFO    mpa_ga.ga: gen eval  6/30  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: min feature width)
+20:06:11 INFO    mpa_ga.ga: gen eval  7/30  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval  8/30  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  9/30  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 10/30  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 11/30  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 12/30  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 13/30  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 14/30  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+20:06:11 INFO    mpa_ga.ga: gen eval 15/30  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: min feature width)
+20:06:11 INFO    mpa_ga.ga: gen eval 16/30  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 17/30  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 18/30  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+20:06:11 INFO    mpa_ga.ga: gen eval 19/30  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 20/30  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 21/30  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 22/30  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 23/30  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 24/30  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 25/30  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+20:06:11 INFO    mpa_ga.ga: gen eval 26/30  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+20:06:11 INFO    mpa_ga.ga: gen eval 27/30  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 28/30  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 29/30  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 30/30  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.ga: gen   1  best F = -0.5000  mean F = -0.7656  sims = 22
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  1/29  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  2/29  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval  3/29  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  4/29  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval  5/29  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  6/29  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  7/29  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: cell gap)
+20:06:11 INFO    mpa_ga.ga: gen eval  8/29  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  9/29  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+20:06:11 INFO    mpa_ga.ga: gen eval 10/29  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 11/29  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 12/29  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 13/29  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 14/29  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 15/29  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 16/29  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 17/29  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 18/29  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+20:06:11 INFO    mpa_ga.ga: gen eval 19/29  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+20:06:11 INFO    mpa_ga.ga: gen eval 20/29  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: cell gap)
+20:06:11 INFO    mpa_ga.ga: gen eval 21/29  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 22/29  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 23/29  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+20:06:11 INFO    mpa_ga.ga: gen eval 24/29  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: cell gap)
+20:06:11 INFO    mpa_ga.ga: gen eval 25/29  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 26/29  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 27/29  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+20:06:11 INFO    mpa_ga.ga: gen eval 28/29  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 29/29  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.ga: gen   2  best F = -0.5000  mean F = -0.7344  sims = 37
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  1/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  2/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  3/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  4/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  5/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  6/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  7/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval  8/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval  9/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 10/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 11/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 12/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 13/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 14/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: cell gap)
+20:06:11 INFO    mpa_ga.ga: gen eval 15/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+20:06:11 INFO    mpa_ga.ga: gen eval 16/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 17/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 18/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 19/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 20/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 21/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: min feature width)
+20:06:11 INFO    mpa_ga.ga: gen eval 22/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 23/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 24/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 25/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 26/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 27/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 28/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:11 INFO    mpa_ga.ga: gen eval 29/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 30/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:11 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:11 INFO    mpa_ga.ga: gen eval 31/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:12 INFO    mpa_ga.ga: gen eval 32/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.ga: gen   3  best F = -0.5000  mean F = -0.6094  sims = 62
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  1/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  2/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  3/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  4/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  5/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  6/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  7/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  8/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  9/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 10/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 11/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 12/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 13/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 14/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 15/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 16/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 17/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 18/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 19/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 20/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+20:06:12 INFO    mpa_ga.ga: gen eval 21/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 22/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 23/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 24/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:12 INFO    mpa_ga.ga: gen eval 25/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 26/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 27/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 28/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 29/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:12 INFO    mpa_ga.ga: gen eval 30/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:12 INFO    mpa_ga.ga: gen eval 31/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:12 INFO    mpa_ga.ga: gen eval 32/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.ga: gen   4  best F = -0.5000  mean F = -0.5781  sims = 89
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  1/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  2/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  3/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  4/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  5/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  6/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  7/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  8/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  9/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 10/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 11/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 12/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 13/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 14/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 15/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 16/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 17/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 18/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.evaluation: eval skip (infeasible: cell gap)
+20:06:12 INFO    mpa_ga.ga: gen eval 19/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+20:06:12 INFO    mpa_ga.ga: gen eval 20/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 21/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 22/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 23/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 24/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.evaluation: eval skip (infeasible: cell gap)
+20:06:12 INFO    mpa_ga.ga: gen eval 25/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 26/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 27/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 28/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+20:06:12 INFO    mpa_ga.ga: gen eval 29/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:12 INFO    mpa_ga.ga: gen eval 30/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+20:06:12 INFO    mpa_ga.ga: gen eval 31/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:12 INFO    mpa_ga.ga: gen eval 32/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.ga: gen   5  best F = -0.5000  mean F = -0.6094  sims = 114
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  1/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  2/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  3/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  4/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  5/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  6/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  7/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  8/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  9/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 10/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 11/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:12 INFO    mpa_ga.ga: gen eval 12/31  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 13/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 14/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 15/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 16/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 17/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 18/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 19/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 20/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 21/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 22/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 23/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 24/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 25/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 26/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 27/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 28/31  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:12 INFO    mpa_ga.ga: gen eval 29/31  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+20:06:12 INFO    mpa_ga.ga: gen eval 30/31  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:12 INFO    mpa_ga.ga: gen eval 31/31  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.ga: gen   6  best F = -0.5000  mean F = -0.5625  sims = 141
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  1/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  2/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  3/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  4/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:12 INFO    mpa_ga.ga: gen eval  5/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  6/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  7/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  8/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  9/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 10/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 11/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 12/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 13/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 14/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 15/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 16/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 17/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 18/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 19/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 20/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 21/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 22/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 23/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 24/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 25/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 26/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 27/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 28/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 29/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:12 INFO    mpa_ga.ga: gen eval 30/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 31/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:12 INFO    mpa_ga.ga: gen eval 32/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.ga: gen   7  best F = -0.5000  mean F = -0.5469  sims = 170
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  1/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  2/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  3/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  4/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  5/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  6/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  7/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  8/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval  9/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 10/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 11/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 12/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 13/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 14/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 15/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 16/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 17/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 18/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 19/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 20/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 21/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 22/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 23/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 24/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 25/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 26/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 27/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 28/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 29/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:12 INFO    mpa_ga.ga: gen eval 30/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:12 INFO    mpa_ga.ga: gen eval 31/32  F = -1.0000  elapsed = 0s  ETA = 0s
+20:06:12 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:12 INFO    mpa_ga.ga: gen eval 32/32  F = -0.5000  elapsed = 0s  ETA = 0s
+20:06:12 INFO    mpa_ga.ga: gen   8  best F = -0.5000  mean F = -0.5312  sims = 200
+20:06:12 INFO    mpa_ga.ga: stop: stagnation (8 generations) | best F = -0.5000 | passed = False
+20:06:12 INFO    mpa_ga.ga:   not met: infeasible or failed
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval  1  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval  2  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval  3  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval  4  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval  5  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval  6  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval  7  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval  8  F = -0.5000
+20:06:14 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+20:06:14 INFO    mpa_ga.refine: refine eval  9  F = -1.0000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 10  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 11  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 12  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 13  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 14  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 15  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 16  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 17  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 18  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 19  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 20  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 21  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 22  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 23  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 24  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 25  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 26  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 27  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 28  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 29  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 30  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 31  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 32  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 33  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 34  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 35  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 36  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 37  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 38  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 39  F = -0.5000
+20:06:14 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+20:06:14 INFO    mpa_ga.refine: refine eval 40  F = -0.5000
+20:06:14 INFO    mpa_ga.refine: refine done: F = -0.5000 (40 evals), passed = False
+20:06:16 INFO    mpa_ga: saved runs\20261216-162229\convergence.png
+20:06:16 INFO    mpa_ga: best genes: {'P': 5400.0, 't_d': 150.0, 't_m': 100.0, 'R_o': 1700.0, 'm_o': 4, 'n1_o': 6.0, 'n2_o': 10.0, 'w_r': 2600.0, 'R_i': 0.0, 'm_i': 0, 'n1_i': 2.0, 'n2_i': 2.0, 'mat': 0}
+20:06:16 ERROR   mph: Error while disconnecting client at session clean-up.
+Traceback (most recent call last):
+  File "C:\Users\CYBORG15\miniconda3\envs\python312\Lib\site-packages\mph\session.py", line 160, in cleanup
+    client.disconnect()
+  File "C:\Users\CYBORG15\miniconda3\envs\python312\Lib\site-packages\mph\client.py", line 449, in disconnect
+    self.java.disconnect()
+    ^^^^^^^^^^^^^^^^^^^^
+jpype._core.JVMNotRunning: Java Virtual Machine is not running

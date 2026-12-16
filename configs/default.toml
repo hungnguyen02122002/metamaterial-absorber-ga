@@ -61,7 +61,7 @@ Q_ref = [20.0]
 win_rel = 0.08
 # Trọng số phạt hấp thụ ngoài dải alpha trong F = sqrt(f1*f2) - alpha * mean(A_off).
 # Ảnh hưởng: tăng alpha ép nền ngoài dải càng sát 0 (lọc phổ sạch hơn), nhưng có thể làm khó tăng A tại 2 đỉnh.
-alpha_off = 0.5
+alpha_off = 0.6
 # Bước nhảy lấy mẫu thưa lưới bước sóng: 1 = đủ toàn bộ lưới; >1 (vd 50) = chỉ lấy vài điểm để test nhanh.
 # Ảnh hưởng: tăng giúp chạy nhanh gấp nhiều lần nhưng mất độ chính xác đo FWHM/Q; chạy thật BẮT BUỘC để 1.
 grid_stride = 1

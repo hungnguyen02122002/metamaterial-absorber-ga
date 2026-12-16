@@ -1,0 +1,161 @@
+23:23:08 INFO    mpa_ga: run directory: runs\20261208-232308
+23:23:08 INFO    mph: Starting local Comsol session.
+23:23:10 INFO    mph: Starting external server process.
+23:23:10 INFO    mph: Server restricted to 10 processor cores.
+23:23:54 INFO    mph: Server listening on port 57553.
+23:23:54 INFO    mph: Starting Java virtual machine.
+23:23:55 INFO    mph: Java virtual machine has started.
+23:23:55 INFO    mph: Connecting to server "localhost" at port 57553.
+23:23:56 INFO    mph: Loading model "absorber_template_geom.mph".
+23:24:03 INFO    mph: Finished loading model.
+23:24:04 INFO    mpa_ga.evaluators.comsol: COMSOL 6.2 loaded templates\absorber_template_geom.mph (phys=ewfd, pars={'P': 'L1', 't_m': 'H6'}, unit=m, corner=True, AQ=1-abs(ewfd.S11)^2)
+23:24:04 INFO    mpa_ga.evaluators.comsol: COMSOL: build() + mesh() (P=5400.0 nm, 116 freqs)...
+23:24:04 INFO    mph: Running geometry sequence "Geometry 1".
+23:24:05 INFO    mph: Finished geometry sequence.
+23:24:05 INFO    mph: Running mesh sequence "Mesh 1".
+23:24:11 INFO    mph: Finished mesh sequence.
+23:24:11 INFO    mph: Running study "Study 1".
+00:46:52 INFO    mph: Finished solving study.
+00:46:52 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+00:46:53 INFO    mph: Finished global evaluation.
+00:46:53 INFO    mph: Evaluating "1-abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+00:46:54 INFO    mph: Finished global evaluation.
+00:46:54 INFO    mph: Evaluating "abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+00:46:54 INFO    mph: Finished global evaluation.
+00:46:54 INFO    mpa_ga.evaluators.comsol: COMSOL: solved 8/116 freqs (7%) in 4963.8s
+00:46:54 INFO    mph: Running study "Study 1".
+02:10:19 INFO    mph: Finished solving study.
+02:10:19 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+02:10:20 INFO    mph: Finished global evaluation.
+02:10:20 INFO    mph: Evaluating "1-abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+02:10:21 INFO    mph: Finished global evaluation.
+02:10:21 INFO    mph: Evaluating "abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+02:10:22 INFO    mph: Finished global evaluation.
+02:10:22 INFO    mpa_ga.evaluators.comsol: COMSOL: solved 16/116 freqs (14%) in 5007.2s
+02:10:22 INFO    mph: Running study "Study 1".
+03:34:03 INFO    mph: Finished solving study.
+03:34:03 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+03:34:04 INFO    mph: Finished global evaluation.
+03:34:04 INFO    mph: Evaluating "1-abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+03:34:04 INFO    mph: Finished global evaluation.
+03:34:04 INFO    mph: Evaluating "abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+03:34:05 INFO    mph: Finished global evaluation.
+03:34:05 INFO    mpa_ga.evaluators.comsol: COMSOL: solved 24/116 freqs (21%) in 5023.2s
+03:34:05 INFO    mph: Running study "Study 1".
+04:57:33 INFO    mph: Finished solving study.
+04:57:33 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+04:57:34 INFO    mph: Finished global evaluation.
+04:57:34 INFO    mph: Evaluating "1-abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+04:57:34 INFO    mph: Finished global evaluation.
+04:57:34 INFO    mph: Evaluating "abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+04:57:35 INFO    mph: Finished global evaluation.
+04:57:35 INFO    mpa_ga.evaluators.comsol: COMSOL: solved 32/116 freqs (28%) in 5010.1s
+04:57:35 INFO    mph: Running study "Study 1".
+06:18:16 INFO    mph: Finished solving study.
+06:18:16 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+06:18:17 INFO    mph: Finished global evaluation.
+06:18:17 INFO    mph: Evaluating "1-abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+06:18:18 INFO    mph: Finished global evaluation.
+06:18:18 INFO    mph: Evaluating "abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+06:18:19 INFO    mph: Finished global evaluation.
+06:18:19 INFO    mpa_ga.evaluators.comsol: COMSOL: solved 40/116 freqs (34%) in 4843.6s
+06:18:19 INFO    mph: Running study "Study 1".
+07:39:23 INFO    mph: Finished solving study.
+07:39:24 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+07:39:25 INFO    mph: Finished global evaluation.
+07:39:25 INFO    mph: Evaluating "1-abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+07:39:25 INFO    mph: Finished global evaluation.
+07:39:25 INFO    mph: Evaluating "abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+07:39:26 INFO    mph: Finished global evaluation.
+07:39:26 INFO    mpa_ga.evaluators.comsol: COMSOL: solved 48/116 freqs (41%) in 4867.1s
+07:39:26 INFO    mph: Running study "Study 1".
+08:59:01 INFO    mph: Finished solving study.
+08:59:01 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+08:59:02 INFO    mph: Finished global evaluation.
+08:59:02 INFO    mph: Evaluating "1-abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+08:59:02 INFO    mph: Finished global evaluation.
+08:59:02 INFO    mph: Evaluating "abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+08:59:03 INFO    mph: Finished global evaluation.
+08:59:03 INFO    mpa_ga.evaluators.comsol: COMSOL: solved 56/116 freqs (48%) in 4777.1s
+08:59:03 INFO    mph: Running study "Study 1".
+10:19:38 INFO    mph: Finished solving study.
+10:19:38 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+10:19:39 INFO    mph: Finished global evaluation.
+10:19:39 INFO    mph: Evaluating "1-abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+10:19:40 INFO    mph: Finished global evaluation.
+10:19:40 INFO    mph: Evaluating "abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+10:19:40 INFO    mph: Finished global evaluation.
+10:19:40 INFO    mpa_ga.evaluators.comsol: COMSOL: solved 64/116 freqs (55%) in 4837.6s
+10:19:40 INFO    mph: Running study "Study 1".
+11:42:32 INFO    mph: Finished solving study.
+11:42:32 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+11:42:33 INFO    mph: Finished global evaluation.
+11:42:33 INFO    mph: Evaluating "1-abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+11:42:33 INFO    mph: Finished global evaluation.
+11:42:33 INFO    mph: Evaluating "abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+11:42:34 INFO    mph: Finished global evaluation.
+11:42:34 INFO    mpa_ga.evaluators.comsol: COMSOL: solved 72/116 freqs (62%) in 4973.7s
+11:42:34 INFO    mph: Running study "Study 1".
+13:08:38 INFO    mph: Finished solving study.
+13:08:38 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+13:08:39 INFO    mph: Finished global evaluation.
+13:08:39 INFO    mph: Evaluating "1-abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+13:08:39 INFO    mph: Finished global evaluation.
+13:08:39 INFO    mph: Evaluating "abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+13:08:40 INFO    mph: Finished global evaluation.
+13:08:40 INFO    mpa_ga.evaluators.comsol: COMSOL: solved 80/116 freqs (69%) in 5166.0s
+13:08:40 INFO    mph: Running study "Study 1".
+14:37:30 INFO    mph: Finished solving study.
+14:37:30 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+14:37:31 INFO    mph: Finished global evaluation.
+14:37:31 INFO    mph: Evaluating "1-abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+14:37:32 INFO    mph: Finished global evaluation.
+14:37:32 INFO    mph: Evaluating "abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+14:37:32 INFO    mph: Finished global evaluation.
+14:37:32 INFO    mpa_ga.evaluators.comsol: COMSOL: solved 88/116 freqs (76%) in 5332.3s
+14:37:32 INFO    mph: Running study "Study 1".
+15:59:30 INFO    mph: Finished solving study.
+15:59:31 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+15:59:32 INFO    mph: Finished global evaluation.
+15:59:32 INFO    mph: Evaluating "1-abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+15:59:32 INFO    mph: Finished global evaluation.
+15:59:32 INFO    mph: Evaluating "abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+15:59:33 INFO    mph: Finished global evaluation.
+15:59:33 INFO    mpa_ga.evaluators.comsol: COMSOL: solved 96/116 freqs (83%) in 4920.6s
+15:59:33 INFO    mph: Running study "Study 1".
+17:20:40 INFO    mph: Finished solving study.
+17:20:40 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+17:20:41 INFO    mph: Finished global evaluation.
+17:20:41 INFO    mph: Evaluating "1-abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+17:20:42 INFO    mph: Finished global evaluation.
+17:20:42 INFO    mph: Evaluating "abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+17:20:42 INFO    mph: Finished global evaluation.
+17:20:42 INFO    mpa_ga.evaluators.comsol: COMSOL: solved 104/116 freqs (90%) in 4869.4s
+17:20:42 INFO    mph: Running study "Study 1".
+18:44:39 INFO    mph: Finished solving study.
+18:44:39 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+18:44:40 INFO    mph: Finished global evaluation.
+18:44:40 INFO    mph: Evaluating "1-abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+18:44:40 INFO    mph: Finished global evaluation.
+18:44:40 INFO    mph: Evaluating "abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+18:44:41 INFO    mph: Finished global evaluation.
+18:44:41 INFO    mpa_ga.evaluators.comsol: COMSOL: solved 112/116 freqs (97%) in 5038.5s
+18:44:41 INFO    mph: Running study "Study 1".
+19:27:53 INFO    mph: Finished solving study.
+19:27:53 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+19:27:54 INFO    mph: Finished global evaluation.
+19:27:54 INFO    mph: Evaluating "1-abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+19:27:54 INFO    mph: Finished global evaluation.
+19:27:54 INFO    mph: Evaluating "abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+19:27:55 INFO    mph: Finished global evaluation.
+19:27:55 INFO    mpa_ga.evaluators.comsol: COMSOL: solved 116/116 freqs (100%) in 2594.0s
+19:27:55 INFO    mph: Clearing stored plot data.
+19:27:55 INFO    mph: Finished clearing plots.
+19:27:55 INFO    mph: Clearing solution data.
+19:27:55 INFO    mph: Finished clearing solutions.
+19:27:55 INFO    mph: Clearing mesh data.
+19:27:55 INFO    mph: Finished clearing meshes.
+19:27:55 INFO    mpa_ga.evaluation: eval done  F = 0.0832  A_off = 0.036  (72231.5s)
+19:27:55 INFO    mph: Saving model as "6af3f06c26784487b665f8fedc43d69a.mph".
+19:27:58 INFO    mph: Finished saving model.
+19:27:59 INFO    mph: Exiting the Java virtual machine.

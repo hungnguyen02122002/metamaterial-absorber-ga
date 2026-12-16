@@ -1,0 +1,17 @@
+15:51:07 INFO    mpa_ga: run directory: runs\20261213-155107
+15:51:08 INFO    mph: Starting local Comsol session.
+15:51:09 INFO    mph: Starting external server process.
+15:51:09 INFO    mph: Server restricted to 10 processor cores.
+15:52:17 INFO    mph: Server listening on port 55264.
+15:52:17 INFO    mph: Starting Java virtual machine.
+15:52:19 INFO    mph: Java virtual machine has started.
+15:52:20 INFO    mph: Connecting to server "localhost" at port 55264.
+15:52:21 INFO    mph: Loading model "absorber_template_geom.mph".
+15:52:27 INFO    mph: Finished loading model.
+15:52:27 INFO    mpa_ga.evaluators.comsol: COMSOL 6.2 loaded templates\absorber_template_geom.mph (phys=ewfd, pars={'P': 'L1', 't_m': 'H6'}, unit=m, corner=True, AQ=1-abs(ewfd.S11)^2)
+15:52:27 INFO    mpa_ga.evaluators.comsol: COMSOL: build() + mesh() (P=5400.0 nm, 75 freqs)...
+15:52:27 INFO    mph: Running geometry sequence "Geometry 1".
+15:52:28 INFO    mph: Finished geometry sequence.
+15:52:28 INFO    mph: Running mesh sequence "Mesh 1".
+15:52:31 INFO    mph: Finished mesh sequence.
+15:52:31 INFO    mph: Running study "Study 1".

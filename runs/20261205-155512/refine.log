@@ -1,0 +1,113 @@
+15:33:34 INFO    mpa_ga.cache: loaded 97 cached evaluations from runs\20261205-155512\eval_cache.jsonl
+15:33:34 WARNING mpa_ga.cache: skipped 190 failed (F=-0.5) cached line(s) in runs\20261205-155512\eval_cache.jsonl
+15:33:34 INFO    mph: Starting local Comsol session.
+15:33:37 INFO    mph: Starting external server process.
+15:33:37 INFO    mph: Server restricted to 10 processor cores.
+15:34:42 INFO    mph: Server listening on port 58966.
+15:34:42 INFO    mph: Starting Java virtual machine.
+15:34:43 INFO    mph: Java virtual machine has started.
+15:34:44 INFO    mph: Connecting to server "localhost" at port 58966.
+15:34:45 INFO    mph: Loading model "absorber_template_geom.mph".
+15:34:55 INFO    mph: Finished loading model.
+15:34:55 INFO    mpa_ga.evaluators.comsol: COMSOL 6.2 loaded templates\absorber_template_geom.mph (phys=ewfd, pars={'P': 'L1', 't_m': 'H6'}, unit=m, corner=True, AQ=1-abs(ewfd.S11)^2)
+15:34:55 INFO    mpa_ga.evaluators.comsol: COMSOL: build() + mesh() (P=2000.0 nm, 41 freqs)...
+15:34:55 INFO    mph: Running geometry sequence "Geometry 1".
+15:34:57 INFO    mph: Finished geometry sequence.
+15:34:57 INFO    mph: Running mesh sequence "Mesh 1".
+15:34:59 INFO    mph: Finished mesh sequence.
+15:34:59 INFO    mph: Running study "Study 1".
+16:06:26 INFO    mph: Clearing stored plot data.
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Exception:
+	java.lang.IllegalStateException: Internal error. Interrupted while waiting for reply.
+	(rethrown as com.comsol.util.exceptions.FlException)
+Messages:
+	Internal error. Interrupted while 
+16:06:26 INFO    mpa_ga.refine: refine eval  1  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval  2  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval  3  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval  4  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval  5  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval  6  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval  7  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval  8  F = -0.5000
+16:06:26 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil without hole)
+16:06:26 INFO    mpa_ga.refine: refine eval  9  F = -1.0000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 10  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 11  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 12  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 13  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 14  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 15  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 16  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 17  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 18  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 19  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 20  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 21  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 22  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 23  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 24  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 25  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 26  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 27  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 28  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 29  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 30  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 31  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 32  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 33  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 34  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 35  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 36  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 37  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 38  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 39  F = -0.5000
+16:06:26 WARNING mpa_ga.evaluation: eval failed: Java Virtual Machine is not running
+16:06:26 INFO    mpa_ga.refine: refine eval 40  F = -0.5000
+16:06:26 INFO    mpa_ga.refine: refine done: F = -0.5000 (40 evals), passed = False
+16:06:26 INFO    mpa_ga: saved runs\20261205-155512\refine_best.json
+16:06:26 ERROR   mph: Error while disconnecting client at session clean-up.
+Traceback (most recent call last):
+  File "C:\Users\CYBORG15\miniconda3\envs\python312\Lib\site-packages\mph\session.py", line 160, in cleanup
+    client.disconnect()
+  File "C:\Users\CYBORG15\miniconda3\envs\python312\Lib\site-packages\mph\client.py", line 449, in disconnect
+    self.java.disconnect()
+    ^^^^^^^^^^^^^^^^^^^^
+jpype._core.JVMNotRunning: Java Virtual Machine is not running

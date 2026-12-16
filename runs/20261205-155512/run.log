@@ -1443,3 +1443,40 @@ Traceback (most recent call last):
     self.java.disconnect()
 java.lang.java.lang.IllegalStateException: java.lang.IllegalStateException: Tried to disconnect while not connected.
 21:25:14 INFO    mph: Exiting the Java virtual machine.
+19:28:28 INFO    mpa_ga: resuming run directory: runs\20261205-155512
+19:28:28 INFO    mpa_ga.cache: loaded 96 cached evaluations from runs\20261205-155512\eval_cache.jsonl
+19:28:28 WARNING mpa_ga.cache: skipped 190 failed (F=-0.5) cached line(s) in runs\20261205-155512\eval_cache.jsonl
+19:28:28 INFO    mph: Starting local Comsol session.
+19:28:30 INFO    mph: Starting external server process.
+19:28:30 INFO    mph: Server restricted to 10 processor cores.
+19:29:19 INFO    mph: Server listening on port 63874.
+19:29:19 INFO    mph: Starting Java virtual machine.
+19:29:21 INFO    mph: Java virtual machine has started.
+19:29:21 INFO    mph: Connecting to server "localhost" at port 63874.
+19:29:22 INFO    mph: Loading model "absorber_template_geom.mph".
+19:29:28 INFO    mph: Finished loading model.
+19:29:28 INFO    mpa_ga.evaluators.comsol: COMSOL 6.2 loaded templates\absorber_template_geom.mph (phys=ewfd, pars={'P': 'L1', 't_m': 'H6'}, unit=m, corner=True, AQ=1-abs(ewfd.S11)^2)
+19:29:28 INFO    mpa_ga.evaluators.comsol: COMSOL: build() + mesh() (P=5400.0 nm, 41 freqs)...
+19:29:28 INFO    mph: Running geometry sequence "Geometry 1".
+19:29:29 INFO    mph: Finished geometry sequence.
+19:29:29 INFO    mph: Running mesh sequence "Mesh 1".
+19:29:32 INFO    mph: Finished mesh sequence.
+19:29:32 INFO    mph: Running study "Study 1".
+03:59:48 INFO    mph: Finished solving study.
+03:59:48 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+03:59:51 INFO    mph: Finished global evaluation.
+03:59:51 INFO    mph: Evaluating "1-abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+03:59:53 INFO    mph: Finished global evaluation.
+03:59:53 INFO    mph: Evaluating "abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+03:59:55 INFO    mph: Finished global evaluation.
+03:59:55 INFO    mpa_ga.evaluators.comsol: COMSOL: solved 41/41 freqs (100%) in 30623.1s
+03:59:55 INFO    mph: Clearing stored plot data.
+03:59:55 INFO    mph: Finished clearing plots.
+03:59:55 INFO    mph: Clearing solution data.
+03:59:56 INFO    mph: Finished clearing solutions.
+03:59:56 INFO    mph: Clearing mesh data.
+03:59:56 INFO    mph: Finished clearing meshes.
+03:59:56 INFO    mpa_ga.evaluation: eval done  F = -0.0807  A_off = 0.180  (30627.8s)
+03:59:56 INFO    mph: Saving model as "2ff7f41c9c104d75ada8554e4a495c4a.mph".
+03:59:59 INFO    mph: Finished saving model.
+04:00:00 INFO    mph: Exiting the Java virtual machine.

@@ -1,0 +1,35 @@
+07:40:27 INFO    mpa_ga: run directory: runs\20261215-074027
+07:40:27 INFO    mph: Starting local Comsol session.
+07:40:29 INFO    mph: Starting external server process.
+07:40:29 INFO    mph: Server restricted to 10 processor cores.
+07:41:31 INFO    mph: Server listening on port 52742.
+07:41:31 INFO    mph: Starting Java virtual machine.
+07:41:33 INFO    mph: Java virtual machine has started.
+07:41:33 INFO    mph: Connecting to server "localhost" at port 52742.
+07:41:34 INFO    mph: Loading model "absorber_template_geom.mph".
+07:41:40 INFO    mph: Finished loading model.
+07:41:41 INFO    mpa_ga.evaluators.comsol: COMSOL 6.2 loaded templates\absorber_template_geom.mph (phys=ewfd, pars={'P': 'L1', 't_m': 'H6'}, unit=m, corner=True, AQ=1-abs(ewfd.S11)^2)
+07:41:41 INFO    mpa_ga.evaluators.comsol: COMSOL: build() + mesh() (P=5400.0 nm, 75 freqs)...
+07:41:41 INFO    mph: Running geometry sequence "Geometry 1".
+07:41:42 INFO    mph: Finished geometry sequence.
+07:41:42 INFO    mph: Running mesh sequence "Mesh 1".
+07:41:45 INFO    mph: Finished mesh sequence.
+07:41:45 INFO    mph: Running study "Study 1".
+23:06:44 INFO    mph: Finished solving study.
+23:06:44 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+23:06:50 INFO    mph: Finished global evaluation.
+23:06:50 INFO    mph: Evaluating "1-abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+23:06:54 INFO    mph: Finished global evaluation.
+23:06:54 INFO    mph: Evaluating "abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+23:06:58 INFO    mph: Finished global evaluation.
+23:06:58 INFO    mpa_ga.evaluators.comsol: COMSOL: solved 75/75 freqs (100%) in 55512.8s
+23:06:58 INFO    mph: Clearing stored plot data.
+23:06:58 INFO    mph: Finished clearing plots.
+23:06:58 INFO    mph: Clearing solution data.
+23:06:58 INFO    mph: Finished clearing solutions.
+23:06:58 INFO    mph: Clearing mesh data.
+23:06:58 INFO    mph: Finished clearing meshes.
+23:06:58 INFO    mpa_ga.evaluation: eval done  F = -0.0049  A_off = 0.179  (55517.7s)
+23:06:58 INFO    mph: Saving model as "b83a5a30fa92459697bc66725a879a3b.mph".
+23:07:01 INFO    mph: Finished saving model.
+23:07:03 INFO    mph: Exiting the Java virtual machine.

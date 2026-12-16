@@ -1,0 +1,99 @@
+16:09:40 INFO    mpa_ga: run directory: runs\20261216-160940-mock
+16:09:42 INFO    mpa_ga.ga: gen eval  1/12  F = 0.0619  elapsed = 2s  ETA = 25s
+16:09:43 INFO    mpa_ga.ga: gen eval  2/12  F = 0.1060  elapsed = 3s  ETA = 14s
+16:09:43 INFO    mpa_ga.ga: gen eval  3/12  F = -0.0857  elapsed = 3s  ETA = 9s
+16:09:43 INFO    mpa_ga.ga: gen eval  4/12  F = -0.0119  elapsed = 3s  ETA = 7s
+16:09:44 INFO    mpa_ga.ga: gen eval  5/12  F = 0.4620  elapsed = 4s  ETA = 6s
+16:09:44 INFO    mpa_ga.ga: gen eval  6/12  F = -1.0000  elapsed = 4s  ETA = 4s
+16:09:44 INFO    mpa_ga.ga: gen eval  7/12  F = -1.0000  elapsed = 4s  ETA = 3s
+16:09:44 INFO    mpa_ga.ga: gen eval  8/12  F = -1.0000  elapsed = 4s  ETA = 2s
+16:09:44 INFO    mpa_ga.ga: gen eval  9/12  F = -1.0000  elapsed = 4s  ETA = 1s
+16:09:44 INFO    mpa_ga.ga: gen eval 10/12  F = -0.0468  elapsed = 4s  ETA = 1s
+16:09:44 INFO    mpa_ga.ga: gen eval 11/12  F = -1.0000  elapsed = 4s  ETA = 0s
+16:09:44 INFO    mpa_ga.ga: gen eval 12/12  F = -1.0000  elapsed = 4s  ETA = 0s
+16:09:44 INFO    mpa_ga.ga: gen   0  best F = 0.4620  mean F = -0.4595  sims = 6
+16:09:44 INFO    mpa_ga.ga: gen eval  1/8  F = -1.0000  elapsed = 0s  ETA = 0s
+16:09:45 INFO    mpa_ga.ga: gen eval  2/8  F = -0.0353  elapsed = 0s  ETA = 1s
+16:09:45 INFO    mpa_ga.ga: gen eval  3/8  F = -0.0497  elapsed = 1s  ETA = 1s
+16:09:45 INFO    mpa_ga.ga: gen eval  4/8  F = -1.0000  elapsed = 1s  ETA = 1s
+16:09:45 INFO    mpa_ga.ga: gen eval  5/8  F = -1.0000  elapsed = 1s  ETA = 0s
+16:09:45 INFO    mpa_ga.ga: gen eval  6/8  F = -1.0000  elapsed = 1s  ETA = 0s
+16:09:45 INFO    mpa_ga.ga: gen eval  7/8  F = -1.0000  elapsed = 1s  ETA = 0s
+16:09:45 INFO    mpa_ga.ga: gen eval  8/8  F = -1.0000  elapsed = 1s  ETA = 0s
+16:09:45 INFO    mpa_ga.ga: gen   1  best F = 0.4620  mean F = -0.3827  sims = 8
+16:09:45 INFO    mpa_ga.ga: gen eval  1/9  F = -0.0353  elapsed = 0s  ETA = 3s
+16:09:46 INFO    mpa_ga.ga: gen eval  2/9  F = -0.0353  elapsed = 1s  ETA = 2s
+16:09:46 INFO    mpa_ga.ga: gen eval  3/9  F = -1.0000  elapsed = 1s  ETA = 1s
+16:09:46 INFO    mpa_ga.ga: gen eval  4/9  F = -0.0586  elapsed = 1s  ETA = 1s
+16:09:46 INFO    mpa_ga.ga: gen eval  5/9  F = 0.0411  elapsed = 1s  ETA = 1s
+16:09:46 INFO    mpa_ga.ga: gen eval  6/9  F = -0.0847  elapsed = 2s  ETA = 1s
+16:09:46 INFO    mpa_ga.ga: gen eval  7/9  F = -1.0000  elapsed = 2s  ETA = 0s
+16:09:46 INFO    mpa_ga.ga: gen eval  8/9  F = -1.0000  elapsed = 2s  ETA = 0s
+16:09:46 INFO    mpa_ga.ga: gen eval  9/9  F = -1.0000  elapsed = 2s  ETA = 0s
+16:09:46 INFO    mpa_ga.ga: gen   2  best F = 0.4620  mean F = -0.2322  sims = 13
+16:09:47 INFO    mpa_ga.ga: gen eval  1/9  F = -0.0732  elapsed = 0s  ETA = 2s
+16:09:47 INFO    mpa_ga.ga: gen eval  2/9  F = -0.0461  elapsed = 1s  ETA = 2s
+16:09:47 INFO    mpa_ga.ga: gen eval  3/9  F = -1.0000  elapsed = 1s  ETA = 1s
+16:09:47 INFO    mpa_ga.ga: gen eval  4/9  F = -1.0000  elapsed = 1s  ETA = 1s
+16:09:47 INFO    mpa_ga.ga: gen eval  5/9  F = 0.0341  elapsed = 1s  ETA = 1s
+16:09:47 INFO    mpa_ga.ga: gen eval  6/9  F = -1.0000  elapsed = 1s  ETA = 0s
+16:09:47 INFO    mpa_ga.ga: gen eval  7/9  F = -1.0000  elapsed = 1s  ETA = 0s
+16:09:48 INFO    mpa_ga.ga: gen eval  8/9  F = -0.0877  elapsed = 1s  ETA = 0s
+16:09:48 INFO    mpa_ga.ga: gen eval  9/9  F = -1.0000  elapsed = 1s  ETA = 0s
+16:09:48 INFO    mpa_ga.ga: gen   3  best F = 0.4620  mean F = -0.3156  sims = 17
+16:09:48 INFO    mpa_ga.ga: gen eval  1/9  F = 0.0335  elapsed = 0s  ETA = 2s
+16:09:49 INFO    mpa_ga.ga: gen eval  2/9  F = 0.4636  elapsed = 1s  ETA = 3s
+16:09:49 INFO    mpa_ga.ga: gen eval  3/9  F = 0.4620  elapsed = 1s  ETA = 2s
+16:09:49 INFO    mpa_ga.ga: gen eval  4/9  F = 0.4620  elapsed = 1s  ETA = 2s
+16:09:50 INFO    mpa_ga.ga: gen eval  5/9  F = 0.0534  elapsed = 2s  ETA = 1s
+16:09:50 INFO    mpa_ga.ga: gen eval  6/9  F = 0.1268  elapsed = 2s  ETA = 1s
+16:09:50 INFO    mpa_ga.ga: gen eval  7/9  F = -0.0904  elapsed = 2s  ETA = 1s
+16:09:50 INFO    mpa_ga.ga: gen eval  8/9  F = 0.4471  elapsed = 3s  ETA = 0s
+16:09:51 INFO    mpa_ga.ga: gen eval  9/9  F = -0.0362  elapsed = 3s  ETA = 0s
+16:09:51 INFO    mpa_ga.ga: gen   4  best F = 0.4636  mean F = 0.2756  sims = 26
+16:09:51 INFO    mpa_ga.ga: stop: max generations | best F = 0.4636 | passed = False
+16:09:51 INFO    mpa_ga.ga:   not met: A(lambda1)=0.812 < 0.9
+16:09:52 INFO    mpa_ga.evaluation: eval done  F = 0.4636  A_off = 0.012  (0.0s)
+16:09:52 INFO    mpa_ga.refine: refine eval  1  F = 0.4636
+16:09:52 INFO    mpa_ga.evaluation: eval done  F = 0.3147  A_off = 0.013  (0.0s)
+16:09:52 INFO    mpa_ga.refine: refine eval  2  F = 0.3147
+16:09:52 INFO    mpa_ga.evaluation: eval done  F = 0.4636  A_off = 0.012  (0.0s)
+16:09:52 INFO    mpa_ga.refine: refine eval  3  F = 0.4636
+16:09:53 INFO    mpa_ga.evaluation: eval done  F = 0.0249  A_off = 0.022  (0.0s)
+16:09:53 INFO    mpa_ga.refine: refine eval  4  F = 0.0249
+16:09:53 INFO    mpa_ga.evaluation: eval done  F = 0.4565  A_off = 0.012  (0.0s)
+16:09:53 INFO    mpa_ga.refine: refine eval  5  F = 0.4565
+16:09:53 INFO    mpa_ga.evaluation: eval done  F = 0.2250  A_off = 0.014  (0.0s)
+16:09:53 INFO    mpa_ga.refine: refine eval  6  F = 0.2250
+16:09:54 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+16:09:54 INFO    mpa_ga.refine: refine eval  7  F = -1.0000
+16:09:54 INFO    mpa_ga.evaluation: eval done  F = 0.4636  A_off = 0.012  (0.0s)
+16:09:54 INFO    mpa_ga.refine: refine eval  8  F = 0.4636
+16:09:54 INFO    mpa_ga.evaluation: eval done  F = 0.4636  A_off = 0.012  (0.0s)
+16:09:54 INFO    mpa_ga.refine: refine eval  9  F = 0.4636
+16:09:54 INFO    mpa_ga.evaluation: eval done  F = 0.4636  A_off = 0.012  (0.0s)
+16:09:54 INFO    mpa_ga.refine: refine eval 10  F = 0.4636
+16:09:55 INFO    mpa_ga.evaluation: eval done  F = 0.3651  A_off = 0.013  (0.0s)
+16:09:55 INFO    mpa_ga.refine: refine eval 11  F = 0.3651
+16:09:55 INFO    mpa_ga.evaluation: eval done  F = 0.0235  A_off = 0.011  (0.0s)
+16:09:55 INFO    mpa_ga.refine: refine eval 12  F = 0.0235
+16:09:55 INFO    mpa_ga.evaluation: eval done  F = 0.1799  A_off = 0.015  (0.0s)
+16:09:55 INFO    mpa_ga.refine: refine eval 13  F = 0.1799
+16:09:56 INFO    mpa_ga.evaluation: eval done  F = 0.2077  A_off = 0.011  (0.0s)
+16:09:56 INFO    mpa_ga.refine: refine eval 14  F = 0.2077
+16:09:56 INFO    mpa_ga.evaluation: eval done  F = 0.3845  A_off = 0.011  (0.0s)
+16:09:56 INFO    mpa_ga.refine: refine eval 15  F = 0.3845
+16:09:56 INFO    mpa_ga.evaluation: eval done  F = 0.2353  A_off = 0.011  (0.0s)
+16:09:56 INFO    mpa_ga.refine: refine eval 16  F = 0.2353
+16:09:57 INFO    mpa_ga.evaluation: eval done  F = 0.3042  A_off = 0.011  (0.0s)
+16:09:57 INFO    mpa_ga.refine: refine eval 17  F = 0.3042
+16:09:57 INFO    mpa_ga.evaluation: eval done  F = 0.3674  A_off = 0.013  (0.0s)
+16:09:57 INFO    mpa_ga.refine: refine eval 18  F = 0.3674
+16:09:57 INFO    mpa_ga.evaluation: eval done  F = 0.1138  A_off = 0.012  (0.0s)
+16:09:57 INFO    mpa_ga.refine: refine eval 19  F = 0.1138
+16:09:58 INFO    mpa_ga.evaluation: eval done  F = 0.4112  A_off = 0.012  (0.0s)
+16:09:58 INFO    mpa_ga.refine: refine eval 20  F = 0.4112
+16:09:58 INFO    mpa_ga.evaluation: eval skip (infeasible: pistil gap)
+16:09:58 INFO    mpa_ga.refine: refine eval 21  F = -1.0000
+16:09:58 INFO    mpa_ga.evaluation: eval done  F = 0.4237  A_off = 0.013  (0.0s)
+16:09:58 INFO    mpa_ga.refine: refine eval 22  F = 0.4237

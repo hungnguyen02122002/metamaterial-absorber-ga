@@ -1,0 +1,75 @@
+{
+  "genes": {
+    "P": 5400.0,
+    "t_d": 150.0,
+    "t_m": 100.0,
+    "R_o": 1700.0,
+    "m_o": 4,
+    "n1_o": 6.0,
+    "n2_o": 10.0,
+    "w_r": 2600.0,
+    "R_i": 0.0,
+    "m_i": 0,
+    "n1_i": 2.0,
+    "n2_i": 2.0,
+    "mat": 0
+  },
+  "x": [
+    5400.0,
+    150.0,
+    100.0,
+    1700.0,
+    1.0,
+    6.0,
+    10.0,
+    2600.0,
+    0.0,
+    0.0,
+    2.0,
+    2.0,
+    0.0
+  ],
+  "result": {
+    "F": -0.5,
+    "ok": false,
+    "info": {
+      "gap_cell": 2910.413151155388,
+      "open_ratio": 0.999934821687571,
+      "fill": 0.18377595953591377,
+      "error": "Exception:\r\n\tjava.lang.IllegalStateException: Internal error. Interrupted while waiting for reply.\n\t(rethrown as com.comsol.util.exceptions.FlException)\r\nMessages:\r\n\tInternal error. Interrupted while "
+    }
+  },
+  "thresholds": {
+    "passed": false,
+    "failed": [
+      "infeasible or failed"
+    ]
+  },
+  "history": {
+    "best": [
+      -0.5,
+      -0.5,
+      -0.5,
+      -0.5,
+      -0.5,
+      -0.5,
+      -0.5,
+      -0.5,
+      -0.5
+    ],
+    "mean": [
+      -0.890625,
+      -0.765625,
+      -0.734375,
+      -0.609375,
+      -0.578125,
+      -0.609375,
+      -0.5625,
+      -0.546875,
+      -0.53125
+    ]
+  },
+  "stop_reason": "stagnation (8 generations)",
+  "n_simulations": 200,
+  "elapsed_s": 13422.41139340002
+}
