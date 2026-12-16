@@ -18,7 +18,7 @@ from typing import Any
 @dataclass
 class RunConfig:
     # Đường dẫn tới file mẫu COMSOL (.mph) đã hoàn thiện vật lý/lưới/study
-    template: str = "templates/absorber_template_geom.mph"
+    template: str = "templates/absorber_template.mph"
     # Số tiến trình COMSOL chạy song song (giới hạn bởi bản quyền COMSOL)
     workers: int = 1
     # Số nhân CPU cấp cho mỗi phiên COMSOL
