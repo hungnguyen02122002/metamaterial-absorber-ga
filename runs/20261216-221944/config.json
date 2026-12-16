@@ -1,10 +1,10 @@
 {
   "run": {
-    "template": "templates/absorber_template_geom.mph",
-    "workers": 2,
-    "cores": 1,
-    "mock": true,
-    "seed": 1,
+    "template": "templates/absorber_template.mph",
+    "workers": 1,
+    "cores": 10,
+    "mock": false,
+    "seed": 42,
     "out_dir": "runs",
     "freq_batch": 0,
     "save_plots": "all",
@@ -24,7 +24,7 @@
       20.0
     ],
     "win_rel": 0.08,
-    "alpha_off": 0.5,
+    "alpha_off": 0.6,
     "grid_stride": 1,
     "lam_min": 6.0,
     "lam_max": 14.0,
@@ -164,8 +164,8 @@
     "R_i_min": 50.0
   },
   "ga": {
-    "pop": 12,
-    "gens": 5,
+    "pop": 32,
+    "gens": 30,
     "n_elite": 2,
     "p_cx": 0.9,
     "eta_cx": 15.0,
