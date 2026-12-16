@@ -486,3 +486,73 @@ def test_cli_run_refine_preserves_ga_history_for_convergence_plot(
     assert "best" in ref_best["history"] and len(ref_best["history"]["best"]) >= 1
     assert "mean" in ref_best["history"]
     assert "refine" in ref_best["history"]
+
+
+def test_interrupted_reply_triggers_restart_and_recovers() -> None:
+    """Lỗi 'Interrupted while waiting for reply' (run.log 16/12) phải kích hoạt restart."""
+    bad = _FakeComsolModel(
+        [
+            RuntimeError(
+                "java.lang.IllegalStateException: Internal error. "
+                "Interrupted while waiting for reply."
+            )
+        ]
+    )
+    good = _FakeComsolModel([None])
+    ev, restarts = _make_stub_evaluator([bad, good])
+    cfg = Config()
+    lam = wavelength_grid(cfg.target)
+    x = repair(literature_seeds(cfg.genes)[0], cfg.geometry, cfg.genes)
+    res = evaluate_design(x, ev, cfg, lam)
+
+    assert len(restarts) == 1
+    assert bad.solve_calls == 1
+    assert good.solve_calls == 1
+    assert res["ok"] is True
+
+
+def test_jvm_not_running_raises_connection_error_immediately() -> None:
+    """Khi JVM đã tắt (JVMNotRunning), phải ném ComsolConnectionError ngay, không restart."""
+    dead = _FakeComsolModel([RuntimeError("Java Virtual Machine is not running")])
+    ev, restarts = _make_stub_evaluator([dead])
+    cfg = Config()
+    lam = wavelength_grid(cfg.target)
+    x = repair(literature_seeds(cfg.genes)[0], cfg.geometry, cfg.genes)
+
+    with pytest.raises(ComsolConnectionError, match="Java Virtual Machine"):
+        evaluate_design(x, ev, cfg, lam)
+    assert len(restarts) == 0
+    assert dead.solve_calls == 1
+
+
+def test_cli_run_skips_refine_when_ga_has_no_valid_design(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Nếu GA kết thúc với best ok=False (F=-0.5), CLI phải bỏ qua --refine."""
+    monkeypatch.chdir(tmp_path)
+    refine_called = {"flag": False}
+
+    class _FakeGA:
+        def __init__(self, cfg, run_dir):
+            self.cache = None
+
+        def run(self):
+            return {
+                "genes": {},
+                "x": [0.0] * 13,
+                "result": {"F": -0.5, "ok": False},
+                "history": {"best": [-0.5], "mean": [-0.5]},
+            }
+
+    def _fail_if_called(*_a, **_kw):
+        refine_called["flag"] = True
+        raise AssertionError("refine() must not run when GA best is invalid")
+
+    monkeypatch.setattr("mpa_ga.ga.GeneticAlgorithm", _FakeGA)
+    monkeypatch.setattr("mpa_ga.refine.refine", _fail_if_called)
+
+    cli.main(["run", "--mock", "--refine", "--out-dir", str(tmp_path / "runs")])
+    assert refine_called["flag"] is False
+    run_dirs = list((tmp_path / "runs").glob("*-mock"))
+    assert len(run_dirs) == 1
+    assert not (run_dirs[0] / "refine_best.json").exists()
