@@ -1,0 +1,87 @@
+22:19:44 INFO    mpa_ga: run directory: runs\20261216-221944
+22:19:45 INFO    mph: Starting local Comsol session.
+22:19:45 INFO    mph: Starting external server process.
+22:19:45 INFO    mph: Server restricted to 10 processor cores.
+22:19:50 INFO    mph: Server listening on port 49494.
+22:19:50 INFO    mph: Starting Java virtual machine.
+22:19:51 INFO    mph: Java virtual machine has started.
+22:19:51 INFO    mph: Connecting to server "localhost" at port 49494.
+22:19:52 INFO    mph: Loading model "absorber_template.mph".
+22:19:58 INFO    mph: Finished loading model.
+22:19:58 INFO    mpa_ga.evaluators.comsol: COMSOL 6.2 loaded templates\absorber_template.mph (phys=ewfd, pars={'P': 'L1', 't_m': 'H6'}, unit=m, corner=True, AQ=1-abs(ewfd.S11)^2)
+22:19:58 INFO    mpa_ga.evaluators.comsol: COMSOL server restarted cleanly
+22:19:58 INFO    mpa_ga.ga: gen   0 start: pop=32, unique=32, cache_hit=0, to_eval=32
+22:19:58 INFO    mpa_ga.evaluation: eval start P=5400.0 t_d=150.0 t_m=100.0 R_o=1700.0 w_r=2600.0 R_i=0.0 m=(4,0) mat=Al2O3
+22:19:58 INFO    mpa_ga.evaluators.comsol: COMSOL: build() + mesh() (P=5400.0 nm, 75 freqs, batches=1)...
+22:19:58 INFO    mph: Running geometry sequence "Geometry 1".
+22:19:59 INFO    mph: Finished geometry sequence.
+22:19:59 INFO    mph: Running mesh sequence "Mesh 1".
+22:20:04 INFO    mph: Finished mesh sequence.
+22:20:04 INFO    mpa_ga.evaluators.comsol: COMSOL: build() + mesh() done in 5.4s
+22:20:04 INFO    mpa_ga.evaluators.comsol: COMSOL: solving all 75 freqs in 1 batch...
+22:20:04 INFO    mph: Running study "Study 1".
+22:24:48 INFO    mph: Clearing stored plot data.
+22:24:48 INFO    mph: Finished clearing plots.
+22:24:48 INFO    mph: Clearing solution data.
+22:24:48 INFO    mph: Finished clearing solutions.
+22:24:48 INFO    mph: Clearing mesh data.
+22:24:48 INFO    mph: Finished clearing meshes.
+22:24:48 WARNING mpa_ga.evaluation: eval failed: Exception:
+	com.comsol.util.exceptions.FlException: The following feature has encountered a problem
+Messages:
+	The following feature has encountered a problem:
+	- Feature: Stationary Solver 1 (sol1/s1)
+
+	Failed to find a solution for the initial parameter.
+
+	Unable to read or write out-of-core file.
+
+	Returned solution is not converged.
+
+	Not all parameter steps returned.
+Traceback (most recent call last):
+  File "java.lang.Thread.java", line 0, in java.lang.Thread.run
+Exception: Java Exception
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Hưng-K65\metamaterial-absorber-ga\src\mpa_ga\evaluation.py", line 69, in evaluate_design
+    lam_out, A_Q, A_S = evaluator(d, shapes, lam)
+                        ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "D:\Hưng-K65\metamaterial-absorber-ga\src\mpa_ga\evaluators\comsol.py", line 325, in __call__
+    return self._run_once(d, shapes, lam_um)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\Hưng-K65\metamaterial-absorber-ga\src\mpa_ga\evaluators\comsol.py", line 290, in _run_once
+    m.solve(self.study)
+    ~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\Admin\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\mph\model.py", line 343, in solve
+    node.run()
+    ~~~~~~~~^^
+  File "C:\Users\Admin\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\mph\node.py", line 565, in run
+    java.run()
+    ~~~~~~~~^^
+com.comsol.util.exceptions.com.comsol.util.exceptions.FlException: Exception:
+	com.comsol.util.exceptions.FlException: The following feature has encountered a problem
+Messages:
+	The following feature has encountered a problem:
+	- Feature: Stationary Solver 1 (sol1/s1)
+
+	Failed to find a solution for the initial parameter.
+
+	Unable to read or write out-of-core file.
+
+	Returned solution is not converged.
+
+	Not all parameter steps returned.
+
+22:24:49 INFO    mpa_ga.ga: gen eval  1/32  F = -0.5000  elapsed = 291s  ETA = 9006s
+22:24:49 INFO    mpa_ga.evaluation: eval start P=4000.0 t_d=200.0 t_m=100.0 R_o=1300.0 w_r=2600.0 R_i=0.0 m=(0,0) mat=Al2O3
+22:24:49 INFO    mpa_ga.evaluators.comsol: COMSOL: build() + mesh() (P=4000.0 nm, 75 freqs, batches=1)...
+22:24:49 INFO    mph: Running geometry sequence "Geometry 1".
+22:24:49 INFO    mph: Finished geometry sequence.
+22:24:49 INFO    mph: Running mesh sequence "Mesh 1".
+22:24:52 INFO    mph: Finished mesh sequence.
+22:24:52 INFO    mpa_ga.evaluators.comsol: COMSOL: build() + mesh() done in 3.1s
+22:24:52 INFO    mpa_ga.evaluators.comsol: COMSOL: solving all 75 freqs in 1 batch...
+22:24:52 INFO    mph: Running study "Study 1".

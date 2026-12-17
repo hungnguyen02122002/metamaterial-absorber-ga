@@ -1480,3 +1480,10 @@ java.lang.java.lang.IllegalStateException: java.lang.IllegalStateException: Trie
 03:59:56 INFO    mph: Saving model as "2ff7f41c9c104d75ada8554e4a495c4a.mph".
 03:59:59 INFO    mph: Finished saving model.
 04:00:00 INFO    mph: Exiting the Java virtual machine.
+22:10:21 INFO    mpa_ga: resuming run directory: runs\20261205-155512
+22:10:21 INFO    mpa_ga.cache: loaded 98 cached evaluations from runs\20261205-155512\eval_cache.jsonl
+22:10:21 WARNING mpa_ga.cache: skipped 190 failed (F=-0.5) cached line(s) in runs\20261205-155512\eval_cache.jsonl
+22:10:21 INFO    mph: Starting local Comsol session.
+22:10:22 INFO    mph: Starting external server process.
+22:10:22 INFO    mph: Server restricted to 10 processor cores.
+22:10:25 WARNING mpa_ga: run interrupted by user (Ctrl+C); progress saved in runs\20261205-155512
