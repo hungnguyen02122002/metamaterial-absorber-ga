@@ -199,3 +199,48 @@ def test_invalid_save_mode_raises() -> None:
     assert normalize_save_mode("none", "run.save_mph") == "none"
     with pytest.raises(ValueError, match="Invalid run.save_mph"):
         normalize_save_mode("every", "run.save_mph")
+
+
+def test_locked_tmp_mph_does_not_crash_ga_on_windows(tmp_path: Path, monkeypatch) -> None:
+    """Giả lập WinError 32: file tạm worker_<pid>.mph bị COMSOL lock không xoá được."""
+    fake_model = _FakeModelWithSave()
+    cfg = Config()
+    cfg.run.mock = False
+    cfg.run.workers = 1
+    cfg.run.save_plots = "none"
+    cfg.run.save_mph = "all"
+    cfg.target.grid_stride = 6
+    cfg.ga.pop = 2
+    cfg.ga.gens = 1
+    cfg.ga.early_stop = False
+
+    real_unlink = Path.unlink
+
+    def _locked_unlink(self: Path, missing_ok: bool = False) -> None:
+        if ".tmp_mph" in self.parts:
+            raise PermissionError(32, "The process cannot access the file")
+        real_unlink(self, missing_ok=missing_ok)
+
+    monkeypatch.setattr(Path, "unlink", _locked_unlink)
+    with patch("mpa_ga.evaluation.make_evaluator", return_value=_FakeComsolEval(fake_model)):
+        best = GeneticAlgorithm(cfg, tmp_path).run()
+
+    assert best["result"]["ok"] is True
+    # Chỉ dùng đúng 1 file tạm cố định theo PID worker (không tích luỹ nhiều uuid)
+    assert len({p.name for p in fake_model.saved_paths}) == 1
+    assert fake_model.saved_paths[0].name.startswith("worker_")
+    gen0_dirs = sorted((tmp_path / "ga" / "the_he_00").iterdir())
+    assert len(gen0_dirs) >= 1
+    assert all((d / "model.mph").is_file() for d in gen0_dirs)
+    assert (tmp_path / "best" / "model.mph").is_file()
+
+    # Kiểm tra thêm mode save_mph="best" khi file tạm bị lock (không được gọi move -> WinError 32)
+    best_dir = tmp_path / "best_only"
+    best_dir.mkdir()
+    fake_model_best = _FakeModelWithSave()
+    cfg.run.save_mph = "best"
+    with patch("mpa_ga.evaluation.make_evaluator", return_value=_FakeComsolEval(fake_model_best)):
+        best2 = GeneticAlgorithm(cfg, best_dir).run()
+    assert best2["result"]["ok"] is True
+    assert (best_dir / "best" / "model.mph").is_file()
+    assert not (best_dir / "ga").exists()

@@ -353,7 +353,7 @@ class ComsolEvaluator:
         """Lưu file ``.mph`` nhẹ (Hình học + Tham số, đã xoá lưới/nghiệm sau ``m.clear()``)."""
         if self.model is None:
             return None
-        dst = Path(out_path)
+        dst = Path(out_path).resolve()
         dst.parent.mkdir(parents=True, exist_ok=True)
         self.model.save(str(dst))
         log.debug("COMSOL: saved geometry .mph to %s", dst)

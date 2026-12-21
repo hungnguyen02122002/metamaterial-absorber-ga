@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import logging
+import os
 import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
-from uuid import uuid4
 
 import numpy as np
 
@@ -94,10 +94,11 @@ def evaluate_design(
             t=dt,
             spectrum=dict(lam=lam_out.tolist(), A_Q=A_Q.tolist(), A_S=A_S.tolist()),
         )
-        # Nếu cần lưu .mph nhẹ (Hình học + Tham số sau m.clear()), xuất ra file tạm
+        # Nếu cần lưu .mph nhẹ (Hình học + Tham số sau m.clear()), ghi đè 1 file tạm cố định
+        # theo PID worker để tránh tích rác và tránh lỗi Windows lock file khi đổi tên/xoá.
         if mph_tmp_dir is not None and hasattr(evaluator, "save_geometry_mph"):
             try:
-                saved = evaluator.save_geometry_mph(mph_tmp_dir / f"{uuid4().hex}.mph")
+                saved = evaluator.save_geometry_mph(mph_tmp_dir / f"worker_{os.getpid()}.mph")
                 if saved is not None:
                     res["_mph_tmp"] = str(saved)
             except Exception as save_err:  # noqa: BLE001 - lỗi lưu .mph không làm mất kết quả giải

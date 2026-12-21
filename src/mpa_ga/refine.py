@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import logging
 import shutil
 from pathlib import Path
@@ -94,7 +95,7 @@ def refine(
                             cfg,
                             save_plots=(save_plots == "all"),
                             mph_src=(mph_tmp if save_mph == "all" else None),
-                            copy_mph=False,
+                            copy_mph=True,
                             label=f"Tinh chinh - Buoc {step_idx:02d}",
                         )
                         if saved is not None:
@@ -107,13 +108,15 @@ def refine(
                             cfg,
                             save_plots=(save_plots != "none"),
                             mph_src=(mph_for_best if save_mph != "none" else None),
-                            copy_mph=(mph_for_best is not None and mph_for_best != mph_tmp),
+                            copy_mph=True,
                             label=f"Best (Tinh chinh - Buoc {step_idx:02d})",
                         )
                         log.info("NEW BEST (refine) F = %+.4f -> updated best/", score)
             finally:
                 if mph_tmp is not None and mph_tmp.exists():
-                    mph_tmp.unlink(missing_ok=True)
+                    # COMSOL trên Windows giữ file lock trên file vừa save() -> bỏ qua OSError
+                    with contextlib.suppress(OSError):
+                        mph_tmp.unlink(missing_ok=True)
         local_res[key] = r
         return -r["F"]
 

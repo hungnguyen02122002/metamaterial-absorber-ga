@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import csv
 import logging
 import shutil
@@ -89,7 +90,7 @@ class GeneticAlgorithm:
                     self.cfg,
                     save_plots=(self.save_plots == "all"),
                     mph_src=(mph_tmp if self.save_mph == "all" else None),
-                    copy_mph=False,
+                    copy_mph=True,
                     label=f"The he {gen:02d} - Ca the {idx:02d}",
                 )
                 if saved is not None:
@@ -109,13 +110,15 @@ class GeneticAlgorithm:
                     self.cfg,
                     save_plots=(self.save_plots != "none"),
                     mph_src=(mph_for_best if self.save_mph != "none" else None),
-                    copy_mph=(mph_for_best is not None and mph_for_best != mph_tmp),
+                    copy_mph=True,
                     label=f"Best (The he {gen:02d} - Ca the {idx:02d})",
                 )
                 log.info("NEW BEST F = %+.4f -> updated %s", score, "best/")
         finally:
             if mph_tmp is not None and mph_tmp.exists():
-                mph_tmp.unlink(missing_ok=True)
+                # COMSOL trên Windows giữ file lock trên file vừa save() -> bỏ qua OSError
+                with contextlib.suppress(OSError):
+                    mph_tmp.unlink(missing_ok=True)
 
     def _evaluate(self, map_fn: Any, pop: np.ndarray, gen: int = 0) -> list[dict[str, Any]]:
         """Đánh giá quần thể: tra cache trước, chỉ gửi cá thể mới sang ``map_fn`` và in ETA."""

@@ -200,7 +200,7 @@ def save_individual_artifacts(
     *,
     save_plots: bool = True,
     mph_src: Path | None = None,
-    copy_mph: bool = False,
+    copy_mph: bool = True,
     label: str | None = None,
 ) -> Path | None:
     """Lưu trọn bộ kết quả của một cá thể vào ``out_dir``:
@@ -246,11 +246,15 @@ def save_individual_artifacts(
     saved_mph: Path | None = None
     if mph_src is not None and mph_src.is_file():
         dst = out_dir / "model.mph"
-        if copy_mph:
-            shutil.copy2(mph_src, dst)
-        else:
-            shutil.move(str(mph_src), str(dst))
-        saved_mph = dst
+        try:
+            if mph_src.resolve() != dst.resolve():
+                if copy_mph:
+                    shutil.copy2(mph_src, dst)
+                else:
+                    shutil.move(str(mph_src), str(dst))
+            saved_mph = dst
+        except OSError as err:
+            log.warning("Could not save model.mph for %s: %s", out_dir.name, err)
     return saved_mph
 
 
