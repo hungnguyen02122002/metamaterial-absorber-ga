@@ -85,3 +85,44 @@ Messages:
 22:24:52 INFO    mpa_ga.evaluators.comsol: COMSOL: build() + mesh() done in 3.1s
 22:24:52 INFO    mpa_ga.evaluators.comsol: COMSOL: solving all 75 freqs in 1 batch...
 22:24:52 INFO    mph: Running study "Study 1".
+23:19:08 INFO    mph: Clearing stored plot data.
+23:19:08 WARNING mpa_ga.evaluators.comsol: COMSOL clear() ignored error: Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+23:19:08 WARNING mpa_ga.evaluation: eval failed: java.lang.NullPointerException
+Traceback (most recent call last):
+  File "SourceFile", line 212, in com.comsol.clientapi.impl.StudyClient.run
+Exception: Java Exception
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Hưng-K65\metamaterial-absorber-ga\src\mpa_ga\evaluation.py", line 69, in evaluate_design
+    lam_out, A_Q, A_S = evaluator(d, shapes, lam)
+                        ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "D:\Hưng-K65\metamaterial-absorber-ga\src\mpa_ga\evaluators\comsol.py", line 325, in __call__
+    return self._run_once(d, shapes, lam_um)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\Hưng-K65\metamaterial-absorber-ga\src\mpa_ga\evaluators\comsol.py", line 290, in _run_once
+    m.solve(self.study)
+    ~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\Admin\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\mph\model.py", line 343, in solve
+    node.run()
+    ~~~~~~~~^^
+  File "C:\Users\Admin\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\mph\node.py", line 565, in run
+    java.run()
+    ~~~~~~~~^^
+java.lang.java.lang.NullPointerException: java.lang.NullPointerException
+23:19:08 INFO    mpa_ga.ga: gen eval  2/32  F = -0.5000  elapsed = 3550s  ETA = 53247s
+23:19:08 INFO    mpa_ga.evaluation: eval start P=4500.0 t_d=175.0 t_m=100.0 R_o=2000.0 w_r=2600.0 R_i=0.0 m=(4,0) mat=Al2O3
+23:19:08 WARNING mpa_ga.evaluators.comsol: COMSOL disconnect detected (retry 1/2): Exception:
+	com.comsol.util.exceptions.FlException: Not connected to a server
+Messages:
+	Not connected to a server
+
+23:19:08 WARNING mpa_ga.evaluators.comsol: COMSOL server disconnected; restarting COMSOL server...
+23:19:08 INFO    mph: Telling the server on port 49494 to shut down.
+23:19:08 INFO    mph: Server on port 49494 has stopped.
+23:19:08 INFO    mph: Starting local Comsol session.

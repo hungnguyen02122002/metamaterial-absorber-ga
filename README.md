@@ -227,7 +227,7 @@ Mở `templates/absorber_template_geom.mph` bằng COMSOL GUI, hoàn thiện v�
 
 1. **Chạy tiếp GA đang chạy dở (và làm tiếp `--refine --plot` sau khi GA xong)**:
    ```bat
-   mpa-ga run --resume runs\20261205-155512 --refine --plot
+  mpa-ga run --resume runs\20261205-155512 --refine --plot 
    ```
    - Tự động đọc lại `runs\20261205-155512\config.json` (giữ nguyên `seed`, `pop`, `gens`, `template`, `grid_stride`...) và nạp `eval_cache.jsonl`.
    - Toàn bộ cá thể đã giải ở các thế hệ trước sẽ hit cache ngay lập tức (~0 giây), chỉ chạy COMSOL cho các cá thể mới hoặc các cá thể trước đó bị lỗi `-0.5`.

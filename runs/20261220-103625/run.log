@@ -1,0 +1,84 @@
+10:36:25 INFO    mpa_ga: run directory: runs\20261220-103625
+10:36:25 INFO    mph: Starting local Comsol session.
+10:36:26 INFO    mph: Starting external server process.
+10:36:26 INFO    mph: Server restricted to 10 processor cores.
+10:36:32 INFO    mph: Server listening on port 52132.
+10:36:32 INFO    mph: Starting Java virtual machine.
+10:36:33 INFO    mph: Java virtual machine has started.
+10:36:33 INFO    mph: Connecting to server "localhost" at port 52132.
+10:36:34 INFO    mph: Loading model "absorber_template_geom.mph".
+10:36:39 INFO    mph: Finished loading model.
+10:36:39 INFO    mpa_ga.evaluators.comsol: COMSOL 6.2 loaded templates\absorber_template_geom.mph (phys=ewfd, pars={'P': 'L1', 't_m': 'H6'}, unit=m, corner=True, AQ=1-abs(ewfd.S11)^2)
+10:36:39 INFO    mpa_ga.evaluators.comsol: COMSOL server restarted cleanly
+10:36:39 INFO    mpa_ga.ga: gen   0 start: pop=32, unique=32, cache_hit=0, to_eval=32
+10:36:39 INFO    mpa_ga.evaluation: eval start P=5400.0 t_d=150.0 t_m=100.0 R_o=1700.0 w_r=2600.0 R_i=0.0 m=(4,0) mat=Al2O3
+10:36:40 INFO    mpa_ga.evaluators.comsol: COMSOL: build() + mesh() (P=5400.0 nm, 75 freqs, batches=1)...
+10:36:40 INFO    mph: Running geometry sequence "Geometry 1".
+10:36:40 INFO    mph: Finished geometry sequence.
+10:36:41 INFO    mph: Running mesh sequence "Mesh 1".
+10:36:42 INFO    mph: Finished mesh sequence.
+10:36:42 INFO    mpa_ga.evaluators.comsol: COMSOL: build() + mesh() done in 2.6s
+10:36:42 INFO    mpa_ga.evaluators.comsol: COMSOL: solving all 75 freqs in 1 batch...
+10:36:42 INFO    mph: Running study "Study 1".
+10:45:19 INFO    mph: Finished solving study.
+10:45:19 INFO    mph: Evaluating "freq" on dataset "Study 1//Solution 1".
+10:45:19 INFO    mph: Finished global evaluation.
+10:45:19 INFO    mph: Evaluating "1-abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+10:45:21 INFO    mph: Finished global evaluation.
+10:45:21 INFO    mph: Evaluating "abs(ewfd.S11)^2" on dataset "Study 1//Solution 1".
+10:45:23 INFO    mph: Finished global evaluation.
+10:45:23 INFO    mpa_ga.evaluators.comsol: COMSOL: batch 1/1 -> solved 75/75 freqs (100%) in 520.8s
+10:45:23 INFO    mph: Clearing stored plot data.
+10:45:23 INFO    mph: Finished clearing plots.
+10:45:23 INFO    mph: Clearing solution data.
+10:45:23 INFO    mph: Finished clearing solutions.
+10:45:23 INFO    mph: Clearing mesh data.
+10:45:23 INFO    mph: Finished clearing meshes.
+10:45:23 INFO    mpa_ga.evaluation: eval done  F = -0.0225  A_off = 0.178  bal = 0.0000  (523.7s) | b1: l_pk=10.400 A_t=0.090 A_pk=0.962 Q=53.8
+10:45:23 INFO    mph: Saving model as "d5fbefb12ba8404a865103c1b646c92c.mph".
+10:45:24 INFO    mph: Finished saving model.
+10:45:26 ERROR   mpa_ga: fatal error during run in runs\20261220-103625
+Traceback (most recent call last):
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\shutil.py", line 860, in move
+    os.rename(src, real_dst)
+    ~~~~~~~~~^^^^^^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'runs\\20261220-103625\\.tmp_mph\\d5fbefb12ba8404a865103c1b646c92c.mph' -> 'runs\\20261220-103625\\ga\\the_he_00\\ca_the_01_F-0.0225\\model.mph'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Hưng-K65\metamaterial-absorber-ga\src\mpa_ga\ga.py", line 85, in _save_eval_artifacts
+    saved = save_individual_artifacts(
+        ind_dir,
+    ...<6 lines>...
+        label=f"The he {gen:02d} - Ca the {idx:02d}",
+    )
+  File "D:\Hưng-K65\metamaterial-absorber-ga\src\mpa_ga\plotting.py", line 252, in save_individual_artifacts
+    shutil.move(str(mph_src), str(dst))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\shutil.py", line 881, in move
+    os.unlink(src)
+    ~~~~~~~~~^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'runs\\20261220-103625\\.tmp_mph\\d5fbefb12ba8404a865103c1b646c92c.mph'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Hưng-K65\metamaterial-absorber-ga\src\mpa_ga\cli.py", line 115, in cmd_run
+    best = ga.run()
+  File "D:\Hưng-K65\metamaterial-absorber-ga\src\mpa_ga\ga.py", line 227, in run
+    return self._run_loop(cfg, g, fh, map, t_start)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Hưng-K65\metamaterial-absorber-ga\src\mpa_ga\ga.py", line 254, in _run_loop
+    res = self._evaluate(map_fn, pop, gen=0)
+  File "D:\Hưng-K65\metamaterial-absorber-ga\src\mpa_ga\ga.py", line 150, in _evaluate
+    self._save_eval_artifacts(gen, idx, np.array(k), r, mph_tmp)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Hưng-K65\metamaterial-absorber-ga\src\mpa_ga\ga.py", line 118, in _save_eval_artifacts
+    mph_tmp.unlink(missing_ok=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\pathlib\_local.py", line 746, in unlink
+    os.unlink(self)
+    ~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'runs\\20261220-103625\\.tmp_mph\\d5fbefb12ba8404a865103c1b646c92c.mph'
+10:45:26 INFO    mph: Exiting the Java virtual machine.
