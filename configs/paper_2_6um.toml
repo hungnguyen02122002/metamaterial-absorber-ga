@@ -7,7 +7,7 @@
 [run]
 # Đường dẫn file mẫu COMSOL (.mph) đã hoàn thiện vật lý, lưới, study.
 # Ảnh hưởng: quyết định toàn bộ mô hình vật lý 3D được giải ở mỗi cá thể.
-template = "templates/absorber_template_geom.mph"
+template = "templates/absorber_template.mph"
 # Số phiên COMSOL chạy song song (1 = chạy trong tiến trình chính, tiết kiệm RAM nhất).
 # Ảnh hưởng: tăng giúp chạy nhanh hơn theo số license, nhưng tốn RAM gấp bội.
 workers = 1

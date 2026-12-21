@@ -288,7 +288,7 @@ Mở `templates/absorber_template_geom.mph` bằng COMSOL GUI, hoàn thiện v�
 
 | Nhóm | Khoá & giá trị mặc định (`configs/default.toml`) | Ý nghĩa |
 |---|---|---|
-| `run` | `template="templates/absorber_template_geom.mph"`, `workers=1`, `cores=1`, `mock=false`, `seed=1`, `out_dir="runs"`, `freq_batch=0`, `save_plots="all"`, `save_mph="all"` | Môi trường chạy; `freq_batch=0` giải 1 lần cả lưới, `>0` chia lô in `%`; `save_plots`/`save_mph` nhận `"all" \| "best" \| "none"` |
+| `run` | `template="templates/absorber_template.mph"`, `workers=1`, `cores=1`, `mock=false`, `seed=1`, `out_dir="runs"`, `freq_batch=0`, `save_plots="all"`, `save_mph="all"` | Môi trường chạy; `freq_batch=0` giải 1 lần cả lưới, `>0` chia lô in `%`; `save_plots`/`save_mph` nhận `"all" \| "best" \| "none"` |
 | `comsol` | `wp_tag="wp1"`, `study="Study 1"`, `dataset="Study 1//Solution 1"`, `max_reconnects=2` | Tag COMSOL và số lần tự khởi động lại server khi mất kết nối |
 | `target` | `targets=[10.0]`, `Q_ref=[20.0]`, `win_rel=0.08`, `alpha_off=0.5`, `grid_stride=1`, `lam_min=6.0`, `lam_max=14.0`, `lam_step=0.2`, `clip_grid=true`, `fine_rel=0.03`, `fine_step_rel=0.002`, `mid_rel=0.10`, `mid_step_rel=0.01`, `off_band_q_mult=3.0` | Dải khảo sát, mục tiêu và mật độ lưới bước sóng |
 | `genes` | `P=[2000, 5800]`, `t_d=[20, 600]`, `t_m=[50, 200]`, `R_o=[500, 2800]`, `w_r=[100, 2800]`, `R_i=[0, 1600]`, `n1_o/n1_i=[0.5, 6]`, `n2_o/n2_i=[0.5, 12]`, `m_o_values=[0,4,8,12]`, `m_i_values=[0,4,8]`, `materials=["Al2O3","SiO2","Si"]`, `seeds=[...]` | Miền tìm kiếm 13 gen và 4 hạt giống khởi tạo |
