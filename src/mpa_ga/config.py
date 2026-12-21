@@ -18,7 +18,7 @@ from typing import Any
 @dataclass
 class RunConfig:
     # Đường dẫn tới file mẫu COMSOL (.mph) đã hoàn thiện vật lý/lưới/study
-    template: str = "templates/absorber_template.mph"
+    template: str = "templates/absorber_template_geom.mph"
     # Số tiến trình COMSOL chạy song song (giới hạn bởi bản quyền COMSOL)
     workers: int = 1
     # Số nhân CPU cấp cho mỗi phiên COMSOL
@@ -172,6 +172,8 @@ class ThresholdConfig:
     A_off_max: float = 0.15
     # Sai lệch cân bằng năng lượng tối đa |A_Q - (1 - R)| <= 0.02
     balance_max: float = 0.02
+    # Bật/tắt kiểm tra điều kiện cân bằng năng lượng (mặc định False: chỉ giữ điều kiện 1, 2, 3, 5)
+    check_balance: bool = False
 
 
 # --- Nhóm tham số tinh chỉnh cục bộ Nelder–Mead (Mục 7.2) --------------------

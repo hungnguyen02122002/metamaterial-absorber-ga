@@ -126,3 +126,26 @@ def test_single_target_fitness_and_ga_csv_columns(tmp_path: Path) -> None:
     assert "A_t1" in rows[0] and "Q1" in rows[0]
     assert "A_t2" not in rows[0] and "Q2" not in rows[0]
     assert len(rows) == 4  # 1 header + 3 cá thể top-k
+
+
+def test_threshold_check_balance_toggle() -> None:
+    """default.toml chỉ kiểm tra điều kiện 1, 2, 3, 5 (bỏ balance); paper preset vẫn kiểm tra."""
+    from mpa_ga.spectrum import meets_thresholds
+
+    cfg_default = load_config(ROOT / "configs/default.toml")
+    cfg_paper = load_config(ROOT / "configs/paper_2_6um.toml")
+    assert cfg_default.threshold.check_balance is False
+    assert cfg_paper.threshold.check_balance is True
+
+    sample = {
+        "ok": True,
+        "mets": [{"A_t": 0.95, "detune": 0.05, "Q": 15.0}],
+        "A_off": 0.10,
+        "balance": 0.20,  # cố tình vượt balance_max=0.02
+    }
+    passed, failed = meets_thresholds(sample, cfg_default.target, cfg_default.threshold)
+    assert passed is True and failed == []
+
+    cfg_default.threshold.check_balance = True
+    passed2, failed2 = meets_thresholds(sample, cfg_default.target, cfg_default.threshold)
+    assert passed2 is False and any("balance=" in m for m in failed2)

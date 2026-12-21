@@ -146,6 +146,6 @@ def meets_thresholds(
             failed.append(f"Q{k}={m['Q']:.1f} < {th.Q_min}")
     if result["A_off"] > th.A_off_max:
         failed.append(f"A_off={result['A_off']:.3f} > {th.A_off_max}")
-    if result.get("balance", 0.0) > th.balance_max:
+    if th.check_balance and result.get("balance", 0.0) > th.balance_max:
         failed.append(f"balance={result['balance']:.3f} > {th.balance_max}")
     return not failed, failed

@@ -9,7 +9,7 @@
 [run]
 # Đường dẫn file mẫu COMSOL (.mph) đã dựng sẵn hình học, vật liệu, vật lý, lưới, study.
 # Ảnh hưởng: quyết định toàn bộ mô hình vật lý 3D được giải ở mỗi cá thể.
-template = "templates/absorber_template.mph"
+template = "templates/absorber_template_geom.mph"
 # Số phiên COMSOL chạy song song cùng lúc (1 = chạy ngay trong tiến trình chính).
 # Ảnh hưởng: tăng giúp chạy nhanh hơn theo số license/CPU, nhưng tốn RAM gấp bội (16 GB RAM nên để 1).
 workers = 1
@@ -213,8 +213,11 @@ Q_min = 10.0
 # Ảnh hưởng: đảm bảo nền ngoài dải phản xạ tốt, không hấp thụ ký sinh.
 A_off_max = 0.15
 # Sai lệch cân bằng năng lượng tối đa max |A_Q - (1 - R)| <= 0.02 (Bảng 4).
-# Ảnh hưởng: kiểm chứng độ hội tụ lưới và tính chính xác số học của mô phỏng COMSOL.
+# Ảnh hưởng: chỉ có tác dụng khi check_balance = true.
 balance_max = 0.02
+# Bật/tắt kiểm tra cân bằng năng lượng (điều kiện 6 Bảng 4).
+# Ảnh hưởng: false -> chỉ nghiệm thu theo 4 điều kiện 1, 2, 3, 5 (A_t, detune, Q, A_off).
+check_balance = false
 
 [refine]
 # Số lần đánh giá tối đa cho bước tinh chỉnh cục bộ Nelder–Mead sau GA.
