@@ -1,0 +1,105 @@
+23:21:14 INFO    mpa_ga: run directory: runs\20261221-232114
+23:21:14 INFO    mpa_ga.ga: gen   0 start: pop=32, unique=32, cache_hit=0, to_eval=32
+23:41:59 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_00\ca_the_01_F-0.0221 (plots=True, mph=True)
+23:41:59 INFO    mpa_ga.ga: NEW BEST F = -0.0221 -> updated best/
+23:41:59 INFO    mpa_ga.ga: gen eval  1/32  F = -0.0221  elapsed = 1245s  ETA = 38602s
+23:42:00 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_00\ca_the_02_F-0.0352 (plots=True, mph=True)
+23:42:00 INFO    mpa_ga.ga: gen eval  2/32  F = -0.0352  elapsed = 1246s  ETA = 18686s
+23:42:00 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_00\ca_the_03_F+0.0123 (plots=True, mph=True)
+23:42:00 INFO    mpa_ga.ga: NEW BEST F = +0.0123 -> updated best/
+23:42:00 INFO    mpa_ga.ga: gen eval  3/32  F = 0.0123  elapsed = 1246s  ETA = 12049s
+23:42:01 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_00\ca_the_04_F-0.1552 (plots=True, mph=True)
+23:42:01 INFO    mpa_ga.ga: gen eval  4/32  F = -0.1552  elapsed = 1247s  ETA = 8728s
+23:42:01 INFO    mpa_ga.ga: gen eval  5/32  F = -1.0000  elapsed = 1247s  ETA = 6733s
+23:42:01 INFO    mpa_ga.ga: gen eval  6/32  F = -1.0000  elapsed = 1247s  ETA = 5403s
+23:48:27 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_00\ca_the_07_F-0.0542 (plots=True, mph=True)
+23:48:27 INFO    mpa_ga.ga: gen eval  7/32  F = -0.0542  elapsed = 1633s  ETA = 5831s
+23:48:27 INFO    mpa_ga.ga: gen eval  8/32  F = -1.0000  elapsed = 1633s  ETA = 4898s
+23:48:27 INFO    mpa_ga.ga: gen eval  9/32  F = -1.0000  elapsed = 1633s  ETA = 4173s
+23:48:27 INFO    mpa_ga.ga: gen eval 10/32  F = -1.0000  elapsed = 1633s  ETA = 3592s
+23:48:27 INFO    mpa_ga.ga: gen eval 11/32  F = -1.0000  elapsed = 1633s  ETA = 3117s
+23:48:27 INFO    mpa_ga.ga: gen eval 12/32  F = -1.0000  elapsed = 1633s  ETA = 2721s
+23:48:27 INFO    mpa_ga.ga: gen eval 13/32  F = -1.0000  elapsed = 1633s  ETA = 2386s
+23:48:27 INFO    mpa_ga.ga: gen eval 14/32  F = -1.0000  elapsed = 1633s  ETA = 2099s
+23:48:27 INFO    mpa_ga.ga: gen eval 15/32  F = -1.0000  elapsed = 1633s  ETA = 1850s
+23:48:27 INFO    mpa_ga.ga: gen eval 16/32  F = -1.0000  elapsed = 1633s  ETA = 1633s
+23:48:27 INFO    mpa_ga.ga: gen eval 17/32  F = -1.0000  elapsed = 1633s  ETA = 1441s
+23:48:27 INFO    mpa_ga.ga: gen eval 18/32  F = -1.0000  elapsed = 1633s  ETA = 1270s
+23:48:27 INFO    mpa_ga.ga: gen eval 19/32  F = -1.0000  elapsed = 1633s  ETA = 1117s
+23:48:27 INFO    mpa_ga.ga: gen eval 20/32  F = -1.0000  elapsed = 1633s  ETA = 980s
+23:48:27 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_00\ca_the_21_F+0.0115 (plots=True, mph=True)
+23:48:27 INFO    mpa_ga.ga: gen eval 21/32  F = 0.0115  elapsed = 1633s  ETA = 855s
+23:48:27 INFO    mpa_ga.ga: gen eval 22/32  F = -1.0000  elapsed = 1633s  ETA = 742s
+23:48:27 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_00\ca_the_23_F-0.0212 (plots=True, mph=True)
+23:48:27 INFO    mpa_ga.ga: gen eval 23/32  F = -0.0212  elapsed = 1633s  ETA = 639s
+23:48:27 INFO    mpa_ga.ga: gen eval 24/32  F = -1.0000  elapsed = 1633s  ETA = 544s
+23:48:27 INFO    mpa_ga.ga: gen eval 25/32  F = -1.0000  elapsed = 1633s  ETA = 457s
+23:48:27 INFO    mpa_ga.ga: gen eval 26/32  F = -1.0000  elapsed = 1633s  ETA = 377s
+23:48:27 INFO    mpa_ga.ga: gen eval 27/32  F = -1.0000  elapsed = 1633s  ETA = 302s
+23:48:27 INFO    mpa_ga.ga: gen eval 28/32  F = -1.0000  elapsed = 1633s  ETA = 233s
+23:48:27 INFO    mpa_ga.ga: gen eval 29/32  F = -1.0000  elapsed = 1633s  ETA = 169s
+23:48:27 INFO    mpa_ga.ga: gen eval 30/32  F = -1.0000  elapsed = 1633s  ETA = 109s
+23:48:27 INFO    mpa_ga.ga: gen eval 31/32  F = -1.0000  elapsed = 1633s  ETA = 53s
+23:48:27 INFO    mpa_ga.ga: gen eval 32/32  F = -1.0000  elapsed = 1633s  ETA = 0s
+23:48:27 INFO    mpa_ga.ga: gen   0  best F = 0.0123  mean F = -0.7895  sims = 7
+23:48:27 INFO    mpa_ga.ga: gen   1 start: pop=32, unique=32, cache_hit=5, to_eval=27
+00:04:39 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_01\ca_the_01_F-0.1230 (plots=True, mph=True)
+00:04:39 INFO    mpa_ga.ga: gen eval  1/27  F = -0.1230  elapsed = 972s  ETA = 25279s
+00:04:39 INFO    mpa_ga.ga: gen eval  2/27  F = -1.0000  elapsed = 972s  ETA = 12153s
+00:04:40 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_01\ca_the_03_F-0.0166 (plots=True, mph=True)
+00:04:40 INFO    mpa_ga.ga: gen eval  3/27  F = -0.0166  elapsed = 973s  ETA = 7782s
+00:04:40 INFO    mpa_ga.ga: gen eval  4/27  F = -1.0000  elapsed = 973s  ETA = 5593s
+00:04:40 INFO    mpa_ga.ga: gen eval  5/27  F = -1.0000  elapsed = 973s  ETA = 4280s
+00:04:40 INFO    mpa_ga.ga: gen eval  6/27  F = -1.0000  elapsed = 973s  ETA = 3404s
+00:04:40 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_01\ca_the_07_F-0.1552 (plots=True, mph=True)
+00:04:40 INFO    mpa_ga.ga: gen eval  7/27  F = -0.1552  elapsed = 973s  ETA = 2780s
+00:04:41 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_01\ca_the_08_F+0.0113 (plots=True, mph=True)
+00:04:41 INFO    mpa_ga.ga: gen eval  8/27  F = 0.0113  elapsed = 973s  ETA = 2312s
+00:04:41 INFO    mpa_ga.ga: gen eval  9/27  F = -1.0000  elapsed = 973s  ETA = 1947s
+00:04:56 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_01\ca_the_10_F-0.0166 (plots=True, mph=True)
+00:04:56 INFO    mpa_ga.ga: gen eval 10/27  F = -0.0166  elapsed = 989s  ETA = 1681s
+00:04:56 INFO    mpa_ga.ga: gen eval 11/27  F = -1.0000  elapsed = 989s  ETA = 1438s
+00:04:56 INFO    mpa_ga.ga: gen eval 12/27  F = -0.5000  elapsed = 989s  ETA = 1236s
+00:04:56 INFO    mpa_ga.ga: gen eval 13/27  F = -1.0000  elapsed = 989s  ETA = 1065s
+00:04:56 INFO    mpa_ga.ga: gen eval 14/27  F = -1.0000  elapsed = 989s  ETA = 918s
+00:28:35 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_01\ca_the_15_F-0.0166 (plots=True, mph=True)
+00:28:35 INFO    mpa_ga.ga: gen eval 15/27  F = -0.0166  elapsed = 2408s  ETA = 1927s
+00:28:35 INFO    mpa_ga.ga: gen eval 16/27  F = -1.0000  elapsed = 2408s  ETA = 1656s
+00:28:35 INFO    mpa_ga.ga: gen eval 17/27  F = -1.0000  elapsed = 2408s  ETA = 1417s
+00:28:35 INFO    mpa_ga.ga: gen eval 18/27  F = -1.0000  elapsed = 2408s  ETA = 1204s
+00:28:36 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_01\ca_the_19_F+0.0556 (plots=True, mph=True)
+00:28:36 INFO    mpa_ga.ga: NEW BEST F = +0.0556 -> updated best/
+00:28:36 INFO    mpa_ga.ga: gen eval 19/27  F = 0.0556  elapsed = 2409s  ETA = 1014s
+00:28:36 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_01\ca_the_20_F-0.0166 (plots=True, mph=True)
+00:28:36 INFO    mpa_ga.ga: gen eval 20/27  F = -0.0166  elapsed = 2409s  ETA = 843s
+00:28:37 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_01\ca_the_21_F-0.0166 (plots=True, mph=True)
+00:28:37 INFO    mpa_ga.ga: gen eval 21/27  F = -0.0166  elapsed = 2410s  ETA = 688s
+00:31:59 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_01\ca_the_22_F-0.0166 (plots=True, mph=True)
+00:31:59 INFO    mpa_ga.ga: gen eval 22/27  F = -0.0166  elapsed = 2612s  ETA = 594s
+00:31:59 INFO    mpa_ga.ga: gen eval 23/27  F = -1.0000  elapsed = 2612s  ETA = 454s
+00:32:00 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_01\ca_the_24_F-0.0166 (plots=True, mph=True)
+00:32:00 INFO    mpa_ga.ga: gen eval 24/27  F = -0.0166  elapsed = 2612s  ETA = 327s
+00:32:00 INFO    mpa_ga.ga: gen eval 25/27  F = -1.0000  elapsed = 2612s  ETA = 209s
+00:35:20 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_01\ca_the_26_F-0.0166 (plots=True, mph=True)
+00:35:20 INFO    mpa_ga.ga: gen eval 26/27  F = -0.0166  elapsed = 2813s  ETA = 108s
+00:35:20 INFO    mpa_ga.ga: gen eval 27/27  F = -1.0000  elapsed = 2813s  ETA = 0s
+00:35:20 INFO    mpa_ga.ga: gen   1  best F = 0.0556  mean F = -0.5273  sims = 20
+00:35:20 INFO    mpa_ga.ga: gen   2 start: pop=32, unique=29, cache_hit=4, to_eval=25
+00:35:20 INFO    mpa_ga.ga: gen eval  1/25  F = -1.0000  elapsed = 0s  ETA = 0s
+00:42:07 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_02\ca_the_02_F+0.7263 (plots=True, mph=True)
+00:42:07 INFO    mpa_ga.ga: NEW BEST F = +0.7263 -> updated best/
+00:42:07 INFO    mpa_ga.ga: gen eval  2/25  F = 0.7263  elapsed = 407s  ETA = 4684s
+00:42:07 INFO    mpa_ga.ga: gen eval  3/25  F = -1.0000  elapsed = 407s  ETA = 2987s
+00:51:37 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_02\ca_the_04_F-0.0166 (plots=True, mph=True)
+00:51:37 INFO    mpa_ga.ga: gen eval  4/25  F = -0.0166  elapsed = 977s  ETA = 5130s
+00:51:37 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_02\ca_the_05_F-0.0166 (plots=True, mph=True)
+00:51:37 INFO    mpa_ga.ga: gen eval  5/25  F = -0.0166  elapsed = 977s  ETA = 3910s
+00:51:38 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_02\ca_the_06_F-0.0166 (plots=True, mph=True)
+00:51:38 INFO    mpa_ga.ga: gen eval  6/25  F = -0.0166  elapsed = 978s  ETA = 3096s
+00:52:19 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_02\ca_the_07_F-0.0166 (plots=True, mph=True)
+00:52:19 INFO    mpa_ga.ga: gen eval  7/25  F = -0.0166  elapsed = 1019s  ETA = 2621s
+00:52:19 INFO    mpa_ga.ga: gen eval  8/25  F = -0.5000  elapsed = 1019s  ETA = 2166s
+01:02:29 INFO    mpa_ga.ga: saved artifacts -> ga\the_he_02\ca_the_09_F-0.0166 (plots=True, mph=True)
+01:02:29 INFO    mpa_ga.ga: gen eval  9/25  F = -0.0166  elapsed = 1629s  ETA = 2896s
+01:02:29 INFO    mpa_ga.ga: gen eval 10/25  F = -1.0000  elapsed = 1629s  ETA = 2444s
+01:02:29 ERROR   mpa_ga: COMSOL connection lost permanently: Failed to restart COMSOL server: Only one client can be instantiated per Python session.
