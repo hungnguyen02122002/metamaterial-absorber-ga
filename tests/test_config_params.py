@@ -15,24 +15,29 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_default_toml_lwir_6_14_um_grid_and_seeds() -> None:
-    """default.toml dùng dải 6–14 um, mục tiêu đơn 10.0 um, cắt lưới gọn và 4 hạt giống khả thi."""
+    """default.toml dùng dải 8–12 um, mục tiêu đơn 10.0 um, cố định t_d/t_m/Al2O3."""
     cfg = load_config(ROOT / "configs/default.toml")
 
     assert cfg.target.targets == (10.0,)
     assert cfg.target.Q_ref == (20.0,)
-    assert cfg.target.lam_min == 6.0
-    assert cfg.target.lam_max == 14.0
+    assert cfg.target.lam_min == 8.0
+    assert cfg.target.lam_max == 12.0
     assert cfg.target.clip_grid is True
     assert cfg.comsol.max_reconnects == 2
+    assert cfg.ga.pop == 100
+    assert cfg.ga.gens == 50
+    assert cfg.ga.pm == 0.05
+    assert cfg.genes.t_d == (150.0, 150.0)
+    assert cfg.genes.t_m == (100.0, 100.0)
+    assert cfg.genes.materials == ("Al2O3",)
 
     lam = wavelength_grid(cfg.target)
-    assert len(lam) == 75
-    assert lam.min() >= 6.0 - 1e-9
-    assert lam.max() <= 14.0 + 1e-9
-    # Vùng ngoài dải có điểm trong khoảng 6–8.5 um
+    assert lam.min() >= 8.0 - 1e-9
+    assert lam.max() <= 12.0 + 1e-9
+    # Vùng ngoài dải có điểm trong khoảng 8.0–8.5 um
     off = off_band_mask(lam, cfg.target)
     assert off.any()
-    assert lam[off].min() == 6.0
+    assert lam[off].min() == 8.0
 
     # Miền gen mở rộng cho dải 6–14 um
     lo, hi = gene_bounds(cfg.genes)
@@ -149,3 +154,22 @@ def test_threshold_check_balance_toggle() -> None:
     cfg_default.threshold.check_balance = True
     passed2, failed2 = meets_thresholds(sample, cfg_default.target, cfg_default.threshold)
     assert passed2 is False and any("balance=" in m for m in failed2)
+
+
+def test_refine_with_fixed_td_tm_and_material_no_nan() -> None:
+    """Khi cố định t_d, t_m (lo == hi) và materials=['Al2O3'], refine() không bị chia 0 / NaN."""
+    from mpa_ga.refine import refine
+
+    cfg = load_config(ROOT / "configs/default.toml")
+    cfg.run.mock = True
+    cfg.run.save_plots = "none"
+    cfg.run.save_mph = "none"
+    cfg.target.grid_stride = 4
+    cfg.refine.max_eval = 3
+
+    x0 = repair(literature_seeds(cfg.genes)[0], cfg.geometry, cfg.genes)
+    out = refine(x0, cfg)
+    assert np.all(np.isfinite(out["x"]))
+    assert out["genes"]["t_d"] == 150.0
+    assert out["genes"]["t_m"] == 100.0
+    assert out["genes"]["mat"] == 0

@@ -36,9 +36,9 @@ def refine(
     """
     evaluator = get_active_evaluator(cfg)
     lam = wavelength_grid(cfg.target)
-    # Mặt nạ chọn 10 gen số thực (loại trừ 3 gen nguyên m_o, m_i, mat)
-    real = ~INT
+    # Mặt nạ chọn các gen số thực có miền biến thiên (loại gen nguyên và gen cố định lo == hi)
     lo, hi = gene_bounds(cfg.genes)
+    real = (~INT) & (hi > lo)
     span = hi[real] - lo[real]
     x0 = repair(np.asarray(x0, float), cfg.geometry, cfg.genes)
     if cache is None:
